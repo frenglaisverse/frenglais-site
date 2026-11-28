@@ -1623,3 +1623,7 @@ footer::after{opacity:.58}
 .pol-role{color:#F1D9A7!important}
 .facult{font-weight:400;color:var(--doux);font-size:.88em}
 @media (prefers-color-scheme:dark){.dv-tete li.actif{color:#9DB8FF;background:rgba(125,160,255,.14)}.dv-tete li.fait span{background:#6E93F0;border-color:#6E93F0}}
+/* la boîte de vitesses, centrée */
+#methode .titre-bloc{text-align:center;margin-left:auto;margin-right:auto}
+#methode .titre-bloc .auteur-methode{margin-left:auto;margin-right:auto;max-width:620px}
+#methode .courbe-totale{display:block;margin-left:auto!important;margin-right:auto!important}

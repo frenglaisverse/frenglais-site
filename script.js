@@ -77,7 +77,6 @@ const WEB3FORMS_KEY = '9c80d821-b9dd-4ced-b68f-da52bf63e6ad';
     const pro=$('p-pro').checked, ent=$('p-ent').checked;
     $('ligne-secteur').hidden=!(pro||ent);
     $('champ-effectif').hidden=!ent;
-    $('champ-societe').hidden=!ent;
     $('champ-tel').hidden=!$('f-rappel').checked;
     $('champ-heures').hidden=$('f-duree').value!=='Cours particuliers';
   }
@@ -85,7 +84,7 @@ const WEB3FORMS_KEY = '9c80d821-b9dd-4ced-b68f-da52bf63e6ad';
   /* formulaire en trois étapes : vous, votre projet, votre besoin */
   const NOMS=['Vous','Votre projet','Votre besoin'], kids=[...f.children], grp=[[],[],[]];
   kids.forEach(el=>{ if(el.classList.contains('piege')){ grp[2].push(el); return; }
-    const k=el.querySelector('#f-nom')?0:(el.tagName==='FIELDSET'||el.querySelector('#f-duree,#f-heures,#f-secteur,#f-societe'))?1:2; grp[k].push(el); });
+    const k=el.querySelector('#f-nom,#f-email')?0:(el.tagName==='FIELDSET'||el.querySelector('#f-duree,#f-heures,#f-secteur'))?1:2; grp[k].push(el); });
   const tete=document.createElement('ol'); tete.className='dv-tete'; tete.innerHTML=NOMS.map((n,i)=>`<li data-i="${i}"><span>${i+1}</span>${n}</li>`).join(''); f.prepend(tete);
   const etapes=grp.map((g,i)=>{ const d=document.createElement('div'); d.className='dv-etape'; d.dataset.i=i; g.forEach(el=>d.append(el)); f.append(d); return d; });
   [0,1].forEach(i=>{ const n=document.createElement('div'); n.className='dv-nav'; n.innerHTML=(i?'<button type="button" class="btn btn-contour dv-ret">Retour</button>':'')+'<button type="button" class="btn btn-bleu dv-suiv">Continuer</button>'; etapes[i].append(n); });
@@ -115,7 +114,7 @@ const WEB3FORMS_KEY = '9c80d821-b9dd-4ced-b68f-da52bf63e6ad';
     btn.disabled=true; btn.textContent='Envoi…';
     try{
       const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`${prio?'★ PRIORITAIRE · '+d.heures+' par semaine · ':''}Demande de devis · ${d.duree||d.profil} · ${d.name}`,from_name:'Site Frenglais',...d})});
+        body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`${prio?'★ PRIORITAIRE · '+d.heures+' par semaine · ':''}Demande de devis · ${d.duree||d.profil} · ${d.name}${d.lastname?' '+d.lastname:''}${d.company?' · '+d.company:''}`,from_name:'Site Frenglais',...d})});
       const rep=await r.json().catch(()=>({}));
       if(!r.ok||rep.success===false) throw new Error();
       f.reset(); maj(); window.FRG_DEVIS_ETAPE&&FRG_DEVIS_ETAPE(0); window.goatcounter&&goatcounter.count&&goatcounter.count({path:'devis-envoye',title:'devis envoyé',event:true}); dire('Demande envoyée. Votre devis personnalisé arrive très vite.',true);

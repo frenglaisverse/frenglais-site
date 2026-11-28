@@ -1621,3 +1621,5 @@ footer::after{opacity:.58}
 :root[data-theme="light"] .offre .o-deco-fond{opacity:.3}
 .offre .o-fond-sig,.offre .o-fond-board{filter:blur(3px);inset:auto -8px -8px -8px;width:auto}
 .pol-role{color:#F1D9A7!important}
+.facult{font-weight:400;color:var(--doux);font-size:.88em}
+@media (prefers-color-scheme:dark){.dv-tete li.actif{color:#9DB8FF;background:rgba(125,160,255,.14)}.dv-tete li.fait span{background:#6E93F0;border-color:#6E93F0}}

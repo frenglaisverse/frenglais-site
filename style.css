@@ -1656,3 +1656,13 @@ footer::after{opacity:.58}
 #methode.anim.joue .vitesses-simple{--prog:1}#methode.anim.joue .vitesses-simple li{opacity:1;transform:none}
 #methode.anim.joue .vitesses-simple li:nth-child(1){transition-delay:1.9s}#methode.anim.joue .vitesses-simple li:nth-child(2){transition-delay:2.2s}#methode.anim.joue .vitesses-simple li:nth-child(3){transition-delay:2.5s}
 @media (prefers-reduced-motion:reduce){#methode.anim *{transition:none!important}}
+/* la lentille de la couverture du livre : un ovale bleu, coupé par les bords de l'écran, qui porte la Courbe */
+#methode .lentille{position:relative;isolation:isolate;width:100vw;left:50%;transform:translateX(-50%);overflow:hidden;padding:clamp(54px,7vw,96px) 0;display:flex;justify-content:center}
+#methode .lentille::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-22%;right:-22%;border-radius:50%;
+  background:radial-gradient(60% 70% at 50% 50%,#2E62D6 0%,#1F48B4 55%,#17378F 100%);border:2.5px solid #0a1026;box-shadow:inset 0 0 60px rgba(5,14,50,.45),0 0 0 1px rgba(255,255,255,.06)}
+#methode .lentille .courbe-totale{--encre:#fff;--doux:rgba(255,255,255,.75);--ing:#5FE0D6;--arc:#F1D9A7;color:#fff;width:min(1000px,88vw);filter:drop-shadow(0 2px 10px rgba(5,14,50,.35))}
+#methode .lentille .code-s rect{fill:#0E2766}
+#methode::before{background:radial-gradient(90% 55% at 50% 0%,rgba(92,138,255,.08),transparent 70%),linear-gradient(180deg,#0a1230,#0c1638 50%,#0a1230)}
+@media (prefers-color-scheme:light){#methode::before{background:linear-gradient(180deg,#eef2fb,#e8eefa 50%,#eef2fb)}#methode .lentille::before{border-color:#0E1B3D}}
+@media (max-width:700px){#methode .lentille{padding:44px 0}#methode .lentille::before{left:-45%;right:-45%}}
+@media (prefers-color-scheme:dark){#methode .lentille::before{border-color:rgba(220,230,255,.35)}}

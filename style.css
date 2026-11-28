@@ -1627,3 +1627,4 @@ footer::after{opacity:.58}
 #methode .titre-bloc{text-align:center;margin-left:auto;margin-right:auto}
 #methode .titre-bloc .auteur-methode{margin-left:auto;margin-right:auto;max-width:620px}
 #methode .courbe-totale{display:block;margin-left:auto!important;margin-right:auto!important}
+@media (prefers-color-scheme:dark){#form-devis .dv-ret{color:#9DB8FF;border-color:rgba(157,184,255,.45)}}

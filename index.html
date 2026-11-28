@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611282155">
+<link rel="stylesheet" href="style.css?v=202611282200">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -348,15 +348,18 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
         <div class="champ"><label for="f-nomfam">Nom</label><input type="text" id="f-nomfam" name="lastname" autocomplete="family-name"></div>
       </div>
       <div class="ligne2">
-        <div class="champ"><label for="f-email">E-mail</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
-        <div class="champ"><label for="f-societe">Entreprise <span class="facult">(facultatif)</span></label><input type="text" id="f-societe" name="company" autocomplete="organization"></div>
+        <div class="champ"><label for="f-societe">Entreprise</label><input type="text" id="f-societe" name="company" autocomplete="organization"></div>
+        <div class="champ"><label for="f-fonction">Fonction <span class="facult">(facultatif)</span></label><input type="text" id="f-fonction" name="fonction" autocomplete="organization-title" placeholder="DRH, manager, dirigeant…"></div>
+      </div>
+      <div class="ligne2">
+        <div class="champ"><label for="f-email">E-mail professionnel</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
       </div>
       <fieldset>
-        <legend class="legende">Vous êtes</legend>
+        <legend class="legende">La formation est pour</legend>
         <div class="choix">
-          <label><input type="radio" name="profil" id="p-part" value="Particulier" checked> Particulier</label>
-          <label><input type="radio" name="profil" id="p-pro" value="Professionnel / indépendant"> Professionnel</label>
-          <label><input type="radio" name="profil" id="p-ent" value="Entreprise"> Entreprise</label>
+          <label><input type="radio" name="profil" id="p-ent" value="Entreprise" checked> Une entreprise</label>
+          <label><input type="radio" name="profil" id="p-pro" value="Professionnel / indépendant"> Indépendant</label>
+          <label><input type="radio" name="profil" id="p-part" value="Particulier"> Particulier</label>
         </div>
       </fieldset>
       <div class="champ champ-court"><label for="f-duree">Formule</label>
@@ -375,7 +378,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
             <option value="">Choisir…</option><option>3 à 5</option><option>6 à 10</option><option>11 à 20</option><option>Plus de 20</option>
           </select></div>
       </div>
-      <div class="champ"><label for="f-msg">Votre besoin</label><textarea id="f-msg" name="message" placeholder="Votre niveau, votre objectif, votre calendrier." required></textarea></div>
+      <div class="champ"><label for="f-msg">Votre besoin</label><textarea id="f-msg" name="message" placeholder="Vos équipes, leur niveau, vos objectifs, votre calendrier." required></textarea></div>
       <div class="ligne2">
         <label class="accord"><input type="checkbox" id="f-rappel" name="rappel" value="Oui"> <span>Je préfère être rappelé(e)</span></label>
         <div class="champ" id="champ-tel" hidden><label for="f-tel">Téléphone</label><input type="tel" id="f-tel" name="phone" autocomplete="tel"></div>
@@ -462,7 +465,7 @@ document.querySelectorAll('.av-vitre').forEach(b=>b.addEventListener('click',()=
   b.setAttribute('aria-pressed',on);b.textContent=on?'FR':'EN';b.setAttribute('aria-label',on?'Revenir au français':'Traduire en anglais et montrer les codes');
   f.querySelector('.av-fr').hidden=on;f.querySelector('.av-en').hidden=!on;f.classList.toggle('en',on);}));
 </script>
-<script src="script.js?v=202611282000"></script>
+<script src="script.js?v=202611282200"></script>
 <script>
 /* ouverture : branche de jacaranda — tronc solide hors champ à gauche, écorce en plaques fissurées avec lichen, une fourche qui sort par le haut */
 (function(){var o=document.getElementById('ouverture');if(!o)return;var c=o.querySelector('.ouv-branche');if(!c||!c.getContext)return;

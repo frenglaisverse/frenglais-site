@@ -82,9 +82,9 @@ const WEB3FORMS_KEY = '9c80d821-b9dd-4ced-b68f-da52bf63e6ad';
   }
   f.addEventListener('change',maj); maj();
   /* formulaire en trois étapes : vous, votre projet, votre besoin */
-  const NOMS=['Vous','Votre projet','Votre besoin'], kids=[...f.children], grp=[[],[],[]];
+  const NOMS=['Vous','Votre équipe','Votre besoin'], kids=[...f.children], grp=[[],[],[]];
   kids.forEach(el=>{ if(el.classList.contains('piege')){ grp[2].push(el); return; }
-    const k=el.querySelector('#f-nom,#f-email')?0:(el.tagName==='FIELDSET'||el.querySelector('#f-duree,#f-heures,#f-secteur'))?1:2; grp[k].push(el); });
+    const k=el.querySelector('#f-nom,#f-email,#f-societe')?0:(el.tagName==='FIELDSET'||el.querySelector('#f-duree,#f-heures,#f-secteur'))?1:2; grp[k].push(el); });
   const tete=document.createElement('ol'); tete.className='dv-tete'; tete.innerHTML=NOMS.map((n,i)=>`<li data-i="${i}"><span>${i+1}</span>${n}</li>`).join(''); f.prepend(tete);
   const etapes=grp.map((g,i)=>{ const d=document.createElement('div'); d.className='dv-etape'; d.dataset.i=i; g.forEach(el=>d.append(el)); f.append(d); return d; });
   [0,1].forEach(i=>{ const n=document.createElement('div'); n.className='dv-nav'; n.innerHTML=(i?'<button type="button" class="btn btn-contour dv-ret">Retour</button>':'')+'<button type="button" class="btn btn-bleu dv-suiv">Continuer</button>'; etapes[i].append(n); });

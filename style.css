@@ -1627,17 +1627,32 @@ footer::after{opacity:.58}
 #methode .titre-bloc{text-align:center;margin-left:auto;margin-right:auto}
 #methode .titre-bloc .auteur-methode{margin-left:auto;margin-right:auto;max-width:620px}
 #methode .courbe-totale{display:block;margin-left:auto!important;margin-right:auto!important}
-/* la boîte de vitesses : un panneau à part, qui ressort sans crier */
-#methode .boite{position:relative;isolation:isolate;margin-top:8px;padding:clamp(28px,4vw,48px) clamp(18px,4vw,52px) clamp(24px,3.5vw,40px);border-radius:28px;
-  background:radial-gradient(70% 90% at 50% 0%,rgba(76,123,234,.22),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
-  border:1px solid color-mix(in srgb,var(--encre) 10%,transparent);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 40px 80px -50px rgba(5,12,40,.7)}
-#methode .boite::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:.5;
-  background-image:linear-gradient(color-mix(in srgb,var(--encre) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--encre) 6%,transparent) 1px,transparent 1px);background-size:44px 44px;
-  -webkit-mask:radial-gradient(60% 60% at 50% 40%,#000,transparent);mask:radial-gradient(60% 60% at 50% 40%,#000,transparent)}
-#methode .vitesses-simple{counter-reset:rap}
-#methode .vitesses-simple li{counter-increment:rap;position:relative;padding-top:14px}
-#methode .vitesses-simple li strong::before{content:counter(rap);display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:50%;
-  font:600 13px var(--f-mono);color:var(--bleu);border:1.5px solid color-mix(in srgb,var(--bleu) 55%,transparent);background:color-mix(in srgb,var(--bleu) 10%,transparent);vertical-align:1px}
-@media (prefers-color-scheme:dark){#methode .vitesses-simple li strong::before{color:#9DB8FF;border-color:rgba(157,184,255,.5);background:rgba(125,160,255,.12)}}
-@media (prefers-color-scheme:light){#methode .boite{background:radial-gradient(70% 90% at 50% 0%,rgba(28,73,165,.08),transparent 70%),#fff;box-shadow:0 30px 60px -45px rgba(14,27,61,.35)}}
-@media (prefers-color-scheme:dark){#methode .boite{background:radial-gradient(70% 90% at 50% 0%,rgba(76,123,234,.2),transparent 70%),linear-gradient(180deg,#111a38,#0c1430)}}
+/* la boîte de vitesses : la pièce maîtresse — pleine largeur, un faisceau de lumière, la Courbe qui se trace sous les yeux */
+#methode{position:relative;isolation:isolate;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(70px,9vw,120px)}
+#methode::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(46% 62% at 50% 52%,rgba(92,138,255,.24),transparent 72%),radial-gradient(90% 55% at 50% 0%,rgba(92,138,255,.10),transparent 70%),linear-gradient(180deg,#0a1230,#0d1840 50%,#0a1230);
+  -webkit-mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+#methode .titre-bloc h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em}
+#methode .courbe-totale{max-width:1000px;filter:drop-shadow(0 0 22px rgba(120,160,255,.28))}
+#methode .boite{gap:clamp(30px,4vw,54px)}
+@media (prefers-color-scheme:light){#methode::before{background:radial-gradient(46% 62% at 50% 52%,rgba(28,73,165,.12),transparent 72%),linear-gradient(180deg,#eef2fb,#e4ebfa 50%,#eef2fb)}#methode .courbe-totale{filter:none}}
+/* rapports : trois crans reliés, comme une grille de boîte de vitesses */
+#methode .vitesses-simple{counter-reset:rap;position:relative;gap:12px 40px;max-width:1000px;margin:0 auto;width:100%}
+#methode .vitesses-simple::before{content:"";position:absolute;left:16.6%;right:16.6%;top:14px;height:2px;background:linear-gradient(90deg,var(--bleu),rgba(120,160,255,.35));transform-origin:left;transform:scaleX(var(--prog,1));transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .9s}
+#methode .vitesses-simple li{counter-increment:rap;border-top:0;padding-top:46px;text-align:center;position:relative}
+#methode .vitesses-simple li::before{content:counter(rap);position:absolute;left:50%;top:0;transform:translateX(-50%);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  font:600 14px var(--f-mono);color:#fff;background:var(--bleu);box-shadow:0 0 0 6px rgba(92,138,255,.16),0 0 24px rgba(92,138,255,.5)}
+@media (max-width:700px){#methode .vitesses-simple::before{left:15px;right:auto;top:15px;bottom:15px;width:2px;height:auto;transform-origin:top;transform:scaleY(var(--prog,1))}
+  #methode .vitesses-simple li{text-align:left;padding:0 0 0 48px}#methode .vitesses-simple li::before{left:0;transform:none}}
+/* animation à l'arrivée */
+#methode.anim .courbe-totale .cdt{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.6,.05,.3,1)}
+#methode.anim .courbe-totale :is(.ct-rep,.code-ed,.code-s,.arc,.t-arc,.ing,.t-ing,.t-fut){opacity:0;transform:translateY(8px);transform-box:fill-box;transition:opacity .6s ease,transform .6s ease}
+#methode.anim .vitesses-simple{--prog:0}#methode.anim .vitesses-simple li{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+#methode.anim.joue .courbe-totale .cdt{clip-path:inset(0 0 0 0)}
+#methode.anim.joue .courbe-totale :is(.ct-rep,.code-ed,.code-s,.arc,.t-arc,.ing,.t-ing,.t-fut){opacity:1;transform:none}
+#methode.anim.joue .ct-rep{transition-delay:.5s}#methode.anim.joue .ct-rep:nth-of-type(n+3){transition-delay:.8s}
+#methode.anim.joue .code-ed,#methode.anim.joue .code-s{transition-delay:1.2s}
+#methode.anim.joue :is(.arc,.t-arc){transition-delay:1.5s}#methode.anim.joue :is(.ing,.t-ing,.t-fut){transition-delay:1.8s}
+#methode.anim.joue .vitesses-simple{--prog:1}#methode.anim.joue .vitesses-simple li{opacity:1;transform:none}
+#methode.anim.joue .vitesses-simple li:nth-child(1){transition-delay:1.9s}#methode.anim.joue .vitesses-simple li:nth-child(2){transition-delay:2.2s}#methode.anim.joue .vitesses-simple li:nth-child(3){transition-delay:2.5s}
+@media (prefers-reduced-motion:reduce){#methode.anim *{transition:none!important}}

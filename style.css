@@ -1555,3 +1555,50 @@ footer::after{opacity:.58}
 #scene .demo{background:linear-gradient(160deg,rgba(40,78,170,.62),rgba(18,40,110,.7))!important}
 .offre{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .polaroid .pol-recto{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(135deg,rgba(70,110,200,.62) 0%,rgba(30,62,150,.58) 55%,rgba(20,44,120,.62) 100%)!important}
+/* une semaine avec Frenglais : quatre cartes, le logo en petit dans le coin, une couleur par carte */
+.semaine.semaine4{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.semaine4 .sem-etape{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 18px 18px;border-radius:18px;background:var(--carte);border:1px solid var(--trait);overflow:hidden}
+.semaine4 .sem-etape::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--sc)}
+.semaine4 .sem-logo{position:absolute;top:14px;right:14px;width:58px;height:21px;background:var(--sc);-webkit-mask:url(logo-ouverture.webp) center/contain no-repeat;mask:url(logo-ouverture.webp) center/contain no-repeat;opacity:.9}
+.semaine4 .sem-freq{margin:0 70px 4px 0;color:var(--sc);font-weight:600}
+.semaine4 h3{font-size:19px;margin:0}
+.semaine4 p{font-size:14.5px;line-height:1.5}
+.semaine4 .s1{--sc:#E0625B}.semaine4 .s2{--sc:#3D6FE0}.semaine4 .s3{--sc:#1F9A6B}.semaine4 .s4{--sc:#C9901E}
+@media (prefers-color-scheme:dark){.semaine4 .s1{--sc:#F28A83}.semaine4 .s2{--sc:#7EA2F5}.semaine4 .s3{--sc:#4FCB95}.semaine4 .s4{--sc:#EBB54A}}
+@media (max-width:1000px){.semaine.semaine4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.semaine.semaine4{grid-template-columns:1fr}}
+/* comparaison : le socle commun en une ligne, puis seulement les différences */
+.cmp-commun{padding:0 22px}
+.cmp-titre{margin:0 0 10px;font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--doux);padding:0 22px}
+.cmp-commun .cmp-titre{padding:0}
+.cmp-commun ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cmp-commun li{font-size:13.5px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--bleu) 8%,transparent);color:var(--encre)}
+.cmp-commun li::before{content:"✓ ";color:var(--bleu);font-weight:700}
+.cmp-diff th[scope=row]{text-align:left;font-weight:500}
+.cmp-diff td{font-weight:600;font-size:15px}
+.cmp-diff td small{display:block;font-weight:400;font-size:11.5px;color:var(--doux);margin-top:2px}
+.cmp-diff .cmp-oui{color:var(--bleu);font-size:18px}
+.cmp-diff .cmp-non{color:var(--doux);opacity:.45}
+.cmp-diff .cmp-plus{color:var(--bleu)}
+.cmp-diff .cmp-phare{background:color-mix(in srgb,var(--bleu) 7%,transparent)}
+.cmp-diff thead th.cmp-phare{color:var(--bleu);border-radius:12px 12px 0 0}
+/* devis en trois étapes */
+.dv-tete{list-style:none;display:flex;gap:6px;margin:0 0 18px;padding:0;counter-reset:none}
+.dv-tete li{flex:1;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;font:600 13.5px var(--f);color:var(--doux);background:color-mix(in srgb,var(--encre) 4%,transparent);cursor:default}
+.dv-tete li span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:600 12px var(--f-mono);border:1.5px solid currentColor}
+.dv-tete li.actif{color:var(--bleu);background:color-mix(in srgb,var(--bleu) 10%,transparent)}
+.dv-tete li.fait{color:var(--encre);cursor:pointer}.dv-tete li.fait span{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.dv-etape{display:flex;flex-direction:column;gap:14px;animation:dvEntre .35s ease}
+@keyframes dvEntre{from{opacity:0;transform:translateX(12px)}}
+.dv-nav,.envoi{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.dv-nav .dv-suiv{margin-left:auto}
+@media (max-width:520px){.dv-tete li{font-size:0;justify-content:center}.dv-tete li span{font-size:12px}.dv-tete li.actif{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.dv-etape{animation:none}}
+#form-devis .dv-ret{background:transparent;color:var(--bleu);border:1.5px solid color-mix(in srgb,var(--bleu) 45%,transparent);box-shadow:none}
+#form-devis .envoi .btn-bleu{margin-left:auto}
+.comparer{--acc:#1C49A5}
+@media (prefers-color-scheme:dark){.comparer{--acc:#8DB0FF}}
+.cmp-commun li::before,.cmp-diff .cmp-oui,.cmp-diff .cmp-plus,.cmp-diff thead th.cmp-phare{color:var(--acc)!important}
+.cmp-commun li{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.cmp-diff .cmp-phare{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+@media (max-width:640px){.comparer table.cmp-diff{min-width:0;font-size:12.5px}.cmp-diff th,.cmp-diff td{padding:9px 5px}.cmp-diff td{font-size:12.5px}.cmp-diff .cmp-oui{font-size:15px}.cmp-diff thead th{font-size:12px}.cmp-diff th[scope=row]{width:38%}}

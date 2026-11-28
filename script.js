@@ -82,12 +82,30 @@ const WEB3FORMS_KEY = '9c80d821-b9dd-4ced-b68f-da52bf63e6ad';
     $('champ-heures').hidden=$('f-duree').value!=='Cours particuliers';
   }
   f.addEventListener('change',maj); maj();
+  /* formulaire en trois étapes : vous, votre projet, votre besoin */
+  const NOMS=['Vous','Votre projet','Votre besoin'], kids=[...f.children], grp=[[],[],[]];
+  kids.forEach(el=>{ if(el.classList.contains('piege')){ grp[2].push(el); return; }
+    const k=el.querySelector('#f-nom')?0:(el.tagName==='FIELDSET'||el.querySelector('#f-duree,#f-heures,#f-secteur,#f-societe'))?1:2; grp[k].push(el); });
+  const tete=document.createElement('ol'); tete.className='dv-tete'; tete.innerHTML=NOMS.map((n,i)=>`<li data-i="${i}"><span>${i+1}</span>${n}</li>`).join(''); f.prepend(tete);
+  const etapes=grp.map((g,i)=>{ const d=document.createElement('div'); d.className='dv-etape'; d.dataset.i=i; g.forEach(el=>d.append(el)); f.append(d); return d; });
+  [0,1].forEach(i=>{ const n=document.createElement('div'); n.className='dv-nav'; n.innerHTML=(i?'<button type="button" class="btn btn-contour dv-ret">Retour</button>':'')+'<button type="button" class="btn btn-bleu dv-suiv">Continuer</button>'; etapes[i].append(n); });
+  const envoi=etapes[2].querySelector('.envoi'); envoi.insertAdjacentHTML('afterbegin','<button type="button" class="btn btn-contour dv-ret">Retour</button>');
+  let cur=0;
+  const aller=(i,focus)=>{ cur=i; etapes.forEach((d,k)=>d.hidden=k!==i); tete.querySelectorAll('li').forEach((li,k)=>{ li.classList.toggle('fait',k<i); li.classList.toggle('actif',k===i); });
+    etat.textContent=''; if(focus){ const c=etapes[i].querySelector('input:not([type=hidden]):not(.piege):not([type=radio]),select,textarea'); c&&c.focus({preventScroll:true}); } };
+  const valide=i=>{ if(i===0){ if(!$('f-nom').value.trim()){ dire('Indiquez votre prénom.'); $('f-nom').focus(); return false; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('f-email').value.trim())){ dire('Indiquez une adresse e-mail valide.'); $('f-email').focus(); return false; } } return true; };
+  f.addEventListener('click',e=>{ if(e.target.closest('.dv-suiv')){ if(valide(cur)) aller(cur+1,true); } else if(e.target.closest('.dv-ret')) aller(cur-1,true); });
+  tete.addEventListener('click',e=>{ const li=e.target.closest('li'); if(!li) return; const i=+li.dataset.i; if(i<cur||valide(cur)&&i===cur+1) aller(i,true); });
+  f.addEventListener('keydown',e=>{ if(e.key==='Enter'&&cur<2&&e.target.tagName==='INPUT'){ e.preventDefault(); if(valide(cur)) aller(cur+1,true); } });
+  aller(0);
+  window.FRG_DEVIS_ETAPE=aller;
   const dire=(txt,ok)=>{ etat.className='etat '+(ok?'ok':'ko'); etat.textContent=txt; };
   f.addEventListener('submit',async e=>{
     e.preventDefault(); etat.textContent='';
-    const vide=[['f-nom','votre nom'],['f-email','votre e-mail'],['f-msg','votre besoin']].filter(([id])=>!$(id).value.trim());
+    const vide=[['f-nom','votre prénom'],['f-email','votre e-mail'],['f-msg','votre besoin']].filter(([id])=>!$(id).value.trim());
     if($('f-rappel').checked&&!$('f-tel').value.trim()) vide.push(['f-tel','votre téléphone']);
-    if(vide.length){ dire('Il manque '+vide.map(v=>v[1]).join(', ')+'.'); $(vide[0][0]).focus(); return; }
+    if(vide.length){ const k=vide[0][0]==='f-msg'||vide[0][0]==='f-tel'?2:0; if(window.FRG_DEVIS_ETAPE) FRG_DEVIS_ETAPE(k); dire('Il manque '+vide.map(v=>v[1]).join(', ')+'.'); $(vide[0][0]).focus(); return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('f-email').value.trim())){ dire('Cette adresse e-mail semble incomplète.'); $('f-email').focus(); return; }
     if(!$('f-accord').checked){ dire('Cochez la case d\'accord pour envoyer votre demande.'); return; }
     const d=Object.fromEntries([...new FormData(f).entries()].filter(([k,v])=>v!==''));
@@ -100,7 +118,7 @@ const WEB3FORMS_KEY = '9c80d821-b9dd-4ced-b68f-da52bf63e6ad';
         body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`${prio?'★ PRIORITAIRE · '+d.heures+' par semaine · ':''}Demande de devis · ${d.duree||d.profil} · ${d.name}`,from_name:'Site Frenglais',...d})});
       const rep=await r.json().catch(()=>({}));
       if(!r.ok||rep.success===false) throw new Error();
-      f.reset(); maj(); window.goatcounter&&goatcounter.count&&goatcounter.count({path:'devis-envoye',title:'devis envoyé',event:true}); dire('Demande envoyée. Votre devis personnalisé arrive très vite.',true);
+      f.reset(); maj(); window.FRG_DEVIS_ETAPE&&FRG_DEVIS_ETAPE(0); window.goatcounter&&goatcounter.count&&goatcounter.count({path:'devis-envoye',title:'devis envoyé',event:true}); dire('Demande envoyée. Votre devis personnalisé arrive très vite.',true);
     }catch(err){ dire('L\'envoi n\'a pas abouti. Réessayez, ou écrivez à contact@frenglais.co.'); }
     finally{ btn.disabled=false; btn.textContent='Envoyer ma demande'; }
   });

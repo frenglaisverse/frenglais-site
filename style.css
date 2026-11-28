@@ -1620,3 +1620,4 @@ footer::after{opacity:.58}
 @media (prefers-color-scheme:light){.offre .o-deco-fond{opacity:.3}}
 :root[data-theme="light"] .offre .o-deco-fond{opacity:.3}
 .offre .o-fond-sig,.offre .o-fond-board{filter:blur(3px);inset:auto -8px -8px -8px;width:auto}
+.pol-role{color:#F1D9A7!important}

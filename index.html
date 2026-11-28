@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611281955">
+<link rel="stylesheet" href="style.css?v=202611282000">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -641,6 +641,8 @@ body{position:relative}
 </style>
 <script>(function(){var f=document.createElement('div');f.className='fond-banian';f.innerHTML='<i></i><b></b>';document.body.prepend(f);
 var sc=document.getElementById('scene'),fs=null;if(sc){fs=document.createElement('div');fs.className='fond-scene';fs.innerHTML='<div class="fond-banian"><i></i><b></b></div>';sc.prepend(fs);}
-function m(){if(!sc)return;var H=sc.offsetTop+sc.offsetHeight;f.style.height=H+'px';var g=fs.firstChild;g.style.height=H+'px';g.style.top=(-sc.offsetTop)+'px';}addEventListener('load',m);addEventListener('resize',m);m();setTimeout(m,1500);})();</script>
+function m(){if(!sc)return;   /* position naturelle de la Courbe (offsetTop d'un élément « collant » change pendant le défilement) */
+  var p=sc.style.position,t=sc.style.top;sc.style.position='relative';sc.style.top='0';var T=sc.offsetTop,H=T+sc.offsetHeight;sc.style.position=p;sc.style.top=t;
+  if(H===m.H&&T===m.T)return;m.H=H;m.T=T;f.style.height=H+'px';var g=fs.firstChild;g.style.height=H+'px';g.style.top=(-T)+'px';}addEventListener('load',m);addEventListener('resize',m);m();setTimeout(m,1500);})();</script>
 </body>
 </html>

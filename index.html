@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611282150">
+<link rel="stylesheet" href="style.css?v=202611282155">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -276,7 +276,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
       <p class="auteur-methode">La Courbe des Temps, une méthode créée par Paul M., ancien enseignant Fulbright aux États-Unis et auteur de <em>« Tu n'as rien compris à l'anglais »</em>.</p>
     </div>
     <div class="boite">
-      <div class="lentille"><svg class="courbe-totale" viewBox="0 0 760 266" role="img" aria-label="La Courbe des Temps complète, simplifiée : T-2, T-1, T0, T+1, les codes -ed et -s, BE + -ING, HAVE et HAD + -EN, WILL">
+      <svg class="courbe-totale" viewBox="0 0 760 266" role="img" aria-label="La Courbe des Temps complète, simplifiée : T-2, T-1, T0, T+1, les codes -ed et -s, BE + -ING, HAVE et HAD + -EN, WILL">
         <path class="arc" d="M122 88 Q206 58 288 88"/><path class="arc" d="M302 88 Q386 58 468 88"/>
         <text class="t-arc" x="205" y="52" text-anchor="middle">HAD + -EN</text>
         <text class="t-arc" x="385" y="52" text-anchor="middle">HAVE + -EN</text>
@@ -292,9 +292,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
         <text class="t-ing" x="290" y="256" text-anchor="middle">BE + -ING</text>
         <text class="t-ing" x="470" y="256" text-anchor="middle">BE + -ING</text>
         <text class="t-fut" x="650" y="188" text-anchor="middle">WILL</text>
-      </svg></div>
-      <svg class="grille-vitesses" viewBox="0 0 600 96" aria-hidden="true"><path class="gv-rail" d="M100 48 H500 M100 48 V18 M300 48 V78 M500 48 V18"/>
-        <g class="gv-p" style="--d:0"><circle cx="100" cy="18" r="15"/><text x="100" y="23">1</text></g><g class="gv-p" style="--d:1"><circle cx="300" cy="78" r="15"/><text x="300" y="83">2</text></g><g class="gv-p" style="--d:2"><circle cx="500" cy="18" r="15"/><text x="500" y="23">3</text></g></svg>
+      </svg>
       <ol class="vitesses-simple">
         <li><strong>Passer la première.</strong> Deux temps, deux codes.</li>
         <li><strong>Plus de grincements.</strong> Chaque erreur est repérée, expliquée, puis corrigée.</li>
@@ -649,6 +647,5 @@ var sc=document.getElementById('scene'),fs=null;if(sc){fs=document.createElement
 function m(){if(!sc)return;   /* position naturelle de la Courbe (offsetTop d'un élément « collant » change pendant le défilement) */
   var p=sc.style.position,t=sc.style.top;sc.style.position='relative';sc.style.top='0';var T=sc.offsetTop,H=T+sc.offsetHeight;sc.style.position=p;sc.style.top=t;
   if(H===m.H&&T===m.T)return;m.H=H;m.T=T;f.style.height=H+'px';var g=fs.firstChild;g.style.height=H+'px';g.style.top=(-T)+'px';}addEventListener('load',m);addEventListener('resize',m);m();setTimeout(m,1500);})();</script>
-<script>(function(){var m=document.getElementById('methode');if(!m||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;m.classList.add('anim');var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('joue');io.disconnect();}},{threshold:.35});io.observe(m.querySelector('.boite'));})();</script>
 </body>
 </html>

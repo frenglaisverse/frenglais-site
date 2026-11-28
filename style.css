@@ -1612,3 +1612,10 @@ footer::after{opacity:.58}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .offre .o-deco-banian{opacity:.55;filter:saturate(1.1) brightness(1.15)}}
 @media (prefers-color-scheme:light){.offre .o-deco-banian{opacity:.3}}
 :root[data-theme="light"] .offre .o-deco-banian{opacity:.3}
+/* même fondu que l'Intégral : l'image revient en filigrane dans le bas de la carte */
+.offre .o-deco-fond{left:0;right:0;bottom:0;height:62%;opacity:.5;
+  -webkit-mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 30%,#000 70%);mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 30%,#000 70%)}
+.offre .o-fond-sig{background:url("jacaranda.svg") 110% 100%/62% auto no-repeat,url("deco-jac-ecorce.webp") 0 82%/190% auto no-repeat;transform:scaleX(-1)}
+.offre .o-fond-board{background:url("fond-boardroom.webp") center bottom/cover no-repeat;opacity:.55}
+@media (prefers-color-scheme:light){.offre .o-deco-fond{opacity:.3}}
+:root[data-theme="light"] .offre .o-deco-fond{opacity:.3}

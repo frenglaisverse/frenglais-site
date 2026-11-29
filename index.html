@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611282200">
+<link rel="stylesheet" href="style.css?v=202611300010">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -147,7 +147,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
       <h2 id="t-formations" class="t-form">Les formations <img src="logo-ouverture.webp" alt="Frenglais" class="t-form-logo" width="720" height="256"></h2>
     </div>
     <div class="garantie">
-      <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></span>
+      <span class="g-ico g-ico-pix" aria-hidden="true"><svg class="g-pix" viewBox="-.5 -.5 17.5 17.5" shape-rendering="crispEdges"><path d="M4 0h8v1h-8zM2 1h12v1h-12zM1 2h14v1h-14zM1 3h14v1h-14zM1 4h13v1h-13zM1 5h12v1h-12zM1 6h2v1h-2zM4 6h8v1h-8zM14 6h1v1h-1zM1 7h2v1h-2zM5 7h6v1h-6zM13 7h2v1h-2zM1 8h3v1h-3zM6 8h4v1h-4zM12 8h3v1h-3zM2 9h3v1h-3zM7 9h2v1h-2zM11 9h3v1h-3zM2 10h4v1h-4zM10 10h4v1h-4zM3 11h4v1h-4zM9 11h4v1h-4zM4 12h8v1h-8zM5 13h6v1h-6zM6 14h4v1h-4zM7 15h2v1h-2zM14 4h1v1h-1zM13 5h2v1h-2zM3 6h1v1h-1zM12 6h2v1h-2zM3 7h2v1h-2zM11 7h2v1h-2zM4 8h2v1h-2zM10 8h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2zM6 10h4v1h-4zM7 11h2v1h-2z" fill="#0F2A6E" transform="translate(1 1)"/><path d="M4 0h8v1h-8zM2 1h12v1h-12zM1 2h14v1h-14zM1 3h14v1h-14zM1 4h13v1h-13zM1 5h12v1h-12zM1 6h2v1h-2zM4 6h8v1h-8zM14 6h1v1h-1zM1 7h2v1h-2zM5 7h6v1h-6zM13 7h2v1h-2zM1 8h3v1h-3zM6 8h4v1h-4zM12 8h3v1h-3zM2 9h3v1h-3zM7 9h2v1h-2zM11 9h3v1h-3zM2 10h4v1h-4zM10 10h4v1h-4zM3 11h4v1h-4zM9 11h4v1h-4zM4 12h8v1h-8zM5 13h6v1h-6zM6 14h4v1h-4zM7 15h2v1h-2z" fill="#4C7BEA"/><path d="M14 4h1v1h-1zM13 5h2v1h-2zM3 6h1v1h-1zM12 6h2v1h-2zM3 7h2v1h-2zM11 7h2v1h-2zM4 8h2v1h-2zM10 8h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2zM6 10h4v1h-4zM7 11h2v1h-2z" fill="#fff"/></svg></span>
       <div class="g-txt"><p class="g-titre">Un niveau gagné, au minimum.</p>
       <p class="g-sous">Rythme prévu : au moins un niveau de plus (A2 → B1, par exemple), mesuré par un test d'entrée et un test de sortie.</p></div>
       <a class="g-lien" href="cgv.html#engagements">Détails</a>
@@ -155,10 +155,10 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
     <div class="fondateurs" id="fondateurs">
       <span class="fd-pastille" aria-hidden="true"></span>
       <p class="fd-txt"><b>Édition Fondateurs</b> · Places limitées au prix de lancement, une par personne, jusqu'au 31 décembre 2026.</p>
-      <p class="fd-compte" aria-live="off"><span>Fin dans</span> <b data-cpt="j">--</b> j <b data-cpt="h">--</b> h <b data-cpt="m">--</b> min</p>
+      <div class="fd-compte" aria-live="off"><span class="fd-lab">Le prix de lancement s’arrête dans</span><span class="fd-cases"><span><b data-cpt="j">--</b><i>jours</i></span><span><b data-cpt="h">--</b><i>h</i></span><span><b data-cpt="m">--</b><i>min</i></span><span><b data-cpt="s">--</b><i>s</i></span></span><span class="fd-barre" aria-hidden="true"><i></i></span></div>
     </div>
     <div class="offres">
-      <article class="offre" data-offre="integral"><span class="o-bande" style="--img:url(bande-integral.webp)" aria-hidden="true"></span><span class="o-deco o-deco-banian" aria-hidden="true"></span>
+      <article class="offre" data-offre="integral"><span class="o-bande" style="--img:url(bande-integral.webp?v=2)" aria-hidden="true"></span><span class="o-deco o-deco-banian" aria-hidden="true"></span>
         <p class="o-pour">Particuliers et pros · en autonomie</p>
         <h3 class="o-nom">L'Intégral</h3>
         <p class="o-promesse">Toute la Courbe des Temps, en autonomie : de la première règle jusqu'au réflexe.</p>
@@ -178,7 +178,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
           <li>Accès à vie, mises à jour comprises</li>
         </ul>
         <p class="o-note o-note-fd">Les 4 premiers modules dès votre première connexion<span class="o-ouv"></span>, puis deux nouveaux chaque semaine.</p>
-        <p class="o-limite"><span aria-hidden="true"></span>Places limitées</p>
+        <p class="o-limite"><span aria-hidden="true"></span>Places limitées<a class="o-etoile" href="#pourquoi-limite" aria-label="Pourquoi des places limitées ?">✦</a></p>
         <div class="o-duo"><a class="o-cta" href="#devis"></a><a class="o-offrir" href="#devis">🎁 Offrir</a></div>
       </article>
       <article class="offre o-phare" data-offre="signature"><span class="o-bande" style="--img:url(bande-signature.webp)" aria-hidden="true"></span><span class="o-deco o-deco-fond o-fond-sig" aria-hidden="true"></span>
@@ -195,7 +195,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
           <li>Certificat de niveau signé</li>
         </ul>
         <p class="o-note o-note-fd">Les 4 premiers modules dès votre première connexion<span class="o-ouv"></span>, puis deux nouveaux chaque semaine.</p>
-        <p class="o-limite"><span aria-hidden="true"></span>Places limitées</p>
+        <p class="o-limite"><span aria-hidden="true"></span>Places limitées<a class="o-etoile" href="#pourquoi-limite" aria-label="Pourquoi des places limitées ?">✦</a></p>
         <div class="o-duo"><a class="o-cta" href="#devis"></a><a class="o-offrir" href="#devis">🎁 Offrir</a></div>
       </article>
       <article class="offre o-prive" data-offre="equipe"><span class="o-bande" style="--img:url(bande-boardroom.webp?v=4)" aria-hidden="true"></span><span class="o-deco o-deco-fond o-fond-board" aria-hidden="true"></span><canvas class="mousse o-mousse" data-relatif="1" data-pash="0.05" data-modele='[[0.06,7],[0.13,10],[0.2,5],[0.78,6],[0.86,11],[0.93,8]]' aria-hidden="true"></canvas>
@@ -206,11 +206,11 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
         <div class="o-tarif"></div>
         <ul class="o-liste"></ul>
         <p class="o-note">Hôtellerie, restauration, commerce, immobilier, santé, finance, industrie : le contenu et le tarif s'ajustent à votre secteur et à la taille de l'équipe. Par personne, Boardroom revient toujours moins cher que des accès Signature individuels.</p>
-        <p class="o-limite"><span aria-hidden="true"></span>Places limitées</p>
+        <p class="o-limite"><span aria-hidden="true"></span>Places limitées<a class="o-etoile" href="#pourquoi-limite" aria-label="Pourquoi des places limitées ?">✦</a></p>
         <a class="o-cta" href="#devis">Recevoir le devis</a>
       </article>
     </div>
-    <p class="limite-pourquoi"><b>Pourquoi des places limitées ?</b> Frenglais est un service premium : chaque formation est conçue avec passion, pour accompagner chaque élève au plus haut niveau.</p>
+    <p class="limite-pourquoi" id="pourquoi-limite"><span class="o-etoile-ref" aria-hidden="true">✦</span> <b>Pourquoi des places limitées ?</b> Frenglais est un service premium : chaque formation est conçue avec passion, pour accompagner chaque élève au plus haut niveau.</p>
     <ul class="rassure" aria-label="Conditions d'achat">
       <li>Paiement sécurisé</li><li>En 3 fois sans frais</li><li>Accès immédiat</li><li>Accès à vie</li><li>Facture à votre nom</li>
     </ul>
@@ -235,8 +235,8 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
     </details>
     <article class="offre o-prive o-solo" data-offre="solo"><canvas class="mousse o-mousse" data-relatif="1" data-pash="0.05" data-modele='[[0.03,8],[0.08,11],[0.13,6],[0.88,7],[0.93,10],[0.97,6]]' aria-hidden="true"></canvas>
       <div class="os-tete">
-        <p class="o-pour">Particuliers</p>
-        <h3 class="o-nom">Cours particuliers</h3>
+        <div class="os-titre"><img class="os-avatar" src="paul.webp" alt="" width="64" height="64" loading="lazy"><div><p class="o-pour">Particuliers · en direct</p>
+        <h3 class="o-nom os-nom">Cours particuliers <em>avec Paul</em></h3></div></div>
         <p class="o-promesse">En tête-à-tête, en visio : la Courbe des Temps appliquée à votre anglais, à votre rythme.</p>
         <div class="o-durees o-tailles" role="radiogroup" aria-label="Heures de cours par semaine"><button type="button" role="radio" data-k="1" aria-checked="true">1 h</button><button type="button" role="radio" data-k="2">2 h</button><button type="button" role="radio" data-k="3">3 h</button><button type="button" role="radio" data-k="4">4 h</button><span class="o-tailles-u">par semaine</span></div>
         <div class="o-tarif o-tarif-solo"></div>
@@ -251,7 +251,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
           <li>Préparation aux tests et examens : TOEIC, IELTS, TOEFL, concours et écoles spécialisées</li>
         </ul>
         <p class="o-note">Programme et tarif établis sur devis, selon votre objectif et votre rythme. Sans engagement de durée, report sans frais jusqu'à 24 h avant le cours.</p>
-        <p class="o-limite"><span aria-hidden="true"></span>Places limitées</p>
+        <p class="o-limite"><span aria-hidden="true"></span>Places limitées<a class="o-etoile" href="#pourquoi-limite" aria-label="Pourquoi des places limitées ?">✦</a></p>
         <a class="o-cta" href="#devis">Demander un devis</a>
       </div>
     </article>
@@ -591,9 +591,11 @@ window.FRGreplier=replier;
 document.querySelectorAll('.offre').forEach(replier);
 /* compte à rebours Fondateurs */
 var band=document.getElementById('fondateurs');if(!fd){band.hidden=true;}else{
-  var tick=function(){var d=Math.max(0,FIN_FD-Date.now()),j=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4);
-    band.querySelector('[data-cpt="j"]').textContent=j;band.querySelector('[data-cpt="h"]').textContent=String(h).padStart(2,'0');band.querySelector('[data-cpt="m"]').textContent=String(m).padStart(2,'0');
-    if(d<=0)location.reload();};tick();setInterval(tick,30000);}
+  var DEB_FD=new Date("2026-11-01T00:00:00+01:00"),barre=band.querySelector('.fd-barre i'),q=k=>band.querySelector('[data-cpt="'+k+'"]');
+  var tick=function(){var d=Math.max(0,FIN_FD-Date.now()),j=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4),sec=Math.floor(d%6e4/1e3);
+    q('j').textContent=j;q('h').textContent=String(h).padStart(2,'0');q('m').textContent=String(m).padStart(2,'0');q('s').textContent=String(sec).padStart(2,'0');
+    if(barre)barre.style.width=Math.min(100,Math.max(0,(Date.now()-DEB_FD)/(FIN_FD-DEB_FD)*100)).toFixed(2)+'%';band.classList.toggle('fd-proche',j<7);
+    if(d<=0)location.reload();};tick();setInterval(tick,1000);}
 })();</script>
 <script src="mousse.js?v=202611201500"></script>
 <script>/* lamantin 3D chargé après la page, pour un affichage plus rapide */
@@ -651,5 +653,12 @@ var sc=document.getElementById('scene'),fs=null;if(sc){fs=document.createElement
 function m(){if(!sc)return;   /* position naturelle de la Courbe (offsetTop d'un élément « collant » change pendant le défilement) */
   var p=sc.style.position,t=sc.style.top;sc.style.position='relative';sc.style.top='0';var T=sc.offsetTop,H=T+sc.offsetHeight;sc.style.position=p;sc.style.top=t;
   if(H===m.H&&T===m.T)return;m.H=H;m.T=T;f.style.height=H+'px';var g=fs.firstChild;g.style.height=H+'px';g.style.top=(-T)+'px';}addEventListener('load',m);addEventListener('resize',m);m();setTimeout(m,1500);})();</script>
+<style>
+/* la forêt continue derrière le banian : plus de trous bleus entre les troncs, dans des tons volontairement éteints */
+.fond-banian{background:linear-gradient(180deg,#173E96 0,#173E96 12%,#22305a 30%,#262a45 55%,#1f2236 100%)}
+.fond-banian::before{content:"";position:absolute;inset:0;background:url(banian-arriere.webp?v=14) 22% 100%/cover no-repeat,url(banian-arriere.webp?v=14) 70% 100%/auto 115% no-repeat;transform:scaleX(-1);opacity:.55;filter:brightness(.62) saturate(.6);
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 14%,#000 88%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 14%,#000 88%,transparent 100%)}
+.fond-banian i{z-index:1}.fond-banian b{z-index:2}
+</style>
 </body>
 </html>

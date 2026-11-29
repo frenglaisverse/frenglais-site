@@ -1649,9 +1649,12 @@ footer::after{opacity:.58}
 .fd-barre i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#E9AE3C,var(--corail))}
 .fondateurs.fd-proche .fd-cases>span{background:color-mix(in srgb,var(--corail) 18%,transparent)}
 .garantie .g-ico svg.g-pix,.garantie .g-ico svg.g-pix path{stroke:none!important}
-/* cours particuliers : une autre offre, un autre titre — le visage de Paul, un titre léger, la signature « avec Paul » */
-.os-titre{display:flex;align-items:center;gap:16px;margin-bottom:6px}
-.os-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none;box-shadow:0 0 0 2px #E9C48A,0 0 0 6px rgba(233,196,138,.15)}
-.o-solo .os-nom{font-weight:300;letter-spacing:-.02em;font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin:2px 0 0}
-.o-solo .os-nom em{display:block;font-style:italic;font-weight:500;color:#E9C48A;font-size:.62em;letter-spacing:0;margin-top:4px}
-.o-solo .os-titre .o-pour{margin:0}
+/* cours particuliers : une autre offre, un autre titre — fin et large, en or */
+.o-solo .os-nom{font-weight:300!important;letter-spacing:-.02em;font-size:clamp(30px,3.6vw,40px)!important;line-height:1.05;margin:2px 0 6px;color:#F3E6CC}
+.o-solo .os-essai{margin:4px 0 12px;font-size:14.5px;color:var(--encre)}.o-solo .os-essai b{color:#E9C48A}
+.o-solo .os-avis{margin:0 0 14px;padding:10px 0 10px 14px;border-left:2px solid rgba(233,196,138,.6)}
+.o-solo .os-avis p{margin:0;font-style:italic;font-size:14.5px;line-height:1.5;color:var(--encre)}
+.o-solo .os-avis-src{display:block;margin-top:4px;font:500 11.5px var(--f-mono);color:var(--doux)}
+/* cours particuliers : même carte brune en mobile qu'en ordinateur (verre opaque, sans flou) */
+@media (hover:none),(max-width:820px){.offre.o-prive{--fond:linear-gradient(160deg,rgba(255,250,238,.95),rgba(246,234,208,.9))}}
+@media (hover:none) and (prefers-color-scheme:dark),(max-width:820px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .offre.o-prive{--fond:linear-gradient(160deg,rgba(70,58,38,.94),rgba(36,30,22,.94))}}

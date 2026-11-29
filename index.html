@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611300010">
+<link rel="stylesheet" href="style.css?v=202611300030">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -235,24 +235,24 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
     </details>
     <article class="offre o-prive o-solo" data-offre="solo"><canvas class="mousse o-mousse" data-relatif="1" data-pash="0.05" data-modele='[[0.03,8],[0.08,11],[0.13,6],[0.88,7],[0.93,10],[0.97,6]]' aria-hidden="true"></canvas>
       <div class="os-tete">
-        <div class="os-titre"><img class="os-avatar" src="paul.webp" alt="" width="64" height="64" loading="lazy"><div><p class="o-pour">Particuliers · en direct</p>
-        <h3 class="o-nom os-nom">Cours particuliers <em>avec Paul</em></h3></div></div>
+        <p class="o-pour">Particuliers · en direct</p>
+        <h3 class="o-nom os-nom">Cours particuliers</h3>
         <p class="o-promesse">En tête-à-tête, en visio : la Courbe des Temps appliquée à votre anglais, à votre rythme.</p>
         <div class="o-durees o-tailles" role="radiogroup" aria-label="Heures de cours par semaine"><button type="button" role="radio" data-k="1" aria-checked="true">1 h</button><button type="button" role="radio" data-k="2">2 h</button><button type="button" role="radio" data-k="3">3 h</button><button type="button" role="radio" data-k="4">4 h</button><span class="o-tailles-u">par semaine</span></div>
         <div class="o-tarif o-tarif-solo"></div>
       </div>
       <div class="os-corps">
         <ul class="o-liste">
-          <li>Chaque semaine, de 1 à 4 heures de cours individuels en visio</li>
-          <li>Accès aux 24 modules de L'Intégral</li>
-          <li>Entre les cours : un exercice Courbe tous les 3 jours, et un compte rendu écrit après chaque cours</li>
+          <li>De 1 à 4 heures de cours individuels par semaine, en visio</li>
+          <li>Les 24 modules de L'Intégral, et un compte rendu écrit après chaque cours</li>
           <li>Test d'entrée, test de sortie et certificat de niveau</li>
-          <li>Un séminaire par mois avec Paul</li>
-          <li>Préparation aux tests et examens : TOEIC, IELTS, TOEFL, concours et écoles spécialisées</li>
+          <li>Préparation TOEIC, IELTS, TOEFL et concours</li>
         </ul>
+        <p class="os-essai"><b>Cours d'essai de 20 min</b> pour faire connaissance et situer votre niveau.</p>
+        <blockquote class="os-avis"><p>« Les cours se déroulent dans une bonne ambiance et on progresse sans avoir peur de faire des erreurs. »</p><span class="os-avis-src">Emilie A. · avis Trustpilot, novembre 2026</span></blockquote>
         <p class="o-note">Programme et tarif établis sur devis, selon votre objectif et votre rythme. Sans engagement de durée, report sans frais jusqu'à 24 h avant le cours.</p>
         <p class="o-limite"><span aria-hidden="true"></span>Places limitées<a class="o-etoile" href="#pourquoi-limite" aria-label="Pourquoi des places limitées ?">✦</a></p>
-        <a class="o-cta" href="#devis">Demander un devis</a>
+        <a class="o-cta" href="#devis" data-essai="1">Réserver mon cours d'essai</a>
       </div>
     </article>
   </section>
@@ -577,7 +577,7 @@ function x3(v){return v/3}
 function remplir(profil,formule,msg){var x=document.getElementById(profil);if(x){x.checked=true;x.dispatchEvent(new Event('change',{bubbles:true}));}
   var f=document.getElementById('f-duree');if(f){for(var o of f.options)if(o.value===formule)f.value=formule;}
   var m=document.getElementById('f-msg');if(m&&!m.value)m.value=msg;}
-var sc=document.querySelector('[data-offre="solo"]');if(sc){var nc='1',ts=sc.querySelector('.o-tarif-solo');var majs=function(){ts.innerHTML='<p class="o-prix-grand"><b>Sur devis</b><span>selon votre objectif et votre rythme</span></p>';};majs();sc.addEventListener('click',function(ev){var k=ev.target.closest('[data-k]');if(k){nc=k.dataset.k;sc.querySelectorAll('[data-k]').forEach(function(x){x.setAttribute('aria-checked',x===k)});majs();}});sc.querySelector('.o-cta').addEventListener('click',function(){var fm=document.getElementById('f-msg');if(fm&&/^Cours particuliers, \d h par semaine\. Mon objectif : $/.test(fm.value))fm.value='';remplir('p-part','Cours particuliers','Cours particuliers, '+nc+' h par semaine. Mon objectif : ');var fd=document.getElementById('f-duree');if(fd)fd.dispatchEvent(new Event('change',{bubbles:true}));var fh=document.getElementById('f-heures');if(fh){fh.value=nc+' h';fh.dispatchEvent(new Event('change',{bubbles:true}));}});}
+var sc=document.querySelector('[data-offre="solo"]');if(sc){var nc='1',ts=sc.querySelector('.o-tarif-solo');var majs=function(){ts.innerHTML='<p class="o-prix-grand"><b>Sur devis</b><span>selon votre objectif et votre rythme</span></p>';};majs();sc.addEventListener('click',function(ev){var k=ev.target.closest('[data-k]');if(k){nc=k.dataset.k;sc.querySelectorAll('[data-k]').forEach(function(x){x.setAttribute('aria-checked',x===k)});majs();}});sc.querySelector('.o-cta').addEventListener('click',function(){var fm=document.getElementById('f-msg');if(fm&&/^Cours (particuliers|d’essai)/.test(fm.value))fm.value='';remplir('p-part','Cours particuliers','Cours d’essai de 20 min, puis cours particuliers ('+nc+' h par semaine). Mon objectif : ');var fd=document.getElementById('f-duree');if(fd)fd.dispatchEvent(new Event('change',{bubbles:true}));var fh=document.getElementById('f-heures');if(fh){fh.value=nc+' h';fh.dispatchEvent(new Event('change',{bubbles:true}));}});}
 /* listes repliables : 4 éléments visibles, le reste derrière le bouton + */
 function replier(c){var L=c.querySelector('.o-liste');if(!L||c.dataset.offre==='solo')return;var b=c.querySelector('.o-plus');
   if(!b){b=document.createElement('button');b.type='button';b.className='o-plus';b.setAttribute('aria-expanded','false');L.after(b);

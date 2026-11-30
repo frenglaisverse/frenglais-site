@@ -522,7 +522,12 @@ textarea{min-height:84px;resize:vertical;font:13px var(--f-mono)}
 .vis .vg-b.auj i{box-shadow:0 0 10px #9CB8FF80}
 .vis-tete span{display:block;margin-top:4px;font-size:12px}
 .vis-moy{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.vis-maj{margin-top:8px}.vis-leg{display:inline-block;width:18px;height:0;border-top:2px solid #F4C95D;vertical-align:middle;margin-right:4px}
+.vis-maj{margin-top:8px}
+.tunnel{margin-top:26px;padding-top:18px;border-top:1px solid var(--trait)}.tunnel h3{margin:0 0 12px;font-size:16px}
+.tu-l{display:grid;grid-template-columns:minmax(120px,200px) 1fr 64px 84px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.tu-b{height:14px;border-radius:7px;background:color-mix(in srgb,var(--trait) 60%,transparent);overflow:hidden}.tu-b i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#4A6FD8,#9CB8FF)}
+.tu-l.achat .tu-b i{background:linear-gradient(90deg,#2E8B6E,#4FC79F)}
+.tu-l b{text-align:right;font-variant-numeric:tabular-nums}.tu-l em{font-style:normal;font-size:12.5px;text-align:right;opacity:.75}.tu-l em.fuite{color:#E8836F;opacity:1}.vis-leg{display:inline-block;width:18px;height:0;border-top:2px solid #F4C95D;vertical-align:middle;margin-right:4px}
 .ag-tete{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}.ag-nav{display:flex;align-items:center;gap:6px}.ag-nav .btn{min-height:34px;padding:6px 12px}.ag-nav b{margin-left:8px;font-size:15px}
 .ag{margin-top:14px;overflow-x:auto}.ag-grille{display:grid;grid-template-columns:44px repeat(var(--j),minmax(96px,1fr));min-width:calc(44px + var(--j) * 96px)}
 .ag-jour{text-align:center;font-size:12px;padding:6px 0;color:var(--doux);border-bottom:1px solid var(--trait)}.ag-jour b{display:block;font-size:18px;color:var(--encre);font-weight:600}.ag-jour.auj b{color:#fff;background:var(--bleu);border-radius:99px;width:32px;height:32px;line-height:32px;margin:2px auto 0}
@@ -842,7 +847,8 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
     <div class="vg-choix" role="tablist"><button type="button" data-vg="jours" aria-selected="true">30 jours</button><button type="button" data-vg="mois" aria-selected="false">12 mois</button></div></div>
     <div class="vg" id="vg" aria-label="Ventes"></div>
     <div class="vis-tete"><div><small class="doux">Visiteurs · 30 jours</small><b id="vis-tot">–</b></div><div><small class="doux">Aujourd'hui</small><b id="vis-auj">–</b></div><div><small class="doux">Moyenne · 7 jours</small><b id="vis-moy">–</b></div><div><small class="doux">Visiteurs → achat</small><b id="vis-conv">–</b><span class="doux petit" id="vis-conv-s"></span></div></div>
-    <div class="vg vis" id="vis" aria-label="Visiteurs par jour"></div><p class="doux petit" id="vis-etat" hidden></p><p class="doux petit vis-maj"><i class="vis-leg"></i> moyenne sur 7 jours · <span id="vis-maj"></span></p>
+    <div class="vg vis" id="vis" aria-label="Visiteurs par jour"></div><p class="doux petit" id="vis-etat" hidden></p><div class="tunnel" id="tunnel" hidden><h3>Le tunnel <span class="doux petit">depuis l’ouverture de la vente · visiteurs uniques</span></h3><div id="tunnel-l"></div><p class="doux petit" id="tunnel-n"></p></div>
+    <p class="doux petit vis-maj"><i class="vis-leg"></i> moyenne sur 7 jours · <span id="vis-maj"></span></p>
     <details class="ventes-detail"><summary class="doux petit">Détail des ventes</summary><div id="ventes-liste" class="doux petit">Chargement…</div><p id="purge-box" hidden style="margin-top:10px"><button type="button" class="btn btn-sec" id="purge">Effacer les ventes de test</button> <span class="doux petit">Mode test uniquement : supprime ces ventes, leurs accès et remet le compteur Fondateurs à zéro.</span></p></details>
     <div class="pf-grille">
       <article class="pf-c" id="pf-cours"><header><span class="pf-lab">Cours particuliers</span><small class="pf-maj" id="pf-cours-maj"></small></header><strong class="pf-v" id="pf-cours-v">–</strong>
@@ -1366,6 +1372,12 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
     document.getElementById('vis-tot').textContent = nf(tot); document.getElementById('vis-auj').textContent = nf(C[29].n);
     const OUV = '2026-11-30', vo = Object.entries(j.jours).filter(([d]) => d >= OUV).reduce((a, [, n]) => a + n, 0), nv = vgDonnees.filter(v => cle2(v.t) >= OUV).length;
     document.getElementById('vis-conv').textContent = vo ? (nv / vo * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %' : '–';
+    const T = j.tunnel || {}, ET = [['Visiteurs', vo], ['Ont vu les formations', T['tunnel-formations']], ['Page de paiement', T['paiement.html']], ['Coordonnées', T['tunnel-etape-2']], ['Vérification', T['tunnel-etape-3']], ['Partis vers Stripe', T['tunnel-stripe']], ['Achats', nv]];
+    const tz = document.getElementById('tunnel'); tz.hidden = !vo;
+    if (vo) { let pire = null; document.getElementById('tunnel-l').innerHTML = ET.map(([l, n], i) => { n = n || 0; const prev = i ? (ET[i - 1][1] || 0) : 0, taux = i && prev ? Math.round(n / prev * 100) : null; if (i > 1 && i < ET.length && prev >= 5 && (pire === null || taux < pire.t)) pire = { t: taux, l };
+        return `<div class="tu-l${i === ET.length - 1 ? ' achat' : ''}"><span>${l}</span><div class="tu-b"><i style="width:${Math.max(n ? 1.5 : 0, n / vo * 100)}%"></i></div><b>${nf(n)}</b><em data-t="${taux ?? ''}">${i ? (taux === null ? '–' : taux + ' % ←') : '100 %'}</em></div>`; }).join('');
+      if (pire) document.querySelectorAll('#tunnel-l em').forEach(e => { if (e.dataset.t === String(pire.t) && e.closest('.tu-l').firstChild.textContent === pire.l) e.classList.add('fuite'); });
+      document.getElementById('tunnel-n').textContent = pire ? 'La plus grosse fuite : « ' + pire.l + ' » (' + pire.t + ' % passent de l’étape précédente). C’est là qu’un changement rapporte le plus.' : 'Pas encore assez de passages pour repérer une fuite (il en faut au moins 5 par étape).'; }
     document.getElementById('vis-conv-s').textContent = nv + ' vente' + (nv > 1 ? 's' : '') + ' / ' + nf(vo) + ' visiteurs depuis l’ouverture' + (nv < 30 ? ' · encore imprécis' : '');
     const max = Math.max(4, ...C.map(x => Math.max(x.n, x.m7))), pas = Math.ceil(max / 4 / (max > 40 ? 10 : 1)) * (max > 40 ? 10 : 1), haut = Math.ceil(max / pas) * pas;
     let y = '<div class="vg-y">', l = ''; for (let v = 0; v <= haut; v += pas) { y += `<span style="bottom:${v / haut * 100}%">${v}</span>`; if (v) l += `<i class="vg-l" style="bottom:${v / haut * 100}%"></i>`; } y += '</div>';

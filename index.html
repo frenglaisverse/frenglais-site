@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611301120">
+<link rel="stylesheet" href="style.css?v=202611301935">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -28,7 +28,9 @@ document.addEventListener('click',function(e){var g=window.goatcounter;if(!g||!g
 if(a.matches('.nav-devis'))n='menu-devis';else if(a.matches('.nav-eleve'))n='menu-espace-eleve';else if(a.matches('.btn-coffret')){var c=a.closest('[data-public]');n='coffret-devis-'+(c?c.getAttribute('data-public'):'');}
 else if(a.matches('.solo-cta'))n='solo-acces';else if(h.indexOf('introduction.html')===0)n='essai-introduction';else if(h.indexOf('#devis')===0)n='devis-lien';else if(h.indexOf('trustpilot')>-1)n='trustpilot';else if(h.indexOf('amazon')>-1)n='livre-amazon';
 else if(h.indexOf('fulbright')>-1)n='carte-fulbright';else if(h.indexOf('wlu.edu')>-1)n='carte-article';else if(h.indexOf('youtube')>-1)n='youtube';else if(h.indexOf('instagram')>-1)n='instagram';else if(h.indexOf('tiktok')>-1)n='tiktok';
-else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')===0)n='jeu-courbe';if(n)g.count({path:'clic-'+n,title:n,event:true});},true);</script>
+else if(h.indexOf('paiement.html')===0)n='vers-paiement';else if(h.indexOf('test-niveau')===0)n='test-niveau';else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')===0)n='jeu-courbe';if(n)g.count({path:'clic-'+n,title:n,event:true});},true);</script>
+<script>/* tunnel : la grille des formations a été vue (une fois par visite) */
+(function(){var f=document.getElementById('formations');if(!f||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){if(!es.some(function(e){return e.isIntersecting}))return;o.disconnect();(function envoi(k){var g=window.goatcounter;if(g&&g.count)g.count({path:'tunnel-formations',title:'formations',event:true});else if(k<6)setTimeout(function(){envoi(k+1)},1500);})(0);},{threshold:.25});o.observe(f);})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"EducationalOrganization","@id":"https://frenglais.co/#org","name":"Frenglais","url":"https://frenglais.co/","logo":"https://frenglais.co/logo-nav.png","email":"contact@frenglais.co","description":"Formations d'anglais en ligne pour particuliers et entreprises, construites sur la méthode de la Courbe des Temps.","founder":{"@id":"https://frenglais.co/#paul"},"sameAs":["https://www.linkedin.com/company/111627291/","https://www.youtube.com/@PaulowFrenglais","https://www.instagram.com/paulowfrenglais/","https://www.tiktok.com/@paulowfrenglais","https://fr.trustpilot.com/review/frenglais.co"]},
 {"@type":"Person","@id":"https://frenglais.co/#paul","name":"Paul Moreaux","jobTitle":"Fondateur de Frenglais","worksFor":{"@id":"https://frenglais.co/#org"},"sameAs":["https://columns.wlu.edu/meet-a-colleague-paul-moreaux/"]},
@@ -169,7 +171,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
           <li>Parcours adaptatif : les exercices s'ajustent à votre niveau</li>
           <li>Correction par IA entraînée à la Courbe des Temps : Manatee IA relit vos textes, chaque faute située et expliquée</li>
           <li>120 exercices d'entraînement, 5 par module : sprint, dictée, chasse aux erreurs, cartes mémoire</li>
-          <li>Manatee IA, à vie : entraîné chaque nuit à la Courbe des Temps, il vous corrige (3 relectures par jour)</li>
+          <li>Manatee IA, à vie : entraîné à la Courbe des Temps, il vous corrige (3 relectures par jour)</li>
           <li>Tests d'entrée et de sortie, certificat de niveau</li>
           <li>La Minute Courbe, chaque jour</li>
           <li>Un séminaire par mois avec Paul</li>
@@ -188,9 +190,9 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
         <p class="o-promesse">32 modules : L'Intégral, plus 8 modules avancés où vous parlez, et le retour personnel de Paul.</p>
         <div class="o-tarif"></div>
         <ul class="o-liste">
-          <li class="o-tout">Tout L'Intégral, plus :</li>
+          <li class="o-tout"><span class="o-tout-b">✓ Tout L'Intégral</span><span class="o-tout-p">inclus, plus :</span></li>
           <li>8 modules avancés à l'oral, soit 32 modules au total</li>
-          <li>Manatee IA, à vie et en libre accès : entraîné chaque nuit à la Courbe des Temps, il vous corrige tout ce que vous écrivez, mails compris</li>
+          <li>Manatee IA, à vie et en libre accès : entraîné à la Courbe des Temps, il vous corrige tout ce que vous écrivez, mails compris</li>
           <li>Retour vidéo personnel de Paul sur votre oral final</li>
           <li>La communauté privée des élèves</li>
           <li>Certificat de niveau signé</li>

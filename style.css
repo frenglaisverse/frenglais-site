@@ -1489,12 +1489,13 @@ footer::after{opacity:.58}
   .bandeau .nav-liens,.bandeau .nav-liens .nav-eleve,.ouv-scene,.ouv-verre,
   :is(.polaroid,.pol-grand) .pol-recto,.pol-grand .pol-verso,.pol-lire,.pol-buee,.vl-fermer{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .offre{-webkit-backdrop-filter:none;backdrop-filter:none;--fond:linear-gradient(160deg,rgba(255,255,255,.93),rgba(240,245,255,.86))}
+  .offre.o-phare{--fond:linear-gradient(165deg,rgba(28,58,140,.97),rgba(12,26,66,.98))}
   :is(.polaroid,.pol-grand) .pol-recto{background:linear-gradient(135deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.2) 45%,rgba(255,255,255,.14) 100%)!important}
   .ouv-scene{background:linear-gradient(150deg,rgba(78,108,180,.82),rgba(30,52,120,.9) 55%,rgba(14,28,72,.94))}
   .ouv-verre{background:linear-gradient(160deg,rgba(84,114,186,.8),rgba(34,58,128,.88) 55%,rgba(14,28,72,.92))}
   .pol-lire{background:rgba(14,27,61,.62)}
 }
-@media (hover:none) and (prefers-color-scheme:dark),(max-width:820px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .offre{--fond:linear-gradient(160deg,rgba(40,56,100,.94),rgba(22,32,64,.92))}}
+@media (hover:none) and (prefers-color-scheme:dark),(max-width:820px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .offre{--fond:linear-gradient(160deg,rgba(40,56,100,.94),rgba(22,32,64,.92))}:root:not([data-theme="light"]) .offre.o-phare{--fond:linear-gradient(165deg,rgba(28,58,140,.97),rgba(12,26,66,.98))}}
 /* crédit de l'auteur : lisible sur la photo, sans crier */
 .hero .credits{display:inline-block;max-width:min(760px,100%);font-size:16.5px;line-height:1.45;font-weight:500;color:#fff;background:rgba(10,19,48,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:10px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.2);text-shadow:none;width:fit-content}
 .hero .credits .insec{color:#FFD25A;font-style:italic}
@@ -1720,3 +1721,12 @@ html,body{overflow-x:clip}
   :is(.polaroid,.pol-grand) .pol-drapeaux{grid-column:2;grid-row:2;margin-top:3cqi!important;align-self:center}
   :is(.polaroid,.pol-grand) .pol-role{grid-row:3}
 }
+/* Signature : « Tout L'Intégral » bien visible */
+.o-tout{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.o-tout-b{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-weight:700;font-size:15.5px;letter-spacing:-.01em;color:#fff;background:linear-gradient(135deg,#1C49A5,#3F6FE0);box-shadow:0 6px 18px -8px rgba(28,73,165,.7),inset 0 0 0 1px rgba(255,255,255,.18)}
+.o-tout-p{font-weight:600;color:var(--encre)}
+.o-phare .o-tout-b{background:linear-gradient(180deg,#fff,#E6EDFC);color:#0E1E4A;box-shadow:0 8px 22px -10px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.6)}
+/* Cours particuliers : titre lisible en mode clair (crème sur crème auparavant) */
+.o-solo .os-nom{color:#3A2A10}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .o-solo .os-nom{color:#F3E6CC}}
+[data-theme="dark"] .o-solo .os-nom{color:#F3E6CC}

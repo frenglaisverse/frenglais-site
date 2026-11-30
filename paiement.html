@@ -241,7 +241,8 @@ function erreurs2(){var c=client(),e=[];document.querySelectorAll('.tn-champ').f
   if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c.email))mq('c-email','un e-mail valide');else if(c.email.toLowerCase()!==val('c-email2').toLowerCase())mq('c-email2','deux e-mails identiques');
   if(!c.adresse.ligne1)mq('c-ligne1','l’adresse');if(!c.adresse.cp)mq('c-cp','le code postal');if(!c.adresse.ville)mq('c-ville','la ville');
   return e.length?'À compléter : '+e.join(', ')+'.':'';}
-function aller(n){if(n===2&&kdo()&&!val('kdo-pour')){$('kdo-pour').parentNode.classList.add('err');$('kdo-pour').focus();return;}
+var TUN={};function tunnel(n){if(TUN[n])return;TUN[n]=1;var g=window.goatcounter;if(g&&g.count)g.count({path:'tunnel-'+n,title:n,event:true});else setTimeout(function(){TUN[n]=0;if(window.goatcounter&&goatcounter.count)tunnel(n);},1500);}
+function aller(n){if(n>1)tunnel('etape-'+n);if(n===2&&kdo()&&!val('kdo-pour')){$('kdo-pour').parentNode.classList.add('err');$('kdo-pour').focus();return;}
   if(n===3){var e=erreurs2();$('err-2').textContent=e;if(e)return;}
   if(n>=2&&!v('formule'))return;
   etape=n;document.querySelectorAll('[data-etape]').forEach(function(s){s.hidden=+s.dataset.etape!==n});
@@ -251,7 +252,7 @@ function aller(n){if(n===2&&kdo()&&!val('kdo-pour')){$('kdo-pour').parentNode.cl
 document.addEventListener('click',function(e){var b=e.target.closest('[data-suivant]');if(b)aller(+b.dataset.suivant);});
 document.addEventListener('input',maj);document.addEventListener('change',maj);
 ['k-cgv','k-retract','k-3x'].forEach(function(i){$(i).addEventListener('change',verifCases)});
-$('payer').addEventListener('click',async function(){var b=this;b.disabled=true;b.textContent='Connexion à Stripe…';$('err-3').textContent='';
+$('payer').addEventListener('click',async function(){tunnel('stripe');var b=this;b.disabled=true;b.textContent='Connexion à Stripe…';$('err-3').textContent='';
   var F=eff();
   try{var r=await fetch(API+'/paiement/session',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({essai1:/[?&]essai=1/.test(location.search)&&!!cle,formule:v('formule'),mode:v('mode'),client:client(),cgv:$('k-cgv').checked,renonciation:$('k-retract').checked,cadeau:kdo(),pour:val('kdo-pour'),de:val('kdo-de')||val('c-prenom'),message:val('kdo-msg'),echeancier:$('k-3x').checked,rappel:$('k-rappel').checked,parrain:PAR&&!kdo()?PAR.code:'',option:$('k-opt').checked,montantVu:F.montant,cle:cle})});
     var j=await r.json();if(j.url){$('tn-etapes').lastElementChild.className='on';location.href=j.url;return;}

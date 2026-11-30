@@ -413,8 +413,8 @@
     exiger(`Faites les ${X.length} exercices.`); un(); if (E.faits[E.step]) valider();
   }
 
-  /* 9 · ma version : écriture libre, corrigée par le lamantin */
-  /* le lamantin parle frenglais, de plus en plus anglais au fil des modules : 1–8 léger, 9–16 moitié-moitié, 17–24 surtout anglais, 25–32 anglais seul */
+  /* 9 · ma version : écriture libre, corrigée par Manatee IA */
+  /* Manatee IA parle frenglais, de plus en plus anglais au fil des modules : 1–8 léger, 9–16 moitié-moitié, 17–24 surtout anglais, 25–32 anglais seul */
   const NIV_LAM = N <= 8 ? 0 : N <= 16 ? 1 : N <= 24 ? 2 : 3;
   const LAM = (k, ...a) => {
     const T = {
@@ -434,7 +434,7 @@
     }[k][NIV_LAM];
     return typeof T === 'function' ? T(...a) : T;
   };
-  /* relecture du lamantin IA (élève connecté) : une fois la forme validée par les règles, l'IA relit le reste et situe chaque faute dans le texte */
+  /* relecture de Manatee IA (élève connecté) : une fois la forme validée par les règles, l'IA relit le reste et situe chaque faute dans le texte */
   async function relireIA(txt, msg, consigne){
     let S0 = null; try { S0 = JSON.parse(localStorage.getItem('frg-session') || 'null'); } catch (e) {}
     if (!S0 || !S0.jeton) return;
@@ -448,11 +448,11 @@
     } catch (e) { att.remove(); }
   }
   function chatUI(z, titre, sousTitre){
-    z.append(el(`<div class="chat" id="chat"><div class="chat-tete">${AV}<div><b>Le lamantin</b><small>${sousTitre}</small></div></div></div>
+    z.append(el(`<div class="chat" id="chat"><div class="chat-tete">${AV}<div><b>Manatee IA</b><small>${sousTitre}</small></div></div></div>
       <div class="saisie-chat"><textarea id="t" rows="1" placeholder="${titre}" aria-label="Votre texte"></textarea><button class="envoyer" id="env" type="button" aria-label="Envoyer">${ENV}</button></div>`));
     const chat = z.querySelector('#chat');
     const msg = (qui, html) => { const d = document.createElement('div'); d.className = 'msg ' + qui; d.innerHTML = html; chat.append(d); chat.scrollTop = chat.scrollHeight; return d; };
-    const ecrit = f => { const d = document.createElement('div'); d.className = 'ecrit'; d.textContent = 'Le lamantin écrit…'; chat.append(d); chat.scrollTop = chat.scrollHeight; setTimeout(() => { d.remove(); f(); }, 800); };
+    const ecrit = f => { const d = document.createElement('div'); d.className = 'ecrit'; d.textContent = 'Manatee IA écrit…'; chat.append(d); chat.scrollTop = chat.scrollHeight; setTimeout(() => { d.remove(); f(); }, 800); };
     const t = z.querySelector('#t'); t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); z.querySelector('#env').click(); } });
     const taille = () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 160) + 'px'; }; t.addEventListener('input', taille); setTimeout(taille, 0); z.querySelector('#env').addEventListener('click', () => setTimeout(taille, 0));
     return { msg, ecrit, t, env: z.querySelector('#env') };
@@ -464,7 +464,7 @@
     if (D.motsM1) { const mots = (M1.nuage || []).map(x => typeof x === 'string' ? x : (x.struct || x.corr || x.brut)).filter(Boolean);
       z.append(el(mots.length ? `<div class="retour-msg info"><b>Vos mots du module 1 :</b> ${mots.map(m => `<span class="pastille-mot">${esc(m)}</span>`).join(' ')}</div>` : '<p class="doux petit">Vos mots du module 1 apparaîtront ici une fois le module 1 fait sur cet appareil.</p>')); }
     const ui = chatUI(z, 'En anglais…', 'Il corrige la forme, jamais ce que vous racontez.');
-    z.append(el('<p class="provisoire">Le lamantin vérifie d\'abord vos codes et l\'ordre des mots. Quand c\'est propre, il relit tout le texte avec son IA entraînée à la Courbe des Temps.</p>'));
+    z.append(el('<p class="provisoire">Manatee IA vérifie d\'abord vos codes et l\'ordre des mots. Quand c\'est propre, il relit tout le texte avec son IA entraînée à la Courbe des Temps.</p>'));
     const essais = {};
     ui.msg('lui', V.relance ? `Hi${E.prenom ? ' ' + esc(E.prenom) : ''}! ${esc(V.relance)}` : LAM('hello', E.prenom ? ' ' + esc(E.prenom) : ''));
     if (E.version) ui.t.value = E.version;
@@ -480,17 +480,17 @@
         E.erreurs = (E.erreurs || []).concat([...new Set(fautes.map(f => f[1].type))]); sauver();
         if (Object.values(essais).some(k => k >= 2) && ph.length >= min) { ui.msg('lui', LAM('garde')); valider(); }
       }); });
-    exiger(`Écrivez au moins ${min} phrases et envoyez-les au lamantin.`); if (E.faits[E.step]) valider();
+    exiger(`Écrivez au moins ${min} phrases et envoyez-les à Manatee IA.`); if (E.faits[E.step]) valider();
   }
 
-  /* 10 · le lamantin (conversation guidée) ou, dès le module 17, le cas pratique du secteur */
-  /* Temps 7 à voix haute : le lamantin pose trois questions (écrites). Après chaque réponse, un retour en pop-up. Rien ne quitte l'appareil. */
+  /* 10 · Manatee IA (conversation guidée) ou, dès le module 17, le cas pratique du secteur */
+  /* Temps 7 à voix haute : Manatee IA pose trois questions (écrites). Après chaque réponse, un retour en pop-up. Rien ne quitte l'appareil. */
   function lamantinOral(z){
     const L = parSecteur(D.lamantin), Q0 = L.questions, Q = [Q0[0], Q0[Math.floor(Q0.length / 2)], Q0[Q0.length - 1]].map(q => prenom(q));
     let k = 0, flux = null, rec = null, it = null;
     z.append(el(`<p class="eyebrow">${N >= 17 ? 'Temps 7 · Le cas pratique' : 'Temps 7 · À voix haute'}</p><h1>${N >= 17 && L.situation ? esc(L.situation) : 'Trois questions. Vous répondez à l\'oral.'}</h1>
-      <p>Le lamantin joue <b>${esc(L.role)}</b>. Touchez le micro, parlez 30 secondes au plus, en phrases complètes, puis réécoutez-vous. ${L.consigne || ''}</p>
-      <div class="chat" id="chat"><div class="chat-tete">${AV}<div><b>Le lamantin</b><small>joue ${esc(L.role)}</small></div></div></div>
+      <p>Manatee IA joue <b>${esc(L.role)}</b>. Touchez le micro, parlez 30 secondes au plus, en phrases complètes, puis réécoutez-vous. ${L.consigne || ''}</p>
+      <div class="chat" id="chat"><div class="chat-tete">${AV}<div><b>Manatee IA</b><small>joue ${esc(L.role)}</small></div></div></div>
       <div class="saisie-chat oral"><div class="pill-oral"><span class="rec-pt" aria-hidden="true"></span><span class="pill-tx">Répondre à voix haute</span><span class="tps" id="tps">30</span></div><button class="envoyer micro-b" id="go" type="button" aria-label="Répondre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button class="envoyer stop-b" id="stop" type="button" hidden aria-label="J'ai fini"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button></div>
       <p class="provisoire" id="note">Vos réponses restent sur cet appareil. Personne d'autre ne les entend.</p>`));
     const chat = z.querySelector('#chat'), go = z.querySelector('#go'), stop = z.querySelector('#stop'), tps = z.querySelector('#tps');
@@ -537,10 +537,10 @@
   }
   function lamantin(z){
     const L = parSecteur(D.lamantin), Q = L.questions; let k = 0, bilan = { ok:0, fautes:[] }; const logique = {};
-    z.append(el(`<p class="eyebrow">${N >= 17 ? 'Temps 7 · Le cas pratique' : 'Temps 7 · Le lamantin'}</p><h1>${N >= 17 ? esc(L.situation) : 'Cinq minutes de vraie conversation.'}</h1>
-      <p>Le lamantin joue <b>${esc(L.role)}</b>. Répondez en anglais, en phrases complètes. ${L.consigne || ''}</p>`));
+    z.append(el(`<p class="eyebrow">${N >= 17 ? 'Temps 7 · Le cas pratique' : 'Temps 7 · Manatee IA'}</p><h1>${N >= 17 ? esc(L.situation) : 'Cinq minutes de vraie conversation.'}</h1>
+      <p>Manatee IA joue <b>${esc(L.role)}</b>. Répondez en anglais, en phrases complètes. ${L.consigne || ''}</p>`));
     const ui = chatUI(z, 'Votre réponse…', 'joue ' + esc(L.role));
-    z.append(el('<p class="provisoire">Le lamantin suit un fil de questions et vérifie vos codes à chaque réponse.</p>'));
+    z.append(el('<p class="provisoire">Manatee IA suit un fil de questions et vérifie vos codes à chaque réponse.</p>'));
     ui.ecrit(() => ui.msg('lui', esc(prenom(Q[0]))));
     ui.env.addEventListener('click', () => { const txt = ui.t.value.trim(); if (!txt || k >= Q.length) return; ui.msg('moi', esc(txt)); ui.t.value = '';
       E.conv = (E.conv || []).slice(-9).concat([Q[k] + ' → ' + txt]); sauver();
@@ -554,7 +554,7 @@
         if (k < Q.length) ui.msg('lui', reprise + esc(prenom(Q[k])));
         else { ui.msg('lui', reprise + `Thanks${E.prenom ? ', ' + esc(E.prenom) : ''}!`);
           const f0 = bilan.fautes[0]; setTimeout(() => { ui.msg('lui', `${bilan.ok >= Q.length - 1 ? LAM('bilanOk') : LAM('bilanMoy')}${f0 ? `\n${LAM('surveiller')} : « ${esc(f0[0])} » → ${esc(f0[1].bon)}.` : '\n' + LAM('aucune')}`); valider(); }, 700); } }); });
-    exiger(`Répondez aux ${Q.length} messages du lamantin.`); if (E.faits[E.step]) valider();
+    exiger(`Répondez aux ${Q.length} messages de Manatee IA.`); if (E.faits[E.step]) valider();
   }
 
   /* 11 · trois fois plus vite : 90, 60, 45 secondes. Aux modules 12 et 32, on réécoute sa voix du module 1. */

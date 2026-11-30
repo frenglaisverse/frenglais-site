@@ -127,7 +127,7 @@ window.M1 = {
     immo:  'My name is Léa. I work in a real estate agency in Cannes. I show houses to buyers. I love old villas. Yesterday, I visited a house with a pool.'
   },
 
-  /* Temps 7 · le lamantin joue un rôle */
+  /* Temps 7 · Manatee IA joue un rôle */
   role: {
     pro:   ['un nouveau collègue américain', ['Hi! I\'m new here. What do you do in the team?','Nice! What did you do yesterday at work?','Cool. Do you like your job? Why?','What time does your day start?','Last one: what did you eat for lunch yesterday?']],
     hotel: ['un client qui arrive de Miami', ['Hi! I booked a room. What time does breakfast start?','Perfect. And what time does the pool open?','I arrived from Miami this morning. Where do you recommend for dinner?','Did you work here last summer?','Last one: what do guests usually ask you?']],

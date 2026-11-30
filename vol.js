@@ -1,4 +1,4 @@
-/* Frenglais · « Le lamantin volant » : un mot français en haut, des portes en anglais. Passez par la bonne traduction.
+/* Frenglais · « Manatee volant » : un mot français en haut, des portes en anglais. Passez par la bonne traduction.
    Une erreur ou un choc : on recommence du début. Plus on avance, plus ça va vite, plus il y a de portes, plus les mots sont durs.
    Plus de 300 mots par liste, mélangés à chaque partie : personne n'arrive au bout. */
 (function(){
@@ -59,7 +59,7 @@
       p.y.forEach((y, i) => { cx.fillStyle = '#2E8B6E'; cx.fillRect(p.x - 6, y - p.gap / 2 - 6, lg + 12, 6); cx.fillRect(p.x - 6, y + p.gap / 2, lg + 12, 6);
         cx.font = '21px VT323, monospace'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
         const t = p.ch[i], w = cx.measureText(t).width + 18, bx = p.x + lg / 2; cx.fillStyle = '#FFD25A'; cx.fillRect(bx - w / 2, y - 13, w, 26); cx.fillStyle = '#0E1B3D'; cx.fillText(t, bx, y + 1); }); });
-    /* le lamantin */
+    /* Manatee */
     if (perso) { cx.save(); cx.translate(perso.x, perso.y); cx.rotate(Math.max(-.5, Math.min(.9, perso.v * .07)));
       if (img.complete && img.naturalWidth) { cx.beginPath(); cx.arc(0, 0, 23, 0, 7); cx.closePath(); cx.fillStyle = '#9DBBFA'; cx.fill(); cx.save(); cx.clip(); cx.drawImage(img, -26, -26, 52, 52); cx.restore(); cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.stroke(); } else { cx.fillStyle = '#9DBBFA'; cx.beginPath(); cx.arc(0, 0, 18, 0, 7); cx.fill(); } cx.restore(); }
     /* le mot à traduire et le score */
@@ -70,7 +70,7 @@
   }
 
   function menu(tete){ etat = 'menu'; z.hidden = false; const M = lire('frg-vol', {});
-    z.innerHTML = `${tete || '<h1>Le lamantin volant</h1><p>Passe par la bonne traduction. Touche pour voler.</p><p class="doux">Une erreur : retour au début.</p>'}
+    z.innerHTML = `${tete || '<h1>Manatee volant</h1><p>Passe par la bonne traduction. Touche pour voler.</p><p class="doux">Une erreur : retour au début.</p>'}
       <div class="vl-listes">${Object.entries(LISTES).map(([k, n]) => `<button type="button" class="puce ${k === liste ? 'ok' : ''}" data-l="${k}">${n}<small>${M[k] ? 'record ' + M[k] : ''}</small></button>`).join('')}</div>
       <label class="vl-son"><input type="checkbox" id="son" ${lire('frg-vol-son', true) ? 'checked' : ''}> 🔊 Dire chaque mot réussi</label><div class="en-nav"><button class="btn plein" id="go" type="button">${etat === 'menu' && tete ? 'Rejouer' : 'Jouer'}</button></div>`;
     z.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => { liste = b.dataset.l; z.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('ok', x === b)); }));

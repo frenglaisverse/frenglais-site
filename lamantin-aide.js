@@ -1,4 +1,4 @@
-/* Lamantin d'aide : un tiroir qu'on étire depuis le bord droit de l'écran (site et espace élève).
+/* Manatee, l'aide : un tiroir qu'on étire depuis le bord droit de l'écran (site et espace élève).
    Répond aux questions pratiques ; ce qu'il ne sait pas part à Paul (Telegram), qui répond par e-mail. */
 (function () {
   if (window.FRG_AIDE) return; window.FRG_AIDE = 1;
@@ -30,7 +30,7 @@
     '.la-m.a{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:5px}.la-m.u{align-self:flex-end;background:linear-gradient(180deg,#2E62D0,#1C49A5);border-bottom-right-radius:5px}' +
     '.la-m.p{opacity:.65}.la-m.p i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#fff;animation:laP 1s infinite}.la-m.p i:nth-child(2){animation-delay:.15s}.la-m.p i:nth-child(3){animation-delay:.3s}' +
     '@keyframes laP{0%,100%{opacity:.25}50%{opacity:1}}' +
-    '.la-puces{display:flex;flex-wrap:wrap;gap:7px;padding:2px 16px 10px 26px}.la-puces button{font:13px inherit;font-family:inherit;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#DCE5FA;cursor:pointer}.la-puces button:hover{border-color:#9CB8FF}' +
+    '.la-puces{display:flex;flex-wrap:wrap;gap:7px;padding:2px 16px 10px 26px}.la-puces button{font:13px inherit;font-family:inherit;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#DCE5FA;cursor:pointer}.la-puces button:hover{border-color:#9CB8FF}.la-puces button.la-sec{border-style:dashed;color:#9FB0D4}' +
     '.la-paul{margin:2px 0 4px;align-self:flex-start;font:600 13.5px inherit;font-family:inherit;padding:9px 14px;border-radius:999px;border:0;background:#F0766F;color:#fff;cursor:pointer}' +
     '.la-pan form{margin:0}.la-pan textarea,.la-pan input{min-height:0!important;box-sizing:border-box;width:auto}.la-form{display:flex!important;flex-direction:row!important;align-items:flex-end;gap:8px;padding:12px 14px 14px 26px;border-top:1px solid rgba(255,255,255,.09)}.la-form textarea{flex:1;min-width:0;resize:none;height:44px!important;max-height:110px;padding:11px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:15px inherit;font-family:inherit}' +
     '.la-form button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#2557BE;color:#fff;cursor:pointer;font-size:18px}.la-form button:disabled{opacity:.4}' +
@@ -69,31 +69,89 @@
   var largeur = function () { return pan.getBoundingClientRect().width || L; };
   var poser = function (x, anime) { pan.classList.toggle('anime', !!anime); pan.style.transform = mobile() ? 'translateX(' + x + 'px)' : 'translate(' + x + 'px,-50%)'; };
 
-  var salut = function () { return 'Hello ! Moi, c’est Manatee. Une question sur la formation, votre accès ou le paiement ? Je vous réponds tout de suite, et si je ne sais pas, je transmets à Paul.'; };
-  var PUCES = jeton() ? ['Quand s’ouvre mon prochain module ?', 'Le son ou le micro ne marche pas', 'Mon code de parrainage', 'Écrire à Paul']
-    : page === 'espace-eleve.html' ? ['Je n’ai pas reçu mes accès', 'Identifiant ou code refusé', 'Utilisé sur deux appareils', 'Écrire à Paul']
-    : /^paiement/.test(page) ? ['Mon paiement est refusé', 'Le paiement en 3 fois', 'La garantie de 7 jours', 'Écrire à Paul']
-    : page === 'cadeau.html' ? ['Mon code cadeau est refusé', 'Combien de temps est-il valable ?', 'Écrire à Paul']
-    : ['Quelle formule choisir ?', 'Le paiement en 3 fois', 'La garantie de 7 jours', 'Écrire à Paul'];
+  var salut = function () { return 'Hello ! Moi, c’est Manatee. Choisissez un thème, je vous guide pas à pas. Vous pouvez aussi écrire votre question directement.'; };
   var garder = function () { try { sessionStorage.setItem('frg-aide', JSON.stringify(msgs.slice(-20))); } catch (e) {} };
-  var bulle = function (r, t, cls) { var d = document.createElement('div'); d.className = 'la-m ' + r + (cls ? ' ' + cls : ''); d.innerHTML = r === 'a' ? lien(t) : esc(t); fil.appendChild(d); fil.scrollTop = fil.scrollHeight; return d; };
+  var bulle = function (r, t, cls) { var d = document.createElement('div'); d.className = 'la-m ' + r + (cls ? ' ' + cls : ''); d.innerHTML = r === 'a' ? lien(t) : esc(t); fil.appendChild(d); fil.scrollTop = fil.scrollHeight;
+    if (r === 'a' && d.offsetHeight > fil.clientHeight - 60) fil.scrollTop += d.getBoundingClientRect().top - fil.getBoundingClientRect().top - 54; return d; };
   var boutonPaul = function () { var b = document.createElement('button'); b.type = 'button'; b.className = 'la-paul'; b.textContent = 'Transmettre à Paul'; b.onclick = ecrirePaul; fil.appendChild(b); fil.scrollTop = fil.scrollHeight; };
+  /* le tunnel : du général au précis. Thèmes classés du plus probable au moins probable selon la page et la connexion.
+     Une feuille porte soit une réponse prête (r : instantanée, sans IA), soit ia:1 (la question part à Manatee côté serveur). */
+  var F = function (t, r) { return { t: t, r: r }; }, Q = function (t) { return { t: t, ia: 1 }; }, T = function (t, q, s) { return { t: t, q: q, s: s }; };
+  var SON = F('Je n’entends rien', 'Le plus souvent, c’est un réglage de l’appareil :\n1. Ordinateur : vérifiez le volume et la sortie choisie (Mac : Réglages Système › Son › Sortie ; Windows : icône haut-parleur en bas à droite › bon périphérique). Des écouteurs Bluetooth restés connectés captent souvent le son.\n2. Navigateur : l’onglet est peut-être coupé (clic droit sur l’onglet › Réactiver le son).\n3. Téléphone : montez le volume, coupez le mode silencieux (interrupteur sur le côté de l’iPhone), puis touchez une fois l’écran pour lancer l’audio.\n4. Rechargez la page.'),
+      MICRO = F('Mon micro ne marche pas', '1. Quand le navigateur demande l’accès au micro, choisissez Autoriser. Sinon : cadenas à gauche de l’adresse › Micro › Autoriser, puis rechargez.\n2. Ordinateur : Mac : Réglages Système › Confidentialité et sécurité › Micro › cochez votre navigateur. Windows : Paramètres › Confidentialité › Microphone › autorisez les applications. Vérifiez aussi le micro choisi en entrée.\n3. Zoom, Teams ou un autre onglet peuvent occuper le micro : fermez-les.\nVos enregistrements restent sur votre appareil.'),
+      VIDEO = F('La vidéo ne se lance pas', '1. Rechargez la page et vérifiez votre connexion (un autre site s’ouvre-t-il ?).\n2. Mettez à jour votre navigateur (Chrome, Safari, Firefox ou Edge récent).\n3. Désactivez un moment le bloqueur de publicité ou le mode économie de données.\n4. Sur téléphone, passez du Wi-Fi à la 4G (ou l’inverse) pour tester.'),
+      LENT = F('La page est lente ou mal affichée', '1. Rechargez la page.\n2. Fermez les autres onglets et applications lourdes.\n3. Mettez à jour votre navigateur ; essayez-en un autre pour comparer.\n4. Videz le cache si l’affichage reste figé (Mac : Cmd + Maj + R ; Windows : Ctrl + F5).'),
+      RECU = F('Je n’ai pas reçu mes accès', 'L’e-mail part dans la minute qui suit le paiement :\n1. Regardez dans les courriers indésirables, et l’onglet Promotions sur Gmail.\n2. Cherchez « Frenglais » ou contact@frenglais.co dans votre boîte.\n3. Vérifiez l’adresse saisie au paiement (une faute de frappe arrive vite).\nToujours rien après 15 minutes : transmettez à Paul, il vous renvoie tout.'),
+      CODE = F('Identifiant ou code refusé', '1. L’identifiant commence par une majuscule (par exemple Manatee34).\n2. Le code s’écrit avec ses tirets : FRG-XXXX-XXXX.\n3. Le plus sûr : copier-coller depuis l’e-mail, sans espace avant ni après.\n4. Le correcteur automatique du téléphone change parfois une lettre : vérifiez avant de valider.'),
+      DEUX = F('« Déjà utilisé sur deux appareils »', 'Vos accès valent pour deux appareils, par exemple un ordinateur et un téléphone. Un nouveau téléphone ou un navigateur réinitialisé compte comme un nouvel appareil : transmettez à Paul, il libère l’ancien.'),
+      SESSION = F('« Session terminée » ou déconnecté', '1. Rechargez la page et reconnectez-vous.\n2. La navigation privée efface la connexion à chaque fermeture : utilisez une fenêtre normale.\n3. Un nettoyeur de cookies peut avoir le même effet : ajoutez frenglais.co à ses exceptions.'),
+      PERDU = F('J’ai perdu mon code', 'Retrouvez d’abord l’e-mail d’accès (cherchez « Frenglais » dans votre boîte, indésirables compris). Introuvable : transmettez à Paul, il vous le renvoie.'),
+      BLOQUE = F('Un module reste verrouillé', 'Un module s’ouvre quand deux conditions sont réunies :\n1. Le précédent est validé à 90 % ou plus : refaire les étapes manquées suffit souvent.\n2. Sa date est arrivée : 4 modules la première semaine, puis 2 par semaine. La date s’affiche sur sa tuile, dans votre parcours.\nSi les deux sont remplies et qu’il reste fermé, rechargez la page.'),
+      PROCHAIN = F('Quand s’ouvre le prochain ?', 'La date s’affiche sur la tuile du module, dans votre parcours. Le rythme : 4 modules à la première connexion, puis 2 chaque semaine, à condition d’avoir validé le précédent à 90 %.'),
+      PROGRES = Q('Ma progression a disparu'),
+      IA = F('Manatee IA ne corrige plus', '1. Avec L’Intégral : 3 relectures par jour dans l’atelier (le compteur repart chaque jour) et 15 dans les modules.\n2. Sinon, réessayez dans quelques minutes : il est parfois très demandé.\n3. Vérifiez que vous êtes bien connecté à l’espace élève.'),
+      REFUSE = F('Mon paiement est refusé', '1. Validez le paiement dans l’application de votre banque ou avec le code reçu par SMS : c’est la cause la plus fréquente.\n2. Vérifiez le plafond de la carte (paiement en ligne souvent limité).\n3. Essayez une autre carte, Apple Pay ou Google Pay.\nRien n’est prélevé tant que le paiement n’est pas validé.'),
+      DOUBLE = F('Débité deux fois', 'Une simple réservation bancaire peut apparaître puis disparaître sous quelques jours. Si deux paiements sont bien passés, transmettez à Paul avec la date : il rembourse le doublon.'),
+      TROIS = F('Le paiement en 3 fois', 'Sans frais : le premier tiers est prélevé à l’achat, puis un tiers chaque mois, automatiquement, pendant deux mois. Si une mensualité échoue, de nouvelles tentatives sont faites ; mettez la carte à jour via le lien reçu de Stripe par e-mail.'),
+      GARANTIE = F('La garantie de 7 jours', 'Remboursement intégral sur simple e-mail à contact@frenglais.co dans les 7 jours suivant l’achat, tant que vous n’avez pas validé plus d’un module.'),
+      FACTURE = F('Ma facture', 'Elle est dans l’e-mail d’accès (lien vers la facture et le reçu). Pour une facture au nom d’une entreprise ou une correction de nom ou d’adresse, transmettez à Paul.'),
+      SUSP = F('Accès suspendu', 'Une mensualité du paiement en 3 fois n’est pas passée. Mettez votre carte à jour via le lien reçu de Stripe par e-mail : l’accès se rouvre dès le paiement. Pas de lien reçu : transmettez à Paul.'),
+      PARRAIN = F('Le parrainage', 'Votre code est dans votre espace élève. Votre filleul a 30 € de remise sur L’Intégral (50 € sur Signature) ; vous êtes remboursé de 20 € (40 € pour Signature) sur votre carte, 8 jours après son inscription, ou après sa 3e mensualité s’il paie en 3 fois.'),
+      CPF = F('CPF, OPCO, entreprise', 'Frenglais n’est pas certifié Qualiopi : ni CPF ni OPCO. Une entreprise peut en revanche payer directement, avec une facture à son nom. Pour une équipe : la formule Boardroom, sur devis (rubrique Devis).'),
+      CADEAU = F('Offrir la formation', 'Cochez « C’est un cadeau » au paiement : vous recevez un bon à imprimer avec un code, à activer sur frenglais.co/cadeau dans les 12 mois. L’accès démarre à l’activation.'),
+      CODECAD = F('Mon code cadeau est refusé', '1. Il a la forme CADEAU-XXXX-XXXX : copiez-collez-le sans espace.\n2. Un bon déjà activé a envoyé les accès à l’adresse saisie à l’activation : regardez dans cette boîte, indésirables compris.\n3. Un bon est valable 12 mois.'),
+      NIVEAU = F('Résultat du test non reçu', 'Le niveau n’est envoyé que par e-mail, dans la minute. Regardez dans les courriers indésirables et l’onglet Promotions, et vérifiez l’adresse saisie. Rien après 15 minutes : transmettez à Paul.'),
+      CHOIX = T('Quelle formule pour moi ?', 'Qu’est-ce qui vous ressemble le plus ?', [
+        Q('J’ai des bases mais je bloque à l’oral'), Q('Je débute, ou presque'), Q('C’est pour mon travail'), CPF,
+        F('Je ne connais pas mon niveau', 'Le test de niveau gratuit, de A1 à C2, prend une dizaine de minutes : frenglais.co/test-niveau.html. Le résultat arrive par e-mail.'),
+        Q('L’Intégral ou Signature ?')]),
+      PRIX = T('Prix et paiement', 'Sur quel point ?', [TROIS, GARANTIE, Q('Combien coûte chaque formule ?'), CPF, CADEAU]),
+      FONCTION = T('Comment ça marche', 'Qu’aimeriez-vous savoir ?', [
+        F('Combien de temps par jour ?', 'Un à deux modules par semaine, de 45 minutes à 1 heure chacun, quand vous voulez, plus une minute par jour. Aucun rendez-vous imposé, accès à vie.'),
+        Q('C’est quoi la Courbe des Temps ?'), Q('Que fait Manatee IA ?'),
+        F('Essayer avant d’acheter', 'Oui : l’introduction de 10 minutes est offerte, sans inscription (frenglais.co/introduction.html), et le test de niveau est gratuit (frenglais.co/test-niveau.html).')]),
+      TECH = T('Son, micro ou vidéo', 'Qu’est-ce qui ne marche pas ?', [SON, MICRO, VIDEO, LENT]),
+      CONNEXION = T('Connexion et accès', 'Que se passe-t-il ?', [RECU, CODE, SESSION, DEUX, PERDU]),
+      MODULES = T('Un module ou ma progression', 'Plutôt :', [BLOQUE, PROCHAIN, PROGRES]),
+      COMPTE = T('Paiement, facture, parrainage', 'Sur quel point ?', [FACTURE, PARRAIN, SUSP, GARANTIE]);
+  var RACINE = { s: jeton() ? [TECH, MODULES, IA, CONNEXION, COMPTE]
+    : page === 'espace-eleve.html' ? [CONNEXION, TECH, T('Je n’ai pas encore de formation', 'Que voulez-vous savoir ?', [CHOIX, PRIX, FONCTION])]
+    : page === 'paiement-merci.html' ? [RECU, CODE, FACTURE, TROIS]
+    : /^paiement/.test(page) ? [REFUSE, TROIS, GARANTIE, T('Facture ou entreprise', 'Plutôt :', [FACTURE, CPF]), CADEAU, PARRAIN, DOUBLE]
+    : page === 'cadeau.html' ? [CODECAD, RECU, CADEAU]
+    : page === 'test-niveau.html' ? [NIVEAU, T('Et après le test ?', 'Qu’aimeriez-vous savoir ?', [CHOIX, PRIX, FONCTION]), LENT]
+    : [CHOIX, PRIX, FONCTION, CADEAU, TECH] };
+  var noeud = RACINE, AUTRES = '← Autres questions';
+  var montrerPuces = function (n, apres) { noeud = n;
+    var l = apres ? ['C’est réglé, merci', 'Toujours bloqué', AUTRES] : n.s.map(function (x) { return x.t; }).concat(n === RACINE ? ['Écrire à Paul'] : [AUTRES]);
+    puces.innerHTML = l.map(function (t) { return '<button type="button"' + (t === AUTRES || t === 'Écrire à Paul' ? ' class="la-sec"' : '') + '>' + esc(t) + '</button>'; }).join('');
+    puces.querySelectorAll('button').forEach(function (b, i) { b.onclick = function () { choisir(apres ? b.textContent : (n.s[i] || b.textContent)); }; }); };
+  var dire = function (r, t, p) { msgs.push({ r: r, t: t, p: p }); bulle(r, t); garder(); };
+  function choisir(x) {
+    if (x === 'Écrire à Paul') return ecrirePaul();
+    if (x === AUTRES) { dire('a', 'Sur quoi d’autre puis-je vous aider ?'); return montrerPuces(RACINE); }
+    if (x === 'C’est réglé, merci') { dire('u', x); dire('a', 'Parfait. Bonne suite avec la Courbe !'); gc('regle'); return montrerPuces(RACINE); }
+    if (x === 'Toujours bloqué') { dire('u', x); dire('a', 'Dites-moi ce que vous voyez exactement : l’appareil, le navigateur et le message affiché. Je cherche avec vous, ou transmettez directement à Paul.', true); boutonPaul(); puces.innerHTML = ''; gc('bloque'); if (!mobile()) ta.focus(); return; }
+    gc('t-' + x.t.slice(0, 30));
+    if (x.ia) return envoyer(x.t);
+    dire('u', x.t);
+    if (x.s) { dire('a', x.q); return montrerPuces(x); }
+    dire('a', x.r); montrerPuces(x, true); }
   var dessiner = function () { fil.innerHTML = ''; bulle('a', salut()); msgs.forEach(function (m) { bulle(m.r, m.t); if (m.p) boutonPaul(); });
-    puces.innerHTML = msgs.length ? '' : PUCES.map(function (t) { return '<button type="button">' + esc(t) + '</button>'; }).join('');
-    puces.querySelectorAll('button').forEach(function (b) { b.onclick = function () { if (b.textContent === 'Écrire à Paul') ecrirePaul(); else envoyer(b.textContent); }; }); };
+    if (!attente && !pan.querySelector('.la-ecrire')) montrerPuces(msgs.length ? noeud : RACINE); };
 
   async function envoyer(t) { t = String(t || '').trim(); if (!t || attente) return; attente = true; puces.innerHTML = '';
     msgs.push({ r: 'u', t: t }); bulle('u', t); ta.value = ''; var p = bulle('a', '', 'p'); p.innerHTML = '<i></i><i></i><i></i>'; gc('question');
     var rep = 'Je n’arrive pas à joindre le serveur. Vérifiez votre connexion, ou écrivez à Paul : contact@frenglais.co.', tr = true;
     try { var r = await fetch(API + '/liste/aide', { method: 'POST', body: JSON.stringify({ messages: msgs.slice(-8), jeton: jeton(), page: location.pathname.split('/').pop() || 'index.html' }) }); var j = await r.json(); if (j && j.reponse) { rep = j.reponse; tr = !!j.transmettre; } } catch (e) {}
-    p.remove(); msgs.push({ r: 'a', t: rep, p: tr }); bulle('a', rep); if (tr) boutonPaul(); garder(); attente = false; }
+    p.remove(); msgs.push({ r: 'a', t: rep, p: tr }); bulle('a', rep); if (tr) boutonPaul(); garder(); attente = false; if (!tr) montrerPuces(noeud, true); else puces.innerHTML = ''; }
 
   function ecrirePaul() { if (pan.querySelector('.la-ecrire')) return; gc('paul');
     var co = !!jeton(), z = document.createElement('form'); z.className = 'la-ecrire';
     var der = ''; for (var k = msgs.length - 1; k >= 0; k--) if (msgs[k].r === 'u') { der = msgs[k].t; break; }
     z.innerHTML = (co ? '' : '<input type="email" required maxlength="120" placeholder="Votre e-mail (pour la réponse)" autocomplete="email">') + '<textarea maxlength="1500" placeholder="Votre message pour Paul">' + esc(der) + '</textarea><div class="la-l"><button type="submit">Envoyer à Paul</button><a href="#" class="la-annul">Annuler</a></div><p class="la-mini">Paul vous répond par e-mail dès que possible.</p>';
     form.hidden = true; puces.innerHTML = ''; pan.appendChild(z);
-    z.querySelector('.la-annul').onclick = function (e) { e.preventDefault(); z.remove(); form.hidden = false; };
+    z.querySelector('.la-annul').onclick = function (e) { e.preventDefault(); z.remove(); form.hidden = false; montrerPuces(RACINE); };
     z.onsubmit = async function (e) { e.preventDefault(); var b = z.querySelector('button'); b.disabled = true; b.textContent = 'Envoi…';
       var em = z.querySelector('input'), j = { ok: false };
       try { j = await (await fetch(API + '/liste/aide-paul', { method: 'POST', body: JSON.stringify({ message: z.querySelector('textarea').value, email: em ? em.value : '', jeton: jeton(), messages: msgs.slice(-6) }) })).json(); } catch (x) {}
@@ -111,7 +169,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ouvert) fermer(); });
   poser(largeur() + 20, false);
 
-  /* l'étirement : on tire le lamantin vers la gauche, le tiroir suit le doigt ; on relâche après un tiers, il s'ouvre */
+  /* l'étirement : on tire Manatee IA vers la gauche, le tiroir suit le doigt ; on relâche après un tiers, il s'ouvre */
   var tirer = function (el, depuisOuvert) {
     var x0 = 0, d = 0, actif = false, bouge = false;
     el.addEventListener('pointerdown', function (e) { e.preventDefault(); actif = true; bouge = false; x0 = e.clientX; d = 0; el.setPointerCapture(e.pointerId); if (!depuisOuvert) dessiner(); });

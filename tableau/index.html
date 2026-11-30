@@ -149,7 +149,7 @@ em{font-style:italic}
 .exo .phrase{font-size:18px;font-weight:500}
 .compteur{font:13px var(--f-mono);color:var(--doux)}
 
-/* le lamantin : bulles façon messagerie */
+/* Manatee IA : bulles façon messagerie */
 .chat{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:22px;background:var(--fond);border:1px solid var(--trait);max-height:min(62vh,560px);overflow-y:auto;scroll-behavior:smooth}
 .chat-tete{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--trait);margin-bottom:4px}
 .chat-tete b{font-size:15px}.chat-tete small{display:block;color:var(--doux);font-size:12.5px}
@@ -763,13 +763,13 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
     <div id="ae-res"></div>
   </section>
   <section class="carte" id="ia-test">
-    <div class="titre-ic"><span class="ic" style="--c:#2E8B6E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><div><h2>Tester le lamantin IA</h2><p class="doux petit">Collez un texte d'élève : chaque faute est surlignée et corrigée, comme le verra l'élève.</p></div></div>
+    <div class="titre-ic"><span class="ic" style="--c:#2E8B6E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><div><h2>Tester Manatee IA</h2><p class="doux petit">Collez un texte d'élève : chaque faute est surlignée et corrigée, comme le verra l'élève.</p></div></div>
     <textarea id="ia-texte" rows="4" style="margin-top:12px;width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid var(--trait);border-radius:10px;font:14px var(--f-txt);color:var(--encre);background:var(--carte);resize:vertical">My name is Paul. I am teacher of English in Avignon. My sister works in a hotel. I love the sea. Yesterday I watched a film with my friends.</textarea>
     <p class="ligne"><button class="btn plein" id="ia-go" type="button">Faire relire</button><span class="petit" id="ia-msg"></span></p>
     <div id="ia-res"></div>
   </section>
   <section class="carte" id="ia-entrainement">
-    <div class="titre-ic"><span class="ic" style="--c:#2E8B6E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"/></svg></span><div><h2>Entraîner le lamantin</h2><p class="doux petit">Chaque nuit à 4 h, il relit des phrases d'élèves types et apprend de ses erreurs. Ajoutez vos propres leçons : elles passent avant tout le reste, dès la correction suivante.</p></div></div>
+    <div class="titre-ic"><span class="ic" style="--c:#2E8B6E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"/></svg></span><div><h2>Entraîner Manatee IA</h2><p class="doux petit">Chaque nuit à 4 h, il relit des phrases d'élèves types et apprend de ses erreurs. Ajoutez vos propres leçons : elles passent avant tout le reste, dès la correction suivante.</p></div></div>
     <div class="dv-grille" style="margin-top:12px">
       <label>Phrase fausse <input id="ie-faux" placeholder="She work in a bank." maxlength="160"></label>
       <label>Correction <input id="ie-correct" placeholder="She works in a bank." maxlength="200"></label>
@@ -1828,12 +1828,12 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
 })();
 </script>
 <script>
-/* Test du lamantin IA (mode Paul : clé du tableau, sans compte élève ni quota). Les fautes sont surlignées dans le texte, numérotées, avec leur correction. */
+/* Test de Manatee IA (mode Paul : clé du tableau, sans compte élève ni quota). Les fautes sont surlignées dans le texte, numérotées, avec leur correction. */
 (function(){var go=document.getElementById('ia-go');if(!go)return;var msg=document.getElementById('ia-msg'),res=document.getElementById('ia-res');
 function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function surligner(txt,E){var h='',k=0;E.forEach(function(e,i){h+=esc(txt.slice(k,e.debut))+'<mark class="ia-faute"><sup>'+(i+1)+'</sup>'+esc(txt.slice(e.debut,e.fin))+'</mark>';k=e.fin;});return h+esc(txt.slice(k));}
 go.addEventListener('click',async function(){var cle=FRG.lire('frg-cle-tableau','');var t=document.getElementById('ia-texte').value.trim();if(t.length<8){msg.textContent='Texte trop court.';return;}
- go.disabled=true;msg.textContent='Le lamantin relit, puis vérifie…';res.innerHTML='';var t0=Date.now();
+ go.disabled=true;msg.textContent='Manatee IA relit, puis vérifie…';res.innerHTML='';var t0=Date.now();
  try{var r=await fetch('https://courbe-classement.paulodubmx84.workers.dev/eleve/corriger',{method:'POST',body:JSON.stringify({cle:cle,module:1,texte:t,consigne:'Se présenter en 4 à 5 phrases : qui, son travail (T0), une chose aimée, une chose faite hier (T-1).'})});var j=await r.json();
   var sec=((Date.now()-t0)/1000).toFixed(1)+' s';
   if(!j.ok){msg.textContent={quota:'Quota du jour atteint.',indisponible:'IA non branchée dans Cloudflare.',court:'Texte trop court.',session:'Clé du tableau absente : reconnectez le tableau.'}[j.raison]||('Pas de réponse lisible ('+sec+').');if(j.trace)console.log(j.trace);return;}
@@ -1862,7 +1862,7 @@ box.addEventListener('click',function(e){var l=e.target.closest('.pres-l');if(!l
 charger();})();
 </script>
 <script>
-/* Entraîner le lamantin : leçons de Paul (prioritaires) + rapport de l'entraînement de la nuit */
+/* Entraîner Manatee IA : leçons de Paul (prioritaires) + rapport de l'entraînement de la nuit */
 (function(){var z=document.getElementById('ia-entrainement');if(!z)return;var API='https://courbe-classement.paulodubmx84.workers.dev',msg=document.getElementById('ie-msg');
 function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function v(id){return document.getElementById(id).value.trim();}
@@ -1873,7 +1873,7 @@ function rendre(j){if(!j||!j.savoir)return;var L=j.savoir.lecons,J=j.savoir.just
  document.getElementById('ie-liste').innerHTML=L.map(function(l){return '<li><s>'+esc(l.faux)+'</s> → <b>'+esc(l.correct)+'</b> <span class="doux petit">'+(l.source==='paul'?'vous':'entraînement')+'</span><br><span class="doux petit">'+esc(l.pourquoi)+'</span> <button class="btn" type="button" data-x="'+esc(l.faux)+'" style="padding:2px 8px;font-size:12px">Retirer</button></li>'}).join('')+J.map(function(t){return '<li><span class="doux petit">juste :</span> '+esc(t)+' <button class="btn" type="button" data-x="'+esc(t)+'" style="padding:2px 8px;font-size:12px">Retirer</button></li>'}).join('');
  var r=R[0];document.getElementById('ie-rapport').innerHTML=r?'<div class="ae-carte"><p><b>Dernier entraînement</b> · '+new Date(r.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+' · <b>'+r.bons+' / '+r.total+'</b> justes</p>'+(r.appris.length?'<p class="petit">Appris : '+r.appris.map(esc).join(' · ')+'</p>':'')+(r.protege.length?'<p class="petit">Protégé : '+r.protege.map(esc).join(' · ')+'</p>':'')+(R.length>1?'<p class="doux petit">7 derniers jours : '+R.slice(0,7).map(function(x){return x.bons+'/'+x.total}).join(' · ')+'</p>':'')+'</div>':'<p class="doux petit">Pas encore d\'entraînement : le premier a lieu cette nuit, ou touchez « Entraîner maintenant ».</p>';}
 z.addEventListener('click',async function(e){var x=e.target.closest('[data-x]');if(!x)return;rendre(await appel({action:'retirer',faux:x.dataset.x}));});
-document.getElementById('ie-ajouter').addEventListener('click',async function(){if(!v('ie-faux')||!v('ie-correct')){msg.textContent='Il faut la phrase fausse et la correction.';return;}var j=await appel({action:'ajouter',faux:v('ie-faux'),correct:v('ie-correct'),pourquoi:v('ie-pourquoi')});if(j&&j.ok){msg.textContent='Leçon ajoutée : le lamantin l\'applique dès maintenant.';['ie-faux','ie-correct','ie-pourquoi'].forEach(function(i){document.getElementById(i).value=''});rendre(j);}else if(j)msg.textContent=j.erreur||'Erreur.';});
+document.getElementById('ie-ajouter').addEventListener('click',async function(){if(!v('ie-faux')||!v('ie-correct')){msg.textContent='Il faut la phrase fausse et la correction.';return;}var j=await appel({action:'ajouter',faux:v('ie-faux'),correct:v('ie-correct'),pourquoi:v('ie-pourquoi')});if(j&&j.ok){msg.textContent='Leçon ajoutée : Manatee IA l\'applique dès maintenant.';['ie-faux','ie-correct','ie-pourquoi'].forEach(function(i){document.getElementById(i).value=''});rendre(j);}else if(j)msg.textContent=j.erreur||'Erreur.';});
 document.getElementById('ie-juste').addEventListener('click',async function(){if(!v('ie-faux')){msg.textContent='Écrivez la phrase juste dans le premier champ.';return;}var j=await appel({action:'juste',phrase:v('ie-faux')});if(j&&j.ok){msg.textContent='Phrase protégée : il ne la corrigera plus.';document.getElementById('ie-faux').value='';rendre(j);}});
 document.getElementById('ie-lancer').addEventListener('click',async function(){var b=this;b.disabled=true;msg.textContent='Entraînement en cours (environ deux minutes, laissez la page ouverte)…';var j=await appel({action:'entrainer'});b.disabled=false;if(j&&j.rapport){msg.textContent='Terminé : '+j.rapport.bons+' / '+j.rapport.total+'.';rendre(await appel({}));}else if(j)msg.textContent=j.erreur||'Pas de réponse.';});
 if(FRG.lire('frg-cle-tableau',''))appel({}).then(rendre);})();

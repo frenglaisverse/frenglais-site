@@ -1,4 +1,4 @@
-/* Frenglais · « Le pont des sons » : le lamantin traverse le pont de gauche à droite, une pierre par mot bien prononcé.
+/* Frenglais · « Le pont des sons » : Manatee traverse le pont de gauche à droite, une pierre par mot bien prononcé.
    Sept sons qui trahissent l'accent français : th (deux façons), i court, r, h, -ed, w.
    La reconnaissance vocale est faite par le navigateur (Chrome, Edge, Safari). Sans elle : on s'enregistre, on se réécoute, on juge. */
 (function(){
@@ -38,7 +38,7 @@
 
   function menu(){
     const M = lire('frg-accent', {});
-    z.innerHTML = `<h1>Le pont des sons</h1><p>Dis le mot, le lamantin avance.</p>
+    z.innerHTML = `<h1>Le pont des sons</h1><p>Dis le mot, Manatee avance.</p>
       <div class="ac-sons">${Object.entries(SONS).map(([k, s]) => `<button type="button" class="en-carte" data-s="${k}"><b>${s.nom}</b><span lang="en">${s.ex}</span><em>${M[k] ? '★'.repeat(Math.min(3, M[k])) : '·'}</em></button>`).join('')}</div>
       <button type="button" class="btn plein ac-grand" id="grand">Le grand pont · tous les sons ${M.grand ? '· record ' + M.grand : ''}</button>
       <p class="doux petit">${Reco ? 'La voix est reconnue par votre navigateur. Frenglais ne reçoit rien.' : 'Enregistrez-vous, réécoutez, jugez. Rien ne quitte l\'appareil.'}</p>

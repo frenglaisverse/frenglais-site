@@ -393,8 +393,8 @@
     exiger('Corrigez les cinq phrases.'); go(); if (E.faits[E.step]) valider();
   }
 
-  /* 13 · ma version, corrigée par le lamantin */
-  /* relecture du lamantin : IA de Cloudflare côté serveur, seulement pour un élève connecté ; sans réseau ou sans quota, on n'affiche rien de plus */
+  /* 13 · ma version, corrigée par Manatee IA */
+  /* relecture de Manatee IA : IA de Cloudflare côté serveur, seulement pour un élève connecté ; sans réseau ou sans quota, on n'affiche rien de plus */
   async function relire(txt, msg){
     let S0=null; try{ S0=JSON.parse(localStorage.getItem('frg-session')||'null'); }catch(e){}
     if (!S0||!S0.jeton) return;
@@ -435,9 +435,9 @@
     z.append(el(`<p class="eyebrow">Temps 6 · Ma version</p><h1>Présentez-vous.</h1>
       <p>En 4 à 5 phrases : qui vous êtes, ce que vous faites au travail (T0), une chose que vous aimez, et une chose que vous avez faite hier (T-1). Pas de dictionnaire pour l'instant : utilisez les mots que vous avez.</p>
       <details><summary class="doux petit">Voir un exemple</summary><p class="texte-ref">${esc(D.exemple[S()].replace('Léa', E.prenom||'Léa'))}</p></details>
-      <div class="chat" id="chat"><div class="chat-tete">${AV}<div><b>Le lamantin</b><small>Il corrige la forme, jamais ce que vous racontez.</small></div></div></div>
+      <div class="chat" id="chat"><div class="chat-tete">${AV}<div><b>Manatee IA</b><small>Il corrige la forme, jamais ce que vous racontez.</small></div></div></div>
       <div class="saisie-chat"><textarea id="t" rows="1" placeholder="My name is…" aria-label="Votre présentation"></textarea><button class="envoyer" id="env" type="button" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
-      <p class="provisoire">Le lamantin vérifie d'abord ce que le module 1 enseigne : l'ordre des blocs, les codes -s et -ed, la cohérence. Quand c'est juste, il relit le reste.</p>`));
+      <p class="provisoire">Manatee IA vérifie d'abord ce que le module 1 enseigne : l'ordre des blocs, les codes -s et -ed, la cohérence. Quand c'est juste, il relit le reste.</p>`));
     const chat=z.querySelector('#chat'), t=z.querySelector('#t'), env=z.querySelector('#env');
     const taille=()=>{ t.style.height='auto'; t.style.height=Math.min(t.scrollHeight,160)+'px'; }; t.addEventListener('input',taille); setTimeout(taille,0); env.addEventListener('click',()=>setTimeout(taille,0));
     const msg=(qui,html)=>{ const d=document.createElement('div'); d.className='msg '+qui; d.innerHTML=html; chat.append(d); chat.scrollTop=chat.scrollHeight; return d; };
@@ -458,15 +458,15 @@
         if (Object.values(essais).some(n=>n>=2) && ph.length>=4){ msg('lui','OK, je note ces points : ils reviendront dans les prochains modules. Keep going, cette étape est validée.'); valider(); }
       },500); });
     t.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); env.click(); } });
-    exiger('Écrivez votre présentation et envoyez-la au lamantin.'); if (E.faits[E.step]) { valider(); presentationOrale(z); }
+    exiger('Écrivez votre présentation et envoyez-la à Manatee IA.'); if (E.faits[E.step]) { valider(); presentationOrale(z); }
   }
 
-  /* 14 · défi oral : le lamantin pose trois questions, l'élève répond à voix haute et se réécoute */
+  /* 14 · défi oral : Manatee IA pose trois questions, l'élève répond à voix haute et se réécoute */
   function conversation(z){
     const [role, Q] = D.role[S()]; const qs=[Q[0],Q[Math.floor(Q.length/2)],Q[Q.length-1]]; let k=0, flux=null;
     z.append(el(`<p class="eyebrow">Temps 7 · À voix haute</p><h1>Trois questions. Vous répondez à l'oral.</h1>
-      <p>Le lamantin joue <b>${role}</b>. Pour chaque question : lisez-la, touchez le micro, parlez 30 secondes au plus, puis réécoutez-vous. Une ou deux phrases suffisent, avec T0 et T-1.</p>
-      <div class="chat" id="chat"><div class="chat-tete">${AV}<div><b>Le lamantin</b><small>joue ${role}</small></div></div></div>
+      <p>Manatee IA joue <b>${role}</b>. Pour chaque question : lisez-la, touchez le micro, parlez 30 secondes au plus, puis réécoutez-vous. Une ou deux phrases suffisent, avec T0 et T-1.</p>
+      <div class="chat" id="chat"><div class="chat-tete">${AV}<div><b>Manatee IA</b><small>joue ${role}</small></div></div></div>
       <div class="saisie-chat oral" id="oral"><div class="pill-oral"><span class="rec-pt" aria-hidden="true"></span><span class="pill-tx">Répondre à voix haute</span><span class="tps" id="tps">30</span></div><button class="envoyer micro-b" id="go" type="button" aria-label="Répondre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button class="envoyer stop-b" id="stop" type="button" hidden aria-label="J'ai fini"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button></div>
       <p class="provisoire" id="note">Vos réponses restent sur cet appareil. Personne d'autre ne les entend.</p>`));
     const chat=z.querySelector('#chat'), go=z.querySelector('#go'), stop=z.querySelector('#stop'), tps=z.querySelector('#tps');
@@ -610,7 +610,7 @@
     exiger('Essorez le texte, puis donnez le code de chaque verbe.'); if (E.faits[E.step]) valider();
   }
 
-  /* fin · tableau élève (le tableau formateur viendra avec le serveur du lamantin) */
+  /* fin · tableau élève (le tableau formateur viendra avec le serveur de Manatee IA) */
   function fin(z){
     E.fini=true; sauver(); maj();
     const tps=E.temps||{}, total=Object.values(tps).reduce((a,b)=>a+b,0);

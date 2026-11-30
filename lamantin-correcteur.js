@@ -1,4 +1,4 @@
-/* Correcteur provisoire du lamantin (module 1) : règles locales, sans IA.
+/* Correcteur provisoire de Manatee IA (module 1) : règles locales, sans IA.
    Il vérifie seulement ce que le module 1 enseigne : ordre sujet-verbe-complément,
    code -s à T0 (he / she / it), code -ed à T-1, cohérence des temps, et le calque « I have 28 years ».
    La version IA, dans la voix de Paul, le remplacera. */

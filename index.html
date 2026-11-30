@@ -167,9 +167,9 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
         <ul class="o-liste">
           <li>24 modules, Courbe animée et exercices corrigés</li>
           <li>Parcours adaptatif : les exercices s'ajustent à votre niveau</li>
-          <li>Correction par IA entraînée à la Courbe des Temps : le lamantin relit vos textes, chaque faute située et expliquée</li>
+          <li>Correction par IA entraînée à la Courbe des Temps : Manatee IA relit vos textes, chaque faute située et expliquée</li>
           <li>120 exercices d'entraînement, 5 par module : sprint, dictée, chasse aux erreurs, cartes mémoire</li>
-          <li>Le lamantin IA, à vie : entraîné chaque nuit à la Courbe des Temps, il vous corrige (3 relectures par jour)</li>
+          <li>Manatee IA, à vie : entraîné chaque nuit à la Courbe des Temps, il vous corrige (3 relectures par jour)</li>
           <li>Tests d'entrée et de sortie, certificat de niveau</li>
           <li>La Minute Courbe, chaque jour</li>
           <li>Un séminaire par mois avec Paul</li>
@@ -190,7 +190,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
         <ul class="o-liste">
           <li class="o-tout">Tout L'Intégral, plus :</li>
           <li>8 modules avancés à l'oral, soit 32 modules au total</li>
-          <li>Le lamantin IA, à vie et en libre accès : entraîné chaque nuit à la Courbe des Temps, il vous corrige tout ce que vous écrivez, mails compris</li>
+          <li>Manatee IA, à vie et en libre accès : entraîné chaque nuit à la Courbe des Temps, il vous corrige tout ce que vous écrivez, mails compris</li>
           <li>Retour vidéo personnel de Paul sur votre oral final</li>
           <li>La communauté privée des élèves</li>
           <li>Certificat de niveau signé</li>
@@ -226,7 +226,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
         <thead><tr><th scope="col"><span class="vh">Différences</span></th><th scope="col">L'Intégral</th><th scope="col" class="cmp-phare">Signature</th><th scope="col">Boardroom</th></tr></thead>
         <tbody>
           <tr><th scope="row">Modules</th><td>24</td><td class="cmp-phare cmp-plus">32<small>dont 8 à l’oral</small></td><td class="cmp-plus">32<small>dont 8 à l’oral</small></td></tr>
-          <tr><th scope="row">Le lamantin IA (corrections)</th><td>3 par jour</td><td class="cmp-phare cmp-plus">Illimité</td><td class="cmp-plus">Illimité</td></tr>
+          <tr><th scope="row">Manatee IA (corrections)</th><td>3 par jour</td><td class="cmp-phare cmp-plus">Illimité</td><td class="cmp-plus">Illimité</td></tr>
           <tr><th scope="row">Retour vidéo personnel de Paul, certificat signé</th><td class="cmp-non">—</td><td class="cmp-oui cmp-phare">✓</td><td class="cmp-oui">✓</td></tr>
           <tr><th scope="row">Communauté privée des élèves</th><td class="cmp-non">—</td><td class="cmp-oui cmp-phare">✓</td><td class="cmp-oui">✓</td></tr>
           <tr><th scope="row">Suivi live en visio (mi-parcours et bilan)</th><td>option 149 €</td><td class="cmp-phare">option 149 €</td><td class="cmp-plus">sur devis</td></tr>
@@ -285,7 +285,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
       <li class="sem-etape s1"><span class="sem-logo" aria-hidden="true"></span><span class="sem-freq">2 par semaine</span><h3>Les modules</h3><p>45 min à 1 h chacun, une notion par module : la règle sur la Courbe, l’écoute, l’oral, l’écrit.</p></li>
       <li class="sem-etape s2"><span class="sem-logo" aria-hidden="true"></span><span class="sem-freq">1 min par jour</span><h3>La Minute Courbe</h3><p>Une phrase à poser sur la Courbe, chaque jour. Petit geste, grand réflexe.</p></li>
       <li class="sem-etape s3"><span class="sem-logo" aria-hidden="true"></span><span class="sem-freq">5 à 10 min</span><h3>L’entraînement</h3><p>Des jeux chronométrés sur les codes et les verbes, débloqués au fil du parcours, quand vous voulez.</p></li>
-      <li class="sem-etape s4"><span class="sem-logo" aria-hidden="true"></span><span class="sem-freq">à tout moment</span><h3>Le lamantin IA</h3><p>Écrivez-lui en anglais : il repère le temps, vérifie le code et vous explique, sur la Courbe.</p></li>
+      <li class="sem-etape s4"><span class="sem-logo" aria-hidden="true"></span><span class="sem-freq">à tout moment</span><h3>Manatee IA</h3><p>Écrivez-lui en anglais : il repère le temps, vérifie le code et vous explique, sur la Courbe.</p></li>
     </ol>
   </section>
   <section class="in bloc" id="methode" aria-labelledby="t-methode">
@@ -601,7 +601,7 @@ var band=document.getElementById('fondateurs');if(!fd){band.hidden=true;}else{
 <script src="mousse.js?v=202611201500"></script>
 <script>/* lamantin 3D chargé après la page, pour un affichage plus rapide */
 addEventListener("load",function(){var fait=0,go=function(){if(fait)return;fait=1;import("./lamantin3d.js?v=202611201500")},el=document.getElementById("lamantin");
-/* le moteur 3D (700 Ko) ne se charge que quand le lamantin approche de l'écran */
+/* le moteur 3D (700 Ko) ne se charge que quand Manatee IA approche de l'écran */
 if(el&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(x){if(x.some(function(e){return e.isIntersecting})){io.disconnect();"requestIdleCallback" in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300)}},{rootMargin:"600px 0px"});io.observe(el)}else{setTimeout(go,800)}});</script>
 <script>
 /* ouverture : la mousse « devant » n'apparaît que sous le logo, pour passer derrière lui puis tomber sur les drapeaux */
@@ -682,6 +682,6 @@ function maj(){var passe=of.getBoundingClientRect().bottom<0;var on=passe&&!vis.
 addEventListener('scroll',maj,{passive:true});addEventListener('resize',maj);maj();})();
 </script>
 <script>(function(){try{var c=new URLSearchParams(location.search).get('parrain');if(c&&/^[A-Za-z0-9]{4,12}$/.test(c))localStorage.setItem('frg-parrain',c.toUpperCase());}catch(e){}})();</script>
-<script src="lamantin-aide.js?v=7" defer></script>
+<script src="lamantin-aide.js?v=8" defer></script>
 </body>
 </html>

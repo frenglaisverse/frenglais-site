@@ -476,7 +476,7 @@ body.vice .choix button:hover:not(:disabled),body.vice .choix button:focus-visib
   $('son').addEventListener('click', () => { sonOn = !sonOn; ecrire('courbe-son', sonOn); majSon(); SON.clic(); MUS.maj(); });
   majSon();
 
-  /* ---------- La Courbe en pixels, et le lamantin ---------- */
+  /* ---------- La Courbe en pixels, et Manatee IA ---------- */
   const W = 160, H = 50, ZX = { 'T-2': 26, 'T-1': 61, 'T0': 96, 'T+1': 131 };
   const cv = $('courbe'), g = cv.getContext('2d');
   const yC = x => Math.round(31 + 2.2 * Math.sin(x / 12) + 1 * Math.sin(x / 5));

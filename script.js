@@ -9,12 +9,15 @@
   // si la scène est plus haute que l'écran, elle s'arrête quand son bas atteint le bas de l'écran
   const caler=()=>{ if(scene) scene.style.top=Math.min(0,innerHeight-scene.offsetHeight)+'px'; };
   caler(); addEventListener('resize',caler);
-  let vu=false; try{ vu=sessionStorage.getItem('frg-ouverture')==='1'; sessionStorage.setItem('frg-ouverture','1'); }catch(e){}
+  /* une seule fois par appareil, jamais pour un visiteur venu d'une pub ou d'un lien suivi : il doit voir l'offre tout de suite */
+  let vu=false; try{ vu=localStorage.getItem('frg-ouverture')==='1'||sessionStorage.getItem('frg-ouverture')==='1'; localStorage.setItem('frg-ouverture','1'); }catch(e){}
+  if(/[?&](utm_|fbclid|gclid|ttclid|parrain)/.test(location.search)) vu=true;
   if(/[?&]ouverture\b/.test(location.search)){ vu=false; try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} }   // frenglais.co/?ouverture : rejouer l'écran d'ouverture
   const calme=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!o||vu||calme){ if(o) o.remove(); dessiner(); return; }
   document.body.style.overflow='hidden';
-  setTimeout(()=>{ o.classList.add('fin'); document.body.style.overflow=''; setTimeout(()=>{ o.remove(); },450); dessiner(); },2400);
+  let fini=false; const fermer=()=>{ if(fini) return; fini=true; o.classList.add('fin'); document.body.style.overflow=''; setTimeout(()=>{ o.remove(); },450); dessiner(); };
+  o.addEventListener("pointerdown",fermer); setTimeout(fermer,900);
 })();
 
 /* ---------- démo : toucher une vitre ---------- */

@@ -39,7 +39,9 @@
     '.la-mini{margin:0;font-size:11.5px;color:rgba(238,242,251,.5)}' +
     '@media (max-width:720px){.la-tir{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:none}.la-pan{top:auto;bottom:0;height:min(640px,86vh);border-radius:22px 22px 0 0;width:100vw;transform:translateX(100%)}}' +
     '@media (prefers-reduced-motion:reduce){.la-pan.anime{transition:none}.la-tir .la-pastille{animation:none}}' +
-    '@media print{.la-tir,.la-pan{display:none}}';
+    '.la-bulle{position:fixed;right:76px;top:calc(50% - 22px);z-index:2147483001;max-width:240px;padding:11px 16px;border-radius:18px 18px 4px 18px;border:0;background:#fff;color:#0E1B3D;font:600 14.5px/1.35 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;box-shadow:0 14px 34px -12px rgba(5,14,42,.55);cursor:pointer;opacity:0;transform:translateX(12px);transition:opacity .35s,transform .35s}.la-bulle.on{opacity:1;transform:none}' +
+    '@media (max-width:720px){.la-bulle{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));right:16px}}' +
+    '@media print{.la-tir,.la-pan,.la-bulle{display:none}}';
   document.head.appendChild(css);
 
   var img = 'lamantin-aide.webp?v=1';
@@ -163,7 +165,16 @@
   ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); envoyer(ta.value); } });
   ta.addEventListener('input', function () { ta.style.setProperty('height', '44px', 'important'); ta.style.setProperty('height', Math.min(110, ta.scrollHeight) + 'px', 'important'); });
 
+  /* page de paiement : après 40 secondes sans rien toucher, une bulle propose de l'aide (une fois par visite) */
+  if (page === 'paiement.html') { var calme = Date.now(), bulleVue = false; try { bulleVue = sessionStorage.getItem('frg-aide-bulle') === '1'; } catch (e) {}
+    ['input', 'click', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { calme = Date.now(); }, { passive: true }); });
+    var bul = document.createElement('button'); bul.type = 'button'; bul.className = 'la-bulle'; bul.textContent = 'Une question avant de vous lancer ?';
+    bul.onclick = function () { bul.remove(); ouvrir(); };
+    var veille = setInterval(function () { if (bulleVue || ouvert) { clearInterval(veille); return; } if (Date.now() - calme < 40000 || document.hidden) return;
+      bulleVue = true; clearInterval(veille); try { sessionStorage.setItem('frg-aide-bulle', '1'); } catch (e) {} if (typeof montrer === 'function') montrer();
+      document.body.appendChild(bul); requestAnimationFrame(function () { bul.classList.add('on'); }); setTimeout(function () { bul.classList.remove('on'); setTimeout(function () { bul.remove(); }, 400); }, 14000); }, 2000); }
   var ouvrir = function () { ouvert = true; dessiner(); poser(0, true); pan.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('la-ouvert'); tir.classList.add('vu');
+
     try { localStorage.setItem('frg-aide-vu', '1'); } catch (e) {} gc('ouvert'); setTimeout(function () { if (!mobile()) ta.focus(); }, 380); };
   var fermer = function () { ouvert = false; poser(largeur() + 20, true); pan.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('la-ouvert'); };
   pan.querySelector('.la-x').onclick = fermer;

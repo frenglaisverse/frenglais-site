@@ -1373,7 +1373,7 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
     document.getElementById('vis-tot').textContent = nf(tot); document.getElementById('vis-auj').textContent = nf(C[29].n);
     const OUV = '2026-11-30', vo = Object.entries(j.jours).filter(([d]) => d >= OUV).reduce((a, [, n]) => a + n, 0), nv = vgDonnees.filter(v => cle2(v.t) >= OUV).length;
     document.getElementById('vis-conv').textContent = vo ? (nv / vo * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %' : '–';
-    const T = j.tunnel || {}, ET = [['Visiteurs', vo], ['Ont vu les formations', T['tunnel-formations']], ['Page de paiement', T['paiement.html']], ['Coordonnées', T['tunnel-etape-2']], ['Vérification', T['tunnel-etape-3']], ['Partis vers Stripe', T['tunnel-stripe']], ['Achats', nv]];
+    const T = j.tunnel || {}, ET = [['Visiteurs', vo], ['Ont vu les formations', T['tunnel-formations']], ['Page de paiement', T['paiement.html']], ['Coordonnées', T['tunnel-etape-2']], ['Partis vers Stripe', T['tunnel-stripe']], ['Achats', nv]];
     const tz = document.getElementById('tunnel'); tz.hidden = !vo;
     if (vo) { let pire = null; document.getElementById('tunnel-l').innerHTML = ET.map(([l, n], i) => { n = n || 0; const prev = i ? (ET[i - 1][1] || 0) : 0, taux = i && prev ? Math.round(n / prev * 100) : null; if (i > 1 && i < ET.length && prev >= 5 && (pire === null || taux < pire.t)) pire = { t: taux, l };
         return `<div class="tu-l${i === ET.length - 1 ? ' achat' : ''}"><span>${l}</span><div class="tu-b"><i style="width:${Math.max(n ? 1.5 : 0, n / vo * 100)}%"></i></div><b>${nf(n)}</b><em data-t="${taux ?? ''}">${i ? (taux === null ? '–' : taux + ' % ←') : '100 %'}</em></div>`; }).join('');

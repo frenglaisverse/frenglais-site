@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611301935">
+<link rel="stylesheet" href="style.css?v=202611302000">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -79,6 +79,7 @@ else if(h.indexOf('paiement.html')===0)n='vers-paiement';else if(h.indexOf('test
         <a class="btn btn-blanc" href="#formations">Voir les formations</a>
         <a class="btn btn-contour" href="introduction.html">Essayer gratuitement <span class="btn-sous">· 10 min</span></a>
         <a class="cta-test" href="test-niveau.html">ou testez votre niveau, de A1 à C2 →</a>
+        <p class="hero-preuves"><a href="https://fr.trustpilot.com/review/frenglais.co" target="_blank" rel="noopener"><b>★ 4,8/5</b> sur Trustpilot</a><span>Garantie 7 jours</span><span>3× sans frais</span></p>
       </div>
       <img class="banian banian-arriere" src="banian-arriere.webp?v=14" srcset="banian-arriere-1640.webp?v=14 1640w, banian-arriere.webp?v=14 3280w" sizes="100vw" alt="" width="1640" height="700" aria-hidden="true" decoding="async">
       <img class="banian banian-avant" src="banian-avant.webp?v=13" alt="" width="1640" height="700" aria-hidden="true" decoding="async">
@@ -160,6 +161,16 @@ else if(h.indexOf('paiement.html')===0)n='vers-paiement';else if(h.indexOf('test
       <p class="fd-txt"><b>Édition Fondateurs</b> · Places limitées au prix de lancement, une par personne, jusqu'au 31 décembre 2026.</p>
       <div class="fd-compte" aria-live="off"><span class="fd-lab">Le prix de lancement s’arrête dans</span><span class="fd-cases"><span><b data-cpt="j">--</b><i>jours</i></span><span><b data-cpt="h">--</b><i>h</i></span><span><b data-cpt="m">--</b><i>min</i></span><span><b data-cpt="s">--</b><i>s</i></span></span><span class="fd-barre" aria-hidden="true"><i></i></span></div>
     </div>
+    <div class="choix-offre" id="choix-offre">
+      <p class="co-q">Laquelle est faite pour vous ? <span>Ce qui compte le plus :</span></p>
+      <div class="co-r" role="group" aria-label="Ce qui compte le plus pour vous">
+        <button type="button" data-vers="integral" data-pourquoi="L’Intégral : toute la méthode, à votre rythme, Manatee IA pour vous corriger.">Comprendre et écrire juste, à mon rythme</button>
+        <button type="button" data-vers="signature" data-pourquoi="Signature : L’Intégral, plus 8 modules où vous parlez, et le retour personnel de Paul sur votre oral.">Oser parler, avec un vrai retour sur mon oral</button>
+        <button type="button" data-vers="solo" data-pourquoi="Les cours particuliers : la méthode en tête-à-tête, en visio. Commencez par un cours d’essai de 20 min.">Des cours en tête-à-tête</button>
+        <button type="button" data-vers="equipe" data-pourquoi="L’offre Équipe : la méthode pour vos collaborateurs, avec suivi et bilan, sur devis.">Former mon équipe</button>
+      </div>
+      <p class="co-rep" id="co-rep" role="status"></p>
+    </div>
     <div class="offres">
       <article class="offre" data-offre="integral"><span class="o-bande" style="--img:url(bande-integral.webp?v=2)" aria-hidden="true"></span><span class="o-deco o-deco-banian" aria-hidden="true"></span>
         <p class="o-pour">Particuliers et pros · en autonomie</p>
@@ -218,6 +229,11 @@ else if(h.indexOf('paiement.html')===0)n='vers-paiement';else if(h.indexOf('test
       <li>Paiement sécurisé</li><li>En 3 fois sans frais</li><li>Accès immédiat</li><li>Accès à vie</li><li>Facture à votre nom</li>
     </ul>
     
+    <div class="objections" aria-label="Les trois questions qu’on se pose avant de s’inscrire">
+      <div class="ob"><p class="ob-q">« Je n’ai pas le temps. »</p><p>Un module prend 45 minutes à 1 heure, un ou deux par semaine, quand vous voulez. Pas de rendez-vous imposé, et l’accès est à vie : vous ne perdez rien en faisant une pause.</p></div>
+      <div class="ob"><p class="ob-q">« Je suis nul en anglais. »</p><p>On repart de la base, sans jargon. Le test d’entrée adapte le parcours à votre niveau, et Manatee IA vous corrige sans jamais vous juger.</p></div>
+      <div class="ob"><p class="ob-q">« Et si ça ne me convient pas ? »</p><p>Vous avez 7 jours pour décider : un e-mail suffit et vous êtes remboursé, tant que vous n’avez pas validé plus d’un module. <a href="cgv.html#garantie">Conditions</a></p></div>
+    </div>
     <details class="comparer">
       <summary>Comparer les formules en détail<span class="faq-plus" aria-hidden="true"></span></summary>
       <div class="cmp-commun"><p class="cmp-titre">Inclus dans les trois formules</p><ul>
@@ -464,7 +480,7 @@ document.querySelectorAll('.av-vitre').forEach(b=>b.addEventListener('click',()=
   b.setAttribute('aria-pressed',on);b.textContent=on?'FR':'EN';b.setAttribute('aria-label',on?'Revenir au français':'Traduire en anglais et montrer les codes');
   f.querySelector('.av-fr').hidden=on;f.querySelector('.av-en').hidden=!on;f.classList.toggle('en',on);}));
 </script>
-<script src="script.js?v=202611300100"></script>
+<script src="script.js?v=202611302000"></script>
 <script>
 /* ouverture : branche de jacaranda — tronc solide hors champ à gauche, écorce en plaques fissurées avec lichen, une fourche qui sort par le haut */
 (function(){var o=document.getElementById('ouverture');if(!o)return;var c=o.querySelector('.ouv-branche');if(!c||!c.getContext)return;
@@ -684,6 +700,11 @@ function maj(){var passe=of.getBoundingClientRect().bottom<0;var on=passe&&!vis.
 addEventListener('scroll',maj,{passive:true});addEventListener('resize',maj);maj();})();
 </script>
 <script>(function(){try{var c=new URLSearchParams(location.search).get('parrain');if(c&&/^[A-Za-z0-9]{4,12}$/.test(c))localStorage.setItem('frg-parrain',c.toUpperCase());}catch(e){}})();</script>
-<script src="lamantin-aide.js?v=10" defer></script>
+<script src="lamantin-aide.js?v=11" defer></script>
+<script>/* « Laquelle est faite pour vous ? » : un clic, la bonne carte s'éclaire */
+(function(){var z=document.getElementById('choix-offre');if(!z)return;z.addEventListener('click',function(e){var b=e.target.closest('button[data-vers]');if(!b)return;
+  z.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('co-rep').textContent=b.dataset.pourquoi;
+  document.querySelectorAll('.offre.co-vise').forEach(function(x){x.classList.remove('co-vise')});var c=document.querySelector('[data-offre="'+b.dataset.vers+'"]');if(!c)return;
+  c.classList.add('co-vise');setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'start'});},350);var g=window.goatcounter;if(g&&g.count)g.count({path:'clic-choix-'+b.dataset.vers,title:'choix',event:true});});})();</script>
 </body>
 </html>

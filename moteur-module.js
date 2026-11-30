@@ -156,8 +156,8 @@
   /* typographie française : espace insécable avant ? ! : ; » et après «, pour qu'aucun signe ne parte seul à la ligne */
   const TYPO_RE = /([^\s\u00a0\u202f(]) ([?!:;»])/g;
   function typo(racine){ if (!racine) return; const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT); let t;
-    while ((t = w.nextNode())) { const v = t.nodeValue; if (!/ [?!:;»]|« /.test(v) || t.parentElement.closest('textarea,input,script,style')) continue;
-      const nv = v.replace(TYPO_RE, '$1\u202f$2').replace(/« /g, '«\u202f'); if (nv !== v) t.nodeValue = nv; } }
+    while ((t = w.nextNode())) { const v = t.nodeValue; if (!/ [?!:;»]|« | \+ -/.test(v) || t.parentElement.closest('textarea,input,script,style')) continue;
+      const nv = v.replace(TYPO_RE, '$1\u202f$2').replace(/« /g, '«\u202f').replace(/(\S) \+ -(?=\w)/g, '$1\u00a0+\u00a0-\u2060'); if (nv !== v) t.nodeValue = nv; } }
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => typo(n.nodeType === 1 ? n : n.parentNode)))).observe(document.body, { childList: true, subtree: true });
   typo(document.body);
   function aller(n){

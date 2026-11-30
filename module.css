@@ -701,3 +701,48 @@ em{font-style:italic}
 .meca-box,.meca-box p{color:#0E1B3D}
 /* fenêtre du lamantin : la zone de saisie colle au fil (annule l'écart de 18 px de l'écran) */
 .ecran > .chat + .saisie-chat{margin-top:-18px}
+
+/* ===== visuels chocs : papier et encre (même famille que la Courbe et la boîte de vitesses) ===== */
+.choc-visu{background:#FBF7EE;box-shadow:inset 0 0 0 1.5px #E6DFCF;color:#1a1a1a}
+.choc-visu .l,.choc-visu .lw{stroke:#1a1a1a}
+.choc-visu .tn,.choc-visu .tnc{stroke:#1a1a1a;opacity:.4}
+.choc-visu .tnn{stroke:#1a1a1a;opacity:.35}
+.choc-visu .tn2{stroke:#6E6656}
+.choc-visu .sol{stroke:#1a1a1a;opacity:.45}
+.choc-visu .f{fill:#fff;stroke:#1a1a1a;stroke-width:2.2;stroke-linejoin:round}
+.choc-visu .n,.choc-visu .ln,.choc-visu .pt,.choc-visu .nuit{fill:#1a1a1a}
+.choc-visu .c{fill:#e3191f}.choc-visu .y{fill:#F5BE3C}.choc-visu .g{fill:#2F9A74}.choc-visu .b{fill:#1C49A5}
+.choc-visu .gris{fill:#C9C1AF}.choc-visu .fond{fill:rgba(26,26,26,.08)}.choc-visu .fond2{fill:rgba(26,26,26,.16)}
+.choc-visu .lc{stroke:#e3191f}.choc-visu .lcd{stroke:#e3191f}.choc-visu .ly{stroke:#D99A12}.choc-visu .lg,.choc-visu .lgv{stroke:#2F9A74}
+.choc-visu .tx,.choc-visu .tb,.choc-visu .tm,.choc-visu .gros,.choc-visu .mot,.choc-visu .prix{fill:#1a1a1a}
+.choc-visu .corail{fill:#e3191f}.choc-visu .corailf{fill:#B5141A}.choc-visu .bleu{fill:#1C49A5}.choc-visu .jaune{fill:#B97D06}.choc-visu .vert{fill:#23835F}
+.choc-visu .fant{fill:rgba(28,73,165,.08);stroke:#1C49A5}
+.choc-visu .papier{fill:#fff;stroke:#1a1a1a;stroke-width:1.6}.choc-visu .papier.vieux{fill:#EADFC8}.choc-visu .trait-p{stroke:#1a1a1a}
+.choc-visu .faisceau{fill:rgba(110,70,230,.16)}
+.choc-visu .encre{fill:#e3191f;filter:none}
+.choc-visu .dalle{fill:#DCD4C2;stroke:#1a1a1a;stroke-width:2;stroke-linejoin:round}.choc-visu .dalle2{fill:#C4BBA6;stroke:#1a1a1a;stroke-width:2;stroke-linejoin:round}.choc-visu .trace{fill:#8E8572}
+.choc-visu .route{fill:#D6CEBC}.choc-visu .routeL{stroke:#E3DBC9}
+.choc-visu .amb{fill:#F5A524}
+.choc-visu .by{fill:#F5BE3C;stroke:#1a1a1a;stroke-width:2}.choc-visu .bg{fill:#2F9A74;stroke:#1a1a1a;stroke-width:2}
+.choc-visu .vague{stroke:#1C49A5}
+.choc-visu .bulle{fill:#fff;stroke:#1a1a1a;stroke-width:2}.choc-visu .bulleP{fill:rgba(26,26,26,.04);stroke:#1a1a1a}
+.choc-visu .reflet{stroke:#fff;opacity:.55}
+.choc-visu .pv{fill:#2F9A74;stroke:#1a1a1a;stroke-width:2}.choc-visu .pv2{fill:#e3191f;stroke:#1a1a1a;stroke-width:2}.choc-visu .pv3{fill:#F5BE3C;stroke:#1a1a1a;stroke-width:2}
+.choc-visu .mur rect{fill:#C77B62;stroke:#1a1a1a;stroke-width:2}
+.choc-visu .secteur{fill:rgba(227,25,31,.18)}
+.choc-visu .porteg,.choc-visu .ported{fill:#DCE4F5;stroke:#1a1a1a;stroke-width:2}
+.choc-visu .perso{fill:#1a1a1a}
+.choc-visu .ecran{fill:#EEF2FB;stroke:#1a1a1a;stroke-width:1.5}
+.choc-visu .tuile{fill:rgba(26,26,26,.04);stroke:rgba(26,26,26,.35)}.choc-visu .tuileb{fill:#DCE4F5;stroke:#1C49A5}
+.choc-visu .att{stroke:#e3191f}.choc-visu .fum{fill:rgba(26,26,26,.18)}
+.choc-visu .nuage{fill:rgba(26,26,26,.03);stroke:#1a1a1a}
+.choc-visu .bois{fill:#C9975A;stroke:#1a1a1a;stroke-width:2}.choc-visu .cadran{fill:#fff;stroke:#1a1a1a;stroke-width:2}.choc-visu .grad{stroke:#1a1a1a}
+.choc-visu .grille{stroke:#5E4217}
+.choc-visu .photo{fill:#8FB0F0}.choc-visu .imm{fill:#fff;stroke:#1a1a1a;stroke-width:2}.choc-visu .fen{stroke:#1C49A5}
+.choc-visu .lueur{fill:rgba(245,190,60,.28)}.choc-visu .battant{stroke:#1a1a1a}
+.choc-visu .balayage{fill:rgba(26,26,26,.1)}
+.choc-visu .oeil{fill:#1C49A5}
+.choc-visu .arcfond{stroke:rgba(26,26,26,.1)}.choc-visu .arcplein{stroke:#F5BE3C}
+.choc-visu .croix{stroke:#fff}
+.choc-visu .n.lw{fill:#EEF2FB;stroke:#1a1a1a;stroke-width:2.6}
+.choc-visu .n.lw ~ .tb,.choc-visu .n.lw ~ .tx{fill:#1a1a1a}

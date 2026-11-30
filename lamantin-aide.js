@@ -43,11 +43,11 @@
   document.head.appendChild(css);
 
   var img = 'lamantin-aide.webp?v=1';
-  var tir = document.createElement('button'); tir.type = 'button'; tir.className = 'la-tir'; tir.setAttribute('aria-label', 'Ouvrir l’aide du lamantin');
+  var tir = document.createElement('button'); tir.type = 'button'; tir.className = 'la-tir'; tir.setAttribute('aria-label', 'Ouvrir l’aide de Manatee');
   tir.innerHTML = '<span class="la-poche"></span><img src="' + img + '" alt="" width="46" height="46" draggable="false"><span class="la-pastille" aria-hidden="true"></span>';
   try { if (localStorage.getItem('frg-aide-vu')) tir.classList.add('vu'); } catch (e) {}
   var pan = document.createElement('aside'); pan.className = 'la-pan'; pan.setAttribute('aria-label', 'Aide Frenglais'); pan.setAttribute('aria-hidden', 'true');
-  pan.innerHTML = '<div class="la-poignee" aria-hidden="true"></div><div class="la-tete"><img src="' + img + '" alt="" width="40" height="40"><div><b>Le lamantin · aide</b><span>Accès, paiement, formation</span></div><button type="button" class="la-x" aria-label="Fermer">×</button></div>' +
+  pan.innerHTML = '<div class="la-poignee" aria-hidden="true"></div><div class="la-tete"><img src="' + img + '" alt="" width="40" height="40"><div><b>Manatee · aide</b><span>Accès, paiement, formation</span></div><button type="button" class="la-x" aria-label="Fermer">×</button></div>' +
     '<div class="la-fil" aria-live="polite"></div><div class="la-puces"></div>' +
     '<form class="la-form"><textarea rows="1" maxlength="600" placeholder="Votre question…" aria-label="Votre question"></textarea><button type="submit" aria-label="Envoyer">↑</button></form>';
   document.body.appendChild(tir); document.body.appendChild(pan);
@@ -69,7 +69,7 @@
   var largeur = function () { return pan.getBoundingClientRect().width || L; };
   var poser = function (x, anime) { pan.classList.toggle('anime', !!anime); pan.style.transform = mobile() ? 'translateX(' + x + 'px)' : 'translate(' + x + 'px,-50%)'; };
 
-  var salut = function () { return 'Hello ! Moi, c’est le lamantin. Une question sur la formation, votre accès ou le paiement ? Je vous réponds tout de suite, et si je ne sais pas, je transmets à Paul.'; };
+  var salut = function () { return 'Hello ! Moi, c’est Manatee. Une question sur la formation, votre accès ou le paiement ? Je vous réponds tout de suite, et si je ne sais pas, je transmets à Paul.'; };
   var PUCES = jeton() ? ['Quand s’ouvre mon prochain module ?', 'Le son ou le micro ne marche pas', 'Mon code de parrainage', 'Écrire à Paul']
     : page === 'espace-eleve.html' ? ['Je n’ai pas reçu mes accès', 'Identifiant ou code refusé', 'Utilisé sur deux appareils', 'Écrire à Paul']
     : /^paiement/.test(page) ? ['Mon paiement est refusé', 'Le paiement en 3 fois', 'La garantie de 7 jours', 'Écrire à Paul']

@@ -146,8 +146,24 @@
   async function envoyer(t) { t = String(t || '').trim(); if (!t || attente) return; attente = true; puces.innerHTML = '';
     msgs.push({ r: 'u', t: t }); bulle('u', t); ta.value = ''; var p = bulle('a', '', 'p'); p.innerHTML = '<i></i><i></i><i></i>'; gc('question');
     var rep = 'Je n’arrive pas à joindre le serveur. Vérifiez votre connexion, ou écrivez à Paul : contact@frenglais.co.', tr = true;
-    try { var r = await fetch(API + '/liste/aide', { method: 'POST', body: JSON.stringify({ messages: msgs.slice(-8), jeton: jeton(), page: location.pathname.split('/').pop() || 'index.html' }) }); var j = await r.json(); if (j && j.reponse) { rep = j.reponse; tr = !!j.transmettre; } } catch (e) {}
-    p.remove(); msgs.push({ r: 'a', t: rep, p: tr }); bulle('a', rep); if (tr) boutonPaul(); garder(); attente = false; if (!tr) montrerPuces(noeud, true); else puces.innerHTML = ''; }
+    var vu = null;
+    try { var r = await fetch(API + '/liste/aide', { method: 'POST', body: JSON.stringify({ flux: true, messages: msgs.slice(-8), jeton: jeton(), page: location.pathname.split('/').pop() || 'index.html' }) });
+      if ((r.headers.get('content-type') || '').indexOf('event-stream') > -1 && r.body && r.body.getReader) {
+        /* réponse en flux : les mots s'affichent à mesure qu'ils arrivent */
+        var rd = r.body.getReader(), dec = new TextDecoder(), buf = '', brut = '';
+        for (;;) { var lu = await rd.read(); if (lu.done) break; buf += dec.decode(lu.value, { stream: true }); var i;
+          while ((i = buf.indexOf('\n')) >= 0) { var l = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (l.indexOf('data:') !== 0) continue; var d = l.slice(5).trim(); if (d === '[DONE]') continue;
+            try { var o = JSON.parse(d); brut += (o.response != null ? o.response : (o.choices && o.choices[0] && o.choices[0].delta && o.choices[0].delta.content) || ''); } catch (x) {} }
+          var vis = propre(brut, true).t; if (vis) { if (!vu) { p.remove(); vu = bulle('a', ''); } vu.innerHTML = lien(vis); fil.scrollTop = fil.scrollHeight; } }
+        var f = propre(brut, false); if (f.t) { rep = f.t; tr = f.tr; }
+      } else { var j = await r.json(); if (j && j.reponse) { rep = j.reponse; tr = !!j.transmettre; } } } catch (e) {}
+    if (vu) vu.remove(); p.remove(); msgs.push({ r: 'a', t: rep, p: tr }); bulle('a', rep); if (tr) boutonPaul(); garder(); attente = false; if (!tr) montrerPuces(noeud, true); else puces.innerHTML = ''; }
+  /* même nettoyage que le serveur : la balise [PAUL] ne s'affiche jamais, même à moitié écrite */
+  function propre(t, enCours) { var tr = /\[PAUL\]/.test(t), r = String(t).replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\(\s*\[PAUL\]\s*\)/g, '').replace(/\[PAUL\]/g, '').replace(/\(\s*\)/g, '').replace(/\*\*/g, '');
+    if (enCours) r = r.replace(/\[[A-Z]{0,4}$/, '').replace(/<think>[\s\S]*$/, '');
+    r = r.replace(/[ \t]+([.,])/g, '$1').replace(/[ \t\u00a0\u202f]*([;:!?])(?=\s|$)/g, '\u202f$1').replace(/[ \t]{2,}/g, ' ');
+    if (!enCours) { r = r.trim().replace(/[,;:\u202f]+\s*\.?\s*$/, ''); if (r && !/[.!?…»)\]]$/.test(r)) r += '.'; if (/contactez|écrivez à Paul|écrire à Paul|contact@frenglais|transmet/i.test(r)) tr = true; }
+    return { t: r.trim(), tr: tr }; }
 
   function ecrirePaul() { if (pan.querySelector('.la-ecrire')) return; gc('paul');
     var co = !!jeton(), z = document.createElement('form'); z.className = 'la-ecrire';

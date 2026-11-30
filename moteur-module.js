@@ -48,7 +48,7 @@
   }
   function lireDialogue(btn, lignes, note){
     btn.disabled = true;
-    const a = new Audio(`audio/m${String(N).padStart(2,'0')}-ecoute.mp3?v=2`);
+    const a = new Audio(`audio/m${String(N).padStart(2,'0')}-ecoute.mp3?v=4`);
     a.onended = () => { btn.disabled = false; };
     a.onerror = () => { if (note) note.textContent = 'Voix de synthèse, en attendant l\'enregistrement.'; let k = 0; const suite = ok => { if (ok === false && k === 0) { btn.disabled = false; note && (note.textContent = 'Votre navigateur ne lit pas l\'audio : lisez le texte à l\'étape suivante, puis revenez répondre.'); return; } if (k >= lignes.length) { btn.disabled = false; return; } const [q, t] = lignes[k]; k++; dire(t, q.charCodeAt(0), suite); }; suite(); };
     a.play().catch(() => a.onerror());
@@ -331,7 +331,7 @@
   }
 
   /* message vocal façon iPhone : contact, note vocale, transcription en bulles */
-  const SRC_EC = () => `audio/m${String(N).padStart(2,'0')}-ecoute.mp3?v=3`;
+  const SRC_EC = () => `audio/m${String(N).padStart(2,'0')}-ecoute.mp3?v=4`;
   function telVocal(nom, corps, type){ return `<div class="tel" lang="en"><div class="tel-tete"><span class="tel-av" aria-hidden="true">${esc(String(nom).charAt(0))}</span><b>${esc(nom)}</b><small>${type || 'Message vocal'}</small></div><div class="nv-slot" data-src="${SRC_EC()}"></div>${corps ? FRGNote.repliHTML(corps) : '<p class="tel-fin"></p>'}</div>`; }
   /* la transcription : un seul texte qui coule, une ligne par phrase ; à deux voix, le prénom en tête de chaque prise de parole */
   function transcription(lignes, tx){ const qui = [...new Set(lignes.map(l => l[0]))]; let av = null;

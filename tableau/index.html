@@ -520,6 +520,9 @@ textarea{min-height:84px;resize:vertical;font:13px var(--f-mono)}
 .vis-tete b{display:block;font:600 24px/1 var(--f-txt);letter-spacing:-.02em}
 .vis .vg-b i{background:linear-gradient(180deg,#9CB8FF,#4A6FD8)}
 .vis .vg-b.auj i{box-shadow:0 0 10px #9CB8FF80}
+.vis-tete span{display:block;margin-top:4px;font-size:12px}
+.vis-moy{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.vis-maj{margin-top:8px}.vis-leg{display:inline-block;width:18px;height:0;border-top:2px solid #F4C95D;vertical-align:middle;margin-right:4px}
 .ag-tete{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}.ag-nav{display:flex;align-items:center;gap:6px}.ag-nav .btn{min-height:34px;padding:6px 12px}.ag-nav b{margin-left:8px;font-size:15px}
 .ag{margin-top:14px;overflow-x:auto}.ag-grille{display:grid;grid-template-columns:44px repeat(var(--j),minmax(96px,1fr));min-width:calc(44px + var(--j) * 96px)}
 .ag-jour{text-align:center;font-size:12px;padding:6px 0;color:var(--doux);border-bottom:1px solid var(--trait)}.ag-jour b{display:block;font-size:18px;color:var(--encre);font-weight:600}.ag-jour.auj b{color:#fff;background:var(--bleu);border-radius:99px;width:32px;height:32px;line-height:32px;margin:2px auto 0}
@@ -838,8 +841,8 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
     <div class="vg-tete"><div class="vg-tot"><div class="vg-hero"><small class="doux" id="v-mois-nom"></small><strong id="v-mois-e">–</strong><span class="doux"><span id="v-mois">–</span> · <span id="v-comp"></span></span></div><div class="vg-auj"><small class="doux">Aujourd'hui</small><b id="v-jour-e">–</b><span class="doux" id="v-jour"></span></div></div>
     <div class="vg-choix" role="tablist"><button type="button" data-vg="jours" aria-selected="true">30 jours</button><button type="button" data-vg="mois" aria-selected="false">12 mois</button></div></div>
     <div class="vg" id="vg" aria-label="Ventes"></div>
-    <div class="vis-tete"><div><small class="doux">Visiteurs · 30 jours</small><b id="vis-tot">–</b></div><div><small class="doux">Aujourd'hui</small><b id="vis-auj">–</b></div><div><small class="doux">Visiteurs → achat</small><b id="vis-conv">–</b></div></div>
-    <div class="vg vis" id="vis" aria-label="Visiteurs par jour"></div><p class="doux petit" id="vis-etat" hidden></p>
+    <div class="vis-tete"><div><small class="doux">Visiteurs · 30 jours</small><b id="vis-tot">–</b></div><div><small class="doux">Aujourd'hui</small><b id="vis-auj">–</b></div><div><small class="doux">Moyenne · 7 jours</small><b id="vis-moy">–</b></div><div><small class="doux">Visiteurs → achat</small><b id="vis-conv">–</b><span class="doux petit" id="vis-conv-s"></span></div></div>
+    <div class="vg vis" id="vis" aria-label="Visiteurs par jour"></div><p class="doux petit" id="vis-etat" hidden></p><p class="doux petit vis-maj"><i class="vis-leg"></i> moyenne sur 7 jours · <span id="vis-maj"></span></p>
     <details class="ventes-detail"><summary class="doux petit">Détail des ventes</summary><div id="ventes-liste" class="doux petit">Chargement…</div><p id="purge-box" hidden style="margin-top:10px"><button type="button" class="btn btn-sec" id="purge">Effacer les ventes de test</button> <span class="doux petit">Mode test uniquement : supprime ces ventes, leurs accès et remet le compteur Fondateurs à zéro.</span></p></details>
     <div class="pf-grille">
       <article class="pf-c" id="pf-cours"><header><span class="pf-lab">Cours particuliers</span><small class="pf-maj" id="pf-cours-maj"></small></header><strong class="pf-v" id="pf-cours-v">–</strong>
@@ -1354,19 +1357,21 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
   async function majVisites(){ const cle = FRG.lire('frg-cle-tableau', ''), g = document.getElementById('vis'), et = document.getElementById('vis-etat'); if (!cle || !g) return;
     let j; try { j = await fetch(API + '/admin/visites', { method: 'POST', body: JSON.stringify({ cle }) }).then(r => r.json()); } catch (e) { j = { erreur: 'Serveur injoignable.' }; }
     if (!j.ok) { et.hidden = false; g.hidden = true; et.innerHTML = j.erreur === 'jeton' ? 'Pour afficher vos visiteurs : créez un jeton de lecture dans GoatCounter, puis ajoutez-le dans Cloudflare en secret <b>GOATCOUNTER_TOKEN</b>.' : j.erreur === 'jeton refusé' ? 'GoatCounter refuse le jeton : recréez-le avec le droit « Read statistics ».' : (j.erreur || 'Visiteurs indisponibles.'); return; }
-    et.hidden = true; g.hidden = false;
+    et.hidden = true; g.hidden = false; document.getElementById('vis-maj').textContent = 'mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) + ' (actualisé toutes les 5 min)';
     const cle2 = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }), auj = cle2(Date.now()), C = [];
     for (let k = 29; k >= 0; k--) { const d = new Date(Date.now() - k * 864e5), c = cle2(d); C.push({ c, n: j.jours[c] || 0, auj: c === auj, lab: d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Paris' }), x: k % 5 === 0 ? d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' }) : '' }); }
-    const tot = C.reduce((a, x) => a + x.n, 0), nf = n => n.toLocaleString('fr-FR');
+    const tot = C.reduce((a, x) => a + x.n, 0), nf = n => n.toLocaleString('fr-FR'), jr = k => j.jours[cle2(Date.now() - k * 864e5)] || 0;
+    C.forEach((x, i) => { let t7 = 0; for (let k = 29 - i; k < 36 - i; k++) t7 += jr(k); x.m7 = t7 / 7; });
+    let s7 = 0; for (let k = 1; k <= 7; k++) s7 += jr(k); document.getElementById('vis-moy').textContent = nf(Math.round(s7 / 7)) + ' / jour';
     document.getElementById('vis-tot').textContent = nf(tot); document.getElementById('vis-auj').textContent = nf(C[29].n);
-    const nv = vgDonnees.filter(v => Date.now() - v.t < 30 * 864e5).length;
-    document.getElementById('vis-conv').textContent = tot ? (nv / tot * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %' : '–';
-    document.getElementById('vis-conv').title = nv + ' vente' + (nv > 1 ? 's' : '') + ' sur ' + nf(tot) + ' visiteurs en 30 jours';
-    const max = Math.max(4, ...C.map(x => x.n)), pas = Math.ceil(max / 4 / (max > 40 ? 10 : 1)) * (max > 40 ? 10 : 1), haut = Math.ceil(max / pas) * pas;
+    const OUV = '2026-11-30', vo = Object.entries(j.jours).filter(([d]) => d >= OUV).reduce((a, [, n]) => a + n, 0), nv = vgDonnees.filter(v => cle2(v.t) >= OUV).length;
+    document.getElementById('vis-conv').textContent = vo ? (nv / vo * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %' : '–';
+    document.getElementById('vis-conv-s').textContent = nv + ' vente' + (nv > 1 ? 's' : '') + ' / ' + nf(vo) + ' visiteurs depuis l’ouverture' + (nv < 30 ? ' · encore imprécis' : '');
+    const max = Math.max(4, ...C.map(x => Math.max(x.n, x.m7))), pas = Math.ceil(max / 4 / (max > 40 ? 10 : 1)) * (max > 40 ? 10 : 1), haut = Math.ceil(max / pas) * pas;
     let y = '<div class="vg-y">', l = ''; for (let v = 0; v <= haut; v += pas) { y += `<span style="bottom:${v / haut * 100}%">${v}</span>`; if (v) l += `<i class="vg-l" style="bottom:${v / haut * 100}%"></i>`; } y += '</div>';
-    g.innerHTML = y + '<div class="vg-zone">' + l + C.map(x => `<div class="vg-b${x.auj ? ' auj' : ''}"><i data-h="${x.n / haut * 100}"></i><em>${x.lab} · ${nf(x.n)} visiteur${x.n > 1 ? 's' : ''}</em></div>`).join('') + '</div><div class="vg-x">' + C.map(x => `<span>${x.x}</span>`).join('') + '</div>';
+    g.innerHTML = y + '<div class="vg-zone">' + l + C.map(x => `<div class="vg-b${x.auj ? ' auj' : ''}"><i data-h="${x.n / haut * 100}"></i><em>${x.lab} · ${nf(x.n)} visiteur${x.n > 1 ? 's' : ''} · moy. 7 j : ${Math.round(x.m7)}</em></div>`).join('') + `<svg class="vis-moy" viewBox="0 0 30 100" preserveAspectRatio="none"><polyline fill="none" stroke="#F4C95D" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${C.map((x, i) => (i + .5) + ',' + (100 - x.m7 / haut * 100).toFixed(1)).join(' ')}"/></svg>` + '</div><div class="vg-x">' + C.map(x => `<span>${x.x}</span>`).join('') + '</div>';
     requestAnimationFrame(() => requestAnimationFrame(() => g.querySelectorAll('.vg-b i').forEach(i => i.style.height = (+i.dataset.h ? Math.max(2, +i.dataset.h) : 0) + '%'))); }
-  majVentes().finally(majVisites);
+  majVentes().finally(majVisites); setInterval(() => { if (!document.hidden) majVisites(); }, 5 * 60e3);
   /* onglet Profit : Frenglais (Stripe) + cours particuliers, TalkWithBarb, Immersion (Google Sheets via le script) + Lingolis (saisi à la main) */
   (() => { const $ = id => document.getElementById(id), cle = () => FRG.lire('frg-cle-tableau', '');
     const auj = new Date().toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).slice(0, 7); let mois = auj, D = null;

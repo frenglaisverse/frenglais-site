@@ -12,28 +12,28 @@
   var gc = function (n) { try { window.goatcounter && window.goatcounter.count({ path: 'aide-' + n, title: n, event: true }); } catch (e) {} };
 
   var css = document.createElement('style');
-  css.textContent = '.la-tir{position:fixed;right:0;top:58%;z-index:2147483000;transform:translateY(-50%);width:54px;height:64px;border:0;padding:0;cursor:grab;background:none;touch-action:none;-webkit-tap-highlight-color:transparent}' +
-    '.la-tir .la-poche{position:absolute;inset:0 0 0 auto;width:54px;border-radius:32px 0 0 32px;background:linear-gradient(180deg,#FFD45C,#E9A821);box-shadow:-6px 8px 24px -10px rgba(60,40,0,.55),inset 1px 1px 0 rgba(255,255,255,.25);transition:width .25s}' +
-    '.la-tir img{-webkit-user-drag:none;user-select:none;pointer-events:none;position:absolute;left:7px;top:9px;width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #FFF3C4;transition:transform .3s}' +
+  css.textContent = '.la-tir{transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s}.la-tir.cache{transform:translate(120%,-50%)!important;opacity:0;pointer-events:none}@media (max-width:720px){.la-tir.cache{transform:translateX(120%)!important}}.la-tir{position:fixed;right:0;top:58%;z-index:2147483000;transform:translateY(-50%);width:54px;height:64px;border:0;padding:0;cursor:grab;background:none;touch-action:none;-webkit-tap-highlight-color:transparent}' +
+    '.la-tir .la-poche{position:absolute;inset:0 0 0 auto;width:54px;border-radius:32px 0 0 32px;background:linear-gradient(180deg,#2557BE,#16357F);box-shadow:-6px 8px 24px -10px rgba(5,14,42,.7),inset 1px 1px 0 rgba(255,255,255,.25);transition:width .25s}' +
+    '.la-tir img{-webkit-user-drag:none;user-select:none;pointer-events:none;position:absolute;left:7px;top:9px;width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.55);transition:transform .3s}' +
     '.la-tir:hover .la-poche{width:60px}.la-tir:hover img{transform:translateX(-4px) rotate(-6deg)}' +
     '.la-tir .la-pastille{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#F0766F;box-shadow:0 0 0 2px #0B1532;animation:laBip 2.4s ease-in-out infinite}' +
     '@keyframes laBip{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}' +
     '.la-tir.vu .la-pastille{display:none}.la-ouvert .la-tir{opacity:0;pointer-events:none}' +
     '.la-pan{position:fixed;right:0;top:50%;z-index:2147483001;width:min(' + L + 'px,94vw);height:min(600px,82vh);transform:translate(100%,-50%);display:flex;flex-direction:column;border-radius:22px 0 0 22px;' +
-    'background:#0B1532;color:#EEF2FB;box-shadow:-24px 0 60px -20px rgba(0,0,0,.65),inset 3px 0 0 #FFC93C;font:15px/1.5 var(--f-txt,-apple-system,system-ui,sans-serif);overflow:hidden}' +
+    'background:#0B1532;color:#EEF2FB;box-shadow:-24px 0 60px -20px rgba(0,0,0,.65),inset 1px 0 0 rgba(255,255,255,.12);font:15px/1.5 var(--f-txt,-apple-system,system-ui,sans-serif);overflow:hidden}' +
     '.la-pan.anime{transition:transform .38s cubic-bezier(.22,1,.36,1)}' +
-    '.la-poignee{position:absolute;left:0;top:0;bottom:0;width:18px;cursor:grab;touch-action:none}.la-poignee::after{content:"";position:absolute;left:7px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:4px;background:#FFC93C;opacity:.7}' +
-    '.la-tete{display:flex;align-items:center;gap:12px;padding:16px 16px 12px 26px;border-bottom:1px solid rgba(255,255,255,.09)}.la-tete img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #FFC93C}.la-tete b{color:#FFD45C}' +
+    '.la-poignee{position:absolute;left:0;top:0;bottom:0;width:18px;cursor:grab;touch-action:none}.la-poignee::after{content:"";position:absolute;left:7px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:4px;background:rgba(255,255,255,.28)}' +
+    '.la-tete{display:flex;align-items:center;gap:12px;padding:16px 16px 12px 26px;border-bottom:1px solid rgba(255,255,255,.09)}.la-tete img{width:40px;height:40px;border-radius:50%;object-fit:cover}' +
     '.la-tete b{display:block;font-size:15.5px}.la-tete span{font-size:12.5px;color:rgba(238,242,251,.62)}.la-x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer}' +
     '.la-fil{flex:1;overflow-y:auto;padding:16px 16px 8px 26px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}' +
     '.la-m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.5;word-wrap:break-word}.la-m a{color:#9CB8FF}' +
-    '.la-m.a{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:5px}.la-m.u{align-self:flex-end;color:#2A1E00;background:linear-gradient(180deg,#FFD45C,#F0B42C);border-bottom-right-radius:5px}' +
+    '.la-m.a{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:5px}.la-m.u{align-self:flex-end;background:linear-gradient(180deg,#2E62D0,#1C49A5);border-bottom-right-radius:5px}' +
     '.la-m.p{opacity:.65}.la-m.p i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#fff;animation:laP 1s infinite}.la-m.p i:nth-child(2){animation-delay:.15s}.la-m.p i:nth-child(3){animation-delay:.3s}' +
     '@keyframes laP{0%,100%{opacity:.25}50%{opacity:1}}' +
-    '.la-puces{display:flex;flex-wrap:wrap;gap:7px;padding:2px 16px 10px 26px}.la-puces button{font:13px inherit;font-family:inherit;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#DCE5FA;cursor:pointer}.la-puces button:hover{border-color:#FFD45C;color:#FFE9A6}' +
+    '.la-puces{display:flex;flex-wrap:wrap;gap:7px;padding:2px 16px 10px 26px}.la-puces button{font:13px inherit;font-family:inherit;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#DCE5FA;cursor:pointer}.la-puces button:hover{border-color:#9CB8FF}' +
     '.la-paul{margin:2px 0 4px;align-self:flex-start;font:600 13.5px inherit;font-family:inherit;padding:9px 14px;border-radius:999px;border:0;background:#F0766F;color:#fff;cursor:pointer}' +
     '.la-pan form{margin:0}.la-pan textarea,.la-pan input{min-height:0!important;box-sizing:border-box;width:auto}.la-form{display:flex!important;flex-direction:row!important;align-items:flex-end;gap:8px;padding:12px 14px 14px 26px;border-top:1px solid rgba(255,255,255,.09)}.la-form textarea{flex:1;min-width:0;resize:none;height:44px!important;max-height:110px;padding:11px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:15px inherit;font-family:inherit}' +
-    '.la-form button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#FFC93C;color:#2A1E00;font-weight:700;cursor:pointer;font-size:18px}.la-form button:disabled{opacity:.4}' +
+    '.la-form button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#2557BE;color:#fff;cursor:pointer;font-size:18px}.la-form button:disabled{opacity:.4}' +
     '.la-ecrire{display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px 26px;border-top:1px solid rgba(255,255,255,.09)}.la-ecrire input,.la-ecrire textarea{padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:14.5px inherit;font-family:inherit}' +
     '.la-ecrire textarea{height:84px;resize:vertical}.la-ecrire .la-l{display:flex;gap:10px;align-items:center}.la-ecrire button{font:600 14px inherit;font-family:inherit;padding:10px 16px;border-radius:999px;border:0;background:#F0766F;color:#fff;cursor:pointer}.la-ecrire a{color:rgba(238,242,251,.6);font-size:13px}' +
     '.la-mini{margin:0;font-size:11.5px;color:rgba(238,242,251,.5)}' +
@@ -51,12 +51,22 @@
     '<div class="la-fil" aria-live="polite"></div><div class="la-puces"></div>' +
     '<form class="la-form"><textarea rows="1" maxlength="600" placeholder="Votre question…" aria-label="Votre question"></textarea><button type="submit" aria-label="Envoyer">↑</button></form>';
   document.body.appendChild(tir); document.body.appendChild(pan);
+  /* discret : la poignée n'apparaît qu'après être descendu jusqu'en bas de la page puis remonté (jamais sur l'écran de lancement) */
+  var vu = false; try { vu = sessionStorage.getItem('frg-aide-dispo') === '1'; } catch (e) {}
+  if (!vu) { tir.classList.add('cache'); var bas = false, maxY = 0;
+    var montrer = function () { if (vu) return; vu = true; tir.classList.remove('cache'); try { sessionStorage.setItem('frg-aide-dispo', '1'); } catch (e) {} removeEventListener('scroll', guet); };
+    var guet = function () { var y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+      if (h > 200 && y >= h - 80) bas = true; maxY = Math.max(maxY, y);
+      if (bas && y < maxY - Math.min(500, innerHeight * .6)) montrer(); };
+    addEventListener('scroll', guet, { passive: true });
+    /* page trop courte pour défiler (espace élève vide, merci…) : la poignée vient après 20 secondes */
+    setTimeout(function () { if (document.documentElement.scrollHeight - innerHeight < 200) montrer(); }, 20000); }
   var fil = pan.querySelector('.la-fil'), puces = pan.querySelector('.la-puces'), form = pan.querySelector('.la-form'), ta = form.querySelector('textarea');
   var mobile = function () { return window.innerWidth <= 720; };
   var largeur = function () { return pan.getBoundingClientRect().width || L; };
   var poser = function (x, anime) { pan.classList.toggle('anime', !!anime); pan.style.transform = mobile() ? 'translateX(' + x + 'px)' : 'translate(' + x + 'px,-50%)'; };
 
-  var salut = function () { var p = prenom(); return 'Hey' + (p ? ' ' + p : '') + ', welcome ! Moi, c’est le lamantin. Une question sur la formation, votre accès ou le paiement ? Je vous réponds tout de suite, et si je ne sais pas, je transmets à Paul.'; };
+  var salut = function () { return 'Hello ! Moi, c’est le lamantin. Une question sur la formation, votre accès ou le paiement ? Je vous réponds tout de suite, et si je ne sais pas, je transmets à Paul.'; };
   var PUCES = jeton() ? ['Quand s’ouvre mon prochain module ?', 'Changer d’appareil', 'Mon code de parrainage', 'Écrire à Paul'] : ['Quelle formule choisir ?', 'Le paiement en 3 fois', 'La garantie de 7 jours', 'Écrire à Paul'];
   var garder = function () { try { sessionStorage.setItem('frg-aide', JSON.stringify(msgs.slice(-20))); } catch (e) {} };
   var bulle = function (r, t, cls) { var d = document.createElement('div'); d.className = 'la-m ' + r + (cls ? ' ' + cls : ''); d.innerHTML = r === 'a' ? lien(t) : esc(t); fil.appendChild(d); fil.scrollTop = fil.scrollHeight; return d; };

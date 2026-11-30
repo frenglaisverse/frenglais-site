@@ -544,7 +544,7 @@ dessiner();addEventListener('resize',dessiner);})();
 <script>/* formations : prix Fondateurs jusqu'au 31/12/2026, tarif pionnier Boardroom jusqu'au 31/01/2027, puis prix publics */
 (function(){
 /* liens de paiement (Systeme.io) : à renseigner. Vides = le bouton ouvre le formulaire pré-rempli. */
-var LIENS={integral:"",signature:""};
+var LIENS={integral:"paiement.html?formule=integral",signature:"paiement.html?formule=signature"};
 var FIN_FD=new Date("2026-12-31T23:59:59+01:00"),FIN_EQ=new Date("2027-01-31T23:59:59+01:00");
 var fd=Date.now()<FIN_FD,eq=Date.now()<FIN_EQ;
 var e=function(n){return n.toLocaleString("fr-FR",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).replace(/ /g," ")+" €"};

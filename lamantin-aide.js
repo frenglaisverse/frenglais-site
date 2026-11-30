@@ -52,6 +52,7 @@
     '<form class="la-form"><textarea rows="1" maxlength="600" placeholder="Votre question…" aria-label="Votre question"></textarea><button type="submit" aria-label="Envoyer">↑</button></form>';
   document.body.appendChild(tir); document.body.appendChild(pan);
   /* discret : la poignée n'apparaît qu'après être descendu jusqu'en bas de la page puis remonté (jamais sur l'écran de lancement) */
+  var page = location.pathname.split('/').pop() || 'index.html', aide = /^(espace-eleve|paiement|paiement-merci|cadeau|lecons)\.html$/.test(page);
   var vu = false; try { vu = sessionStorage.getItem('frg-aide-dispo') === '1'; } catch (e) {}
   if (!vu) { tir.classList.add('cache'); var bas = false, maxY = 0;
     var montrer = function () { if (vu) return; vu = true; tir.classList.remove('cache'); try { sessionStorage.setItem('frg-aide-dispo', '1'); } catch (e) {} removeEventListener('scroll', guet); };
@@ -60,14 +61,20 @@
       if (bas && y < maxY - Math.min(500, innerHeight * .6)) montrer(); };
     addEventListener('scroll', guet, { passive: true });
     /* page trop courte pour défiler (espace élève vide, merci…) : la poignée vient après 20 secondes */
-    setTimeout(function () { if (document.documentElement.scrollHeight - innerHeight < 200) montrer(); }, 20000); }
+    setTimeout(function () { if (document.documentElement.scrollHeight - innerHeight < 200) montrer(); }, 20000);
+    /* pages où l'on peut rester bloqué (connexion, paiement, cadeau) : la poignée vient seule après 8 secondes */
+    if (aide) setTimeout(montrer, 8000); }
   var fil = pan.querySelector('.la-fil'), puces = pan.querySelector('.la-puces'), form = pan.querySelector('.la-form'), ta = form.querySelector('textarea');
   var mobile = function () { return window.innerWidth <= 720; };
   var largeur = function () { return pan.getBoundingClientRect().width || L; };
   var poser = function (x, anime) { pan.classList.toggle('anime', !!anime); pan.style.transform = mobile() ? 'translateX(' + x + 'px)' : 'translate(' + x + 'px,-50%)'; };
 
   var salut = function () { return 'Hello ! Moi, c’est le lamantin. Une question sur la formation, votre accès ou le paiement ? Je vous réponds tout de suite, et si je ne sais pas, je transmets à Paul.'; };
-  var PUCES = jeton() ? ['Quand s’ouvre mon prochain module ?', 'Changer d’appareil', 'Mon code de parrainage', 'Écrire à Paul'] : ['Quelle formule choisir ?', 'Le paiement en 3 fois', 'La garantie de 7 jours', 'Écrire à Paul'];
+  var PUCES = jeton() ? ['Quand s’ouvre mon prochain module ?', 'Le son ou le micro ne marche pas', 'Mon code de parrainage', 'Écrire à Paul']
+    : page === 'espace-eleve.html' ? ['Je n’ai pas reçu mes accès', 'Identifiant ou code refusé', 'Utilisé sur deux appareils', 'Écrire à Paul']
+    : /^paiement/.test(page) ? ['Mon paiement est refusé', 'Le paiement en 3 fois', 'La garantie de 7 jours', 'Écrire à Paul']
+    : page === 'cadeau.html' ? ['Mon code cadeau est refusé', 'Combien de temps est-il valable ?', 'Écrire à Paul']
+    : ['Quelle formule choisir ?', 'Le paiement en 3 fois', 'La garantie de 7 jours', 'Écrire à Paul'];
   var garder = function () { try { sessionStorage.setItem('frg-aide', JSON.stringify(msgs.slice(-20))); } catch (e) {} };
   var bulle = function (r, t, cls) { var d = document.createElement('div'); d.className = 'la-m ' + r + (cls ? ' ' + cls : ''); d.innerHTML = r === 'a' ? lien(t) : esc(t); fil.appendChild(d); fil.scrollTop = fil.scrollHeight; return d; };
   var boutonPaul = function () { var b = document.createElement('button'); b.type = 'button'; b.className = 'la-paul'; b.textContent = 'Transmettre à Paul'; b.onclick = ecrirePaul; fil.appendChild(b); fil.scrollTop = fil.scrollHeight; };

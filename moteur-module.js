@@ -153,6 +153,13 @@
   const TESTEUR = (()=>{try{return !!JSON.parse(localStorage.getItem('frg-cle-tableau')||'""')}catch(e){return false}})();   /* appareil de Paul (clé du tableau de bord) : « Suivant » toujours libre, pour relire sans tout faire */
   function exiger(t){ const f = !!E.faits[E.step]; if (TESTEUR && !f) { suiv.disabled = false; verrou.hidden = false; verrou.textContent = 'Mode test : « Suivant » est libre sur votre appareil.'; return; } suiv.disabled = !f; verrou.hidden = f; verrou.textContent = t || 'Terminez cet écran pour continuer.'; }
   function maj(){ const p = Math.round(pct()); $('#barre').style.width = p + '%'; $('#barre-box').setAttribute('aria-valuenow', p); $('#etape-pct').textContent = p + ' %'; $('#etape-nom').textContent = ETAPES[E.step].nom; }
+  /* typographie française : espace insécable avant ? ! : ; » et après «, pour qu'aucun signe ne parte seul à la ligne */
+  const TYPO_RE = /([^\s\u00a0\u202f(]) ([?!:;»])/g;
+  function typo(racine){ if (!racine) return; const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT); let t;
+    while ((t = w.nextNode())) { const v = t.nodeValue; if (!/ [?!:;»]|« /.test(v) || t.parentElement.closest('textarea,input,script,style')) continue;
+      const nv = v.replace(TYPO_RE, '$1\u202f$2').replace(/« /g, '«\u202f'); if (nv !== v) t.nodeValue = nv; } }
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => typo(n.nodeType === 1 ? n : n.parentNode)))).observe(document.body, { childList: true, subtree: true });
+  typo(document.body);
   function aller(n){
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     E.step = Math.max(0, Math.min(ETAPES.length - 1, n)); sauver(); window.FRG_MOD = { m: N, etape: E.step + 1, total: ETAPES.length }; if (window.FRGM) FRGM.etape(ETAPES[E.step].nom);

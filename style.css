@@ -1691,3 +1691,4 @@ html,body{overflow-x:clip}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #devis{--bande:#141D3C}}:root[data-theme="dark"] #devis{--bande:#141D3C}
 #devis #form-devis{background:transparent;border:0;box-shadow:none}
 #devis.devis::before{display:none}
+#methode .boite{margin-bottom:clamp(40px,6vw,72px)}

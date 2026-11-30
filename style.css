@@ -1682,3 +1682,4 @@ footer::after{opacity:.58}
 .o-solo .os-ed[aria-pressed="true"]{color:#F0766F}.o-solo .os-s[aria-pressed="true"]{color:#4C7BEA}
 .o-solo .os-v[lang="en"]{padding-top:12px;line-height:1.85;font-style:normal}
 .o-solo .os-avis{transition:opacity .3s,transform .3s}.o-solo .os-avis.os-ferme{opacity:0;transform:scale(.96) translateY(4px)}
+.o-solo .os-fen em{display:inline-flex;align-items:center;gap:7px}.o-solo .os-fen .os-tp{width:58px;height:11px;display:block}

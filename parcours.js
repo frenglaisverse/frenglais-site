@@ -53,7 +53,7 @@
     const t = piste.querySelector(`.pc-tuile[data-n="${n}"]`); if (t) requestAnimationFrame(() => piste.scrollTo({ left: t.offsetLeft - (piste.clientWidth - t.offsetWidth) / 2, behavior: defiler ? 'smooth' : 'auto' }));
     const s = statut(n), o = ouvert(n), d = $('#pc-detail'), flou = s.k === 'visiteur' && n > 4; if (!d) return;
     const fait = lire('frg-entr', {})[n] || {};
-    d.innerHTML = `<div class="pc-d-tete"><div><p class="pc-d-num">${n > 24 ? 'Module avancé · Signature' : 'Module ' + n + ' / 24'}</p><h3${flou ? ' class="pc-flou-t" aria-hidden="true"' : ''}>${esc(TITRES[n - 1])}</h3><p class="pc-d-etat pc-e-${s.k}">${flou ? 'Réservé aux élèves de la formation' : s.k === 'date' && s.txt.startsWith('Ouvre') ? 'Ouvre le ' + dfr(sortie(n), { weekday: 'long', day: 'numeric', month: 'long' }) : (s.k === 'ok' ? '✓ ' : '') + esc(s.txt)}</p></div>
+    d.innerHTML = `<div class="pc-d-tete"><div><p class="pc-d-num">${n > 24 ? 'Module avancé · Signature' : 'Module ' + n + ' / 24'}</p><h3${flou || !['ok', 'ouvert'].includes(s.k) ? ' class="pc-flou-t" aria-hidden="true"' : ''}>${esc(TITRES[n - 1])}</h3><p class="pc-d-etat pc-e-${s.k}">${flou ? 'Réservé aux élèves de la formation' : s.k === 'date' && s.txt.startsWith('Ouvre') ? 'Ouvre le ' + dfr(sortie(n), { weekday: 'long', day: 'numeric', month: 'long' }) : (s.k === 'ok' ? '✓ ' : '') + esc(s.txt)}</p></div>
       <div class="pc-d-actions">${flou ? '<a class="btn btn-bleu" href="index.html#formations">Voir les formules</a>' : o && MODULES_EN_LIGNE ? `<a class="btn btn-bleu" href="${lien(n)}">${s.k === 'ok' ? 'Revoir le module' : s.txt === 'Reprendre' ? 'Reprendre' : 'Commencer'}</a>` : s.k === 'date' && n === 1 ? '<a class="btn btn-bleu" href="introduction.html">En attendant : l’Introduction (10 min)</a>' : `<span class="pc-d-verrou">${CADENAS} ${o ? 'Ouverture à la mise en ligne' : s.k === 'date' ? 'Verrouillé' : esc(s.txt)}</span>`}
       <button type="button" class="pc-plus" aria-expanded="false" aria-controls="pc-entr" ${o ? '' : 'disabled'} hidden title="${o ? 'Micro-entraînements' : 'Disponible quand le module est ouvert'}">+ <span>S'entraîner</span></button></div></div>
       <div class="pc-entr" id="pc-entr" hidden>
@@ -101,7 +101,7 @@
   function rangEntr(n, s, o, flou){
     const r = $('#en-piste'), t = $('#en-titre'); if (!r) return;
     const dispo = o && MODULES_EN_LIGNE, S = (lire('frg-entr2', {})[n]) || {}, F = ETAT.formule;
-    if (t) t.textContent = 'Module ' + n + ' · ' + TITRES[n - 1];
+    if (t) { t.innerHTML = 'Module ' + n + ' · <span' + (o ? '' : ' class="pc-flou-t" aria-hidden="true"') + '>' + esc(TITRES[n - 1]) + '</span>'; }
     const bloque = flou ? 'Réservé aux élèves' : !F ? 'Avec la formation' : !o ? esc(s.txt) : 'À la mise en ligne';
     /* les tuiles (le lamantin IA est en haut, dans « Votre parcours ») : icône + nom, le score dans l'icône, les règles derrière « + » */
     const maxi = o => Math.max(0, ...Object.values(o || {}).map(v => +v || 0));

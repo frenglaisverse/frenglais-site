@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test de niveau gratuit · Frenglais</title>
+<meta name="description" content="Testez votre anglais en 2 minutes avec la Courbe des Temps : votre niveau estimé tout de suite, votre bilan détaillé par e-mail.">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=202611301000">
+<script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>/* mesure d'audience sans cookies (GoatCounter) : clics importants */
+document.addEventListener('click',function(e){var g=window.goatcounter;if(!g||!g.count)return;var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',n='';
+if(a.matches('.nav-devis'))n='menu-devis';else if(a.matches('.nav-eleve'))n='menu-espace-eleve';else if(a.matches('.btn-coffret')){var c=a.closest('[data-public]');n='coffret-devis-'+(c?c.getAttribute('data-public'):'');}
+else if(a.matches('.solo-cta'))n='solo-acces';else if(h.indexOf('#devis')===0)n='devis-lien';else if(h.indexOf('trustpilot')>-1)n='trustpilot';else if(h.indexOf('amazon')>-1)n='livre-amazon';
+else if(h.indexOf('fulbright')>-1)n='carte-fulbright';else if(h.indexOf('wlu.edu')>-1)n='carte-article';else if(h.indexOf('youtube')>-1)n='youtube';else if(h.indexOf('instagram')>-1)n='instagram';else if(h.indexOf('tiktok')>-1)n='tiktok';
+else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,title:n,event:true});},true);</script>
+<style>
+.tn-test{max-width:640px;padding-top:40px;padding-bottom:70px}
+.tn-test h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.03em;margin:6px 0 10px}
+.tt-chapo{color:var(--doux);font-size:16px;line-height:1.55;margin:0 0 18px}
+.tt-carte{border:1px solid var(--trait);border-radius:20px;padding:22px;background:var(--verre,rgba(255,255,255,.05))}
+.tt-etape{margin:0 0 8px;font-size:13px;color:var(--doux)}
+.tt-barre{height:4px;border-radius:4px;background:var(--trait);overflow:hidden;margin-bottom:22px}.tt-barre i{display:block;height:100%;background:linear-gradient(90deg,#4C7BEA,#F0766F);transition:width .3s}
+.tt-phrase{font-size:clamp(22px,4vw,28px);font-weight:600;letter-spacing:-.02em;margin:0 0 22px}
+.tt-trou{color:#F0766F;letter-spacing:.06em}
+.tt-choix{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tt-choix button{font:600 17px var(--f-txt);padding:16px;border-radius:14px;border:1px solid var(--trait);background:transparent;color:var(--encre);cursor:pointer;transition:transform .15s,border-color .15s}
+.tt-choix button:hover{border-color:#4C7BEA;transform:translateY(-1px)}
+.tt-niveau{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0 8px}.tt-niveau b{font:600 64px/1 var(--f-txt);letter-spacing:-.04em;background:linear-gradient(90deg,#4C7BEA,#F0766F);-webkit-background-clip:text;background-clip:text;color:transparent}.tt-niveau span{font-size:17px;max-width:380px}
+.tt-form{display:flex;flex-direction:column;gap:12px;border:1px solid var(--trait);border-radius:20px;padding:22px;margin:18px 0}
+.tt-form-titre{font-weight:600;font-size:19px;margin:0}
+.tt-champ{display:flex;flex-direction:column;gap:6px;font-size:14px}.tt-champ input{font:16px var(--f-txt);padding:12px 14px;border-radius:12px;border:1px solid var(--trait);background:transparent;color:var(--encre)}
+.tt-case{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--doux)}.tt-case input{margin-top:3px}
+.tt-msg{margin:0;font-size:14px;min-height:1em}.tt-mini{margin:0;font-size:12px;color:var(--doux)}.tt-mini a{color:inherit}
+.tt-suite-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:8px}.tt-lien{color:var(--doux)}
+</style>
+</head>
+<body>
+<header class="bandeau"><div class="in"><nav class="nav" aria-label="Navigation principale">
+  <a href="index.html" aria-label="Frenglais, accueil"><img src="logo-nav.webp" alt="Frenglais" width="158" height="56"></a>
+  <div class="nav-liens"><a class="lien-sec" href="index.html#methode">La méthode</a><a class="lien-sec" href="index.html#devis">Devis</a><span class="sep" aria-hidden="true"></span><a class="nav-eleve" href="espace-eleve.html"><span>Espace élève</span></a><a class="nav-devis" href="index.html#formations"><span>Voir les formations</span></a></div>
+</nav></div></header>
+<main class="in tn-test">
+<p class="eyebrow">Gratuit · 2 minutes · sans inscription</p>
+<h1>Quel est votre vrai niveau d'anglais ?</h1>
+<p class="tt-chapo">8 phrases, de la plus simple à la plus fine. Choisissez la bonne forme : votre niveau estimé s'affiche tout de suite.</p>
+<div id="tt-quiz"></div>
+<section id="tt-res" hidden>
+  <p class="eyebrow">Votre niveau estimé</p>
+  <p class="tt-niveau"><b id="tt-n"></b><span id="tt-n-txt"></span></p>
+  <p id="tt-score" class="tt-chapo"></p>
+  <form id="tt-form" class="tt-form">
+    <p class="tt-form-titre">Recevez votre bilan détaillé par e-mail</p>
+    <p class="tt-chapo">Chaque erreur expliquée sur la Courbe des Temps, et la règle à retenir pour ne plus la refaire.</p>
+    <label class="tt-champ"><span>Votre prénom</span><input id="tt-prenom" autocomplete="given-name" maxlength="40"></label>
+    <label class="tt-champ"><span>Votre e-mail</span><input id="tt-email" type="email" autocomplete="email" required maxlength="120"></label>
+    <label class="tt-case"><input type="checkbox" id="tt-suite"><span>Recevoir aussi 4 conseils de la Courbe des Temps dans les 7 prochains jours (désinscription en un clic).</span></label>
+    <button class="btn btn-bleu" type="submit">Recevoir mon bilan</button>
+    <p class="tt-msg" id="tt-msg" role="status"></p>
+    <p class="tt-mini">Votre adresse sert uniquement à vous envoyer ce bilan (et les conseils si vous les demandez). <a href="confidentialite.html">Confidentialité</a></p>
+  </form>
+  <div class="tt-suite-cta"><a class="btn btn-bleu" href="index.html#formations">Voir les formations</a><a class="tt-lien" href="introduction.html">Essayer la démo de 10 minutes</a></div>
+</section>
+</main>
+<script>
+(function(){
+var API='https://courbe-classement.paulodubmx84.workers.dev';
+var Q=[
+ {id:'s',p:'She ____ in Paris.',o:['live','lives'],b:1,r:'T0, au présent : le code <b>-s</b> à la 3e personne.'},
+ {id:'ed',p:'Yesterday, I ____ my mum.',o:['call','called'],b:1,r:'T-1, au passé : le code <b>-ed</b>.'},
+ {id:'ing',p:'Look outside! It ____ .',o:['rains','is raining'],b:1,r:'BE + -ING : l\u2019action en cours, en ce moment même.'},
+ {id:'will',p:'Don\u2019t worry, I ____ you tomorrow.',o:['call','will call'],b:1,r:'T+1 : WILL pour une décision ou une promesse.'},
+ {id:'en',p:'I ____ to London twice in my life.',o:['went','have been'],b:1,r:'HAVE + -EN : une expérience, sans date précise.'},
+ {id:'t2',p:'When I arrived, the film ____ .',o:['started','had started'],b:1,r:'T-2 : HAD + -EN, le passé dans le passé.'},
+ {id:'were',p:'If I ____ rich, I would travel more.',o:['am','were'],b:1,r:'Une hypothèse irréelle : la forme du passé (were).'},
+ {id:'been',p:'I\u2019ve been ____ English for three years.',o:['learn','learning'],b:1,r:'HAVE BEEN + -ING : une action commencée et toujours en cours.'}];
+var NIV=[['A1','Débutant : les bases sont à poser, et c\u2019est le meilleur moment.'],['A1','Débutant : les bases sont à poser, et c\u2019est le meilleur moment.'],['A2','Élémentaire : vous vous débrouillez, mais les temps vous trahissent.'],['A2','Élémentaire : vous vous débrouillez, mais les temps vous trahissent.'],['B1','Intermédiaire : vous comprenez, il reste à rendre les codes automatiques.'],['B1','Intermédiaire : vous comprenez, il reste à rendre les codes automatiques.'],['B1+','Intermédiaire solide : place aux nuances.'],['B2','Avancé : il reste les finesses, celles qui font la différence.'],['B2','Avancé : il reste les finesses, celles qui font la différence.']];
+var rep=[],i=0,z=document.getElementById('tt-quiz');
+function gc(n){try{window.goatcounter&&window.goatcounter.count({path:'test-'+n,title:n,event:true});}catch(e){}}
+function ecran(){var q=Q[i];z.innerHTML='<div class="tt-carte"><p class="tt-etape">Phrase '+(i+1)+' sur '+Q.length+'</p><div class="tt-barre"><i style="width:'+(i/Q.length*100)+'%"></i></div><p class="tt-phrase" lang="en">'+q.p.replace('____','<span class="tt-trou">____</span>')+'</p><div class="tt-choix">'+q.o.map(function(o,k){return '<button type="button" lang="en" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>';
+ z.querySelectorAll('[data-k]').forEach(function(b){b.addEventListener('click',function(){rep.push(+b.dataset.k===q.b);if(i===0)gc('debut');i++;if(i<Q.length)ecran();else fin();});});}
+function fin(){var sc=rep.filter(Boolean).length,n=NIV[sc];z.hidden=true;var r=document.getElementById('tt-res');r.hidden=false;
+ document.getElementById('tt-n').textContent=n[0];document.getElementById('tt-n-txt').textContent=n[1];
+ document.getElementById('tt-score').textContent=sc+' bonne'+(sc>1?'s':'')+' réponse'+(sc>1?'s':'')+' sur 8. '+(sc<8?'Votre bilan détaille chaque erreur et la règle qui la corrige.':'Bravo : votre bilan vous montre comment aller plus loin.');
+ r.scrollIntoView({behavior:'smooth',block:'start'});gc('fini');window.FRG_TEST={score:sc,niveau:n[0],erreurs:Q.filter(function(q,k){return !rep[k];}).map(function(q){return q.id;})};}
+document.getElementById('tt-form').addEventListener('submit',async function(ev){ev.preventDefault();var m=document.getElementById('tt-msg'),btn=this.querySelector('button');btn.disabled=true;m.textContent='Envoi…';
+ try{var r=await fetch(API+'/test-gratuit',{method:'POST',body:JSON.stringify(Object.assign({email:document.getElementById('tt-email').value,prenom:document.getElementById('tt-prenom').value,suite:document.getElementById('tt-suite').checked},window.FRG_TEST))});var j=await r.json();
+  if(j.ok){m.textContent='C\u2019est envoyé ! Regardez votre boîte mail (et les indésirables, au cas où).';this.querySelectorAll('input').forEach(function(x){x.disabled=true;});gc('email');}else{m.textContent=j.erreur||'Envoi impossible, réessayez.';btn.disabled=false;}}catch(e){m.textContent='Connexion impossible, réessayez.';btn.disabled=false;}});
+ecran();})();
+</script>
+<footer><div class="in pied"><div><img src="logo.webp" class="logo-pied" alt="Frenglais" width="197" height="70"><small>© 2026 Frenglais · Paul Moreaux</small>
+    <div class="reseaux" aria-label="Réseaux sociaux">
+      <a href="https://www.youtube.com/@PaulowFrenglais" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg></a>
+      <a href="https://www.linkedin.com/company/111627291/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.1 21 14.3V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg></a>
+      <a href="https://www.instagram.com/paulowfrenglais/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.tiktok.com/@paulowfrenglais" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.1 1.7 3.5 3.9 3.7v3.1a7 7 0 0 1-3.9-1.2v6.2A5.8 5.8 0 1 1 10.8 9v3.2a2.7 2.7 0 1 0 2.6 2.7V3Z"/></svg></a>
+    </div></div>
+<nav aria-label="Liens légaux"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a><a href="espace-eleve.html">Espace élève</a><a href="index.html#devis">Contact</a><a href="cadeau.html">Bon cadeau</a></nav></div></footer>
+</body>
+</html>

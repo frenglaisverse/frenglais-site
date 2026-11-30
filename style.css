@@ -1694,3 +1694,18 @@ html,body{overflow-x:clip}
 #methode .boite{margin-bottom:clamp(40px,6vw,72px)}
 /* drapeaux pixel de l'écran d'ouverture : bords nets, pas d'arrondi */
 .drapeau-pix{border-radius:0;image-rendering:pixelated;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 3px 0 rgba(0,0,0,.25)}
+/* cartes d'offre : mensualité en premier, garantie 7 jours */
+.offre .o-prix-3x b{font-size:36px}
+@media (max-width:640px){.offre .o-prix-3x b{font-size:33px}}
+.offre .o-3x b{color:var(--encre);font-weight:600}
+.o-garantie{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--doux)}
+.o-garantie svg{flex:none;width:16px;height:16px;margin-top:1px;color:#2FAE79}
+.o-garantie a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* barre d'achat mobile */
+.barre-achat{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-radius:999px;background:linear-gradient(180deg,#E8695F,#C7483E);color:#fff;text-decoration:none;font:600 15px var(--f-txt);box-shadow:0 14px 30px -12px rgba(120,20,10,.6),inset 0 1px 0 rgba(255,255,255,.25);transform:translateY(140%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.barre-achat b{font-weight:600;opacity:.92;font-variant-numeric:tabular-nums}
+@media (max-width:720px){.barre-achat{display:flex}.barre-achat.on{transform:none}}
+@media (prefers-reduced-motion:reduce){.barre-achat{transition:none}}
+/* lien discret vers le test de niveau, sous les boutons du haut de page */
+.ctas .cta-test{flex-basis:100%;margin-top:2px;font-size:14px;color:rgba(255,255,255,.82);text-decoration:none}
+.ctas .cta-test:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}

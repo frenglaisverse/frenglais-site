@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="L'espace en ligne des élèves Frenglais : modules, progression et suivi.">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202611301935">
+<link rel="stylesheet" href="style.css?v=202611301945">
 <style>
 .pc-tete{display:flex;align-items:center;gap:12px;margin:34px 0 12px}.pc-tete h2{margin:0;font-size:22px;letter-spacing:-.01em}.pc-compte{color:var(--doux,#4A5578);font-size:14px}
 .pc-fleches{margin-left:auto;display:flex;gap:6px}.pc-fleches button{width:38px;height:38px;border-radius:50%;border:1px solid var(--trait,#E2E6F0);background:var(--carte,#fff);color:inherit;font-size:20px;cursor:pointer}
@@ -315,7 +315,7 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
   const parrainage=r=>{ let z=document.getElementById('parrain-carte'); if(!r.parrain){ if(z) z.remove(); return; }
     const lien='https://frenglais.co/?parrain='+r.parrain;
     if(!z){ z=document.createElement('section'); z.id='parrain-carte'; z.className='parrain-carte'; const m=document.querySelector('main')||document.body; m.appendChild(z); }
-    z.innerHTML='<div class="pc-in"><p class="pc-sur">Parrainage</p><h2>Offrez 30\u00a0€, recevez 20\u00a0€.</h2><p>Votre proche a <b>30\u00a0€ de remise</b> sur L\u2019Intégral (50\u00a0€ sur Signature). Vous, vous êtes <b>remboursé de 20\u00a0€</b> (40\u00a0€ pour Signature) sur votre carte, 8 jours après son inscription (après sa 3e mensualité s\u2019il paie en 3 fois).</p><div class="pc-code"><span>Votre code</span><b>'+r.parrain+'</b></div><div class="pc-actions"><button type="button" class="btn btn-bleu" id="pc-copier">Copier mon lien</button><a class="pc-cgv" href="cgv.html#parrainage">Conditions</a></div><p class="pc-msg" id="pc-msg" role="status"></p></div>';
+    z.innerHTML='<div class="pc-in"><p class="pc-sur">Parrainage</p><h2>Offrez 30\u00a0€, recevez 20\u00a0€.</h2><p>Votre proche a <b>30\u00a0€ de remise</b> sur L\u2019Intégral (50\u00a0€ sur Signature). Vous, vous êtes <b>remboursé de 20\u00a0€</b> (40\u00a0€ pour Signature) sur votre carte, 15 jours après son inscription (après sa 3e mensualité s\u2019il paie en 3 fois).</p><div class="pc-code"><span>Votre code</span><b>'+r.parrain+'</b></div><div class="pc-actions"><button type="button" class="btn btn-bleu" id="pc-copier">Copier mon lien</button><a class="pc-cgv" href="cgv.html#parrainage">Conditions</a></div><p class="pc-msg" id="pc-msg" role="status"></p></div>';
     document.getElementById('pc-copier').onclick=async()=>{ const t='J\u2019apprends l\u2019anglais avec la Courbe des Temps de Frenglais. Avec mon lien, tu as 30\u00a0€ de remise : '+lien;
       try{ if(navigator.share) await navigator.share({title:'Frenglais',text:t,url:lien}); else { await navigator.clipboard.writeText(t); document.getElementById('pc-msg').textContent='Lien copié : collez-le dans un message.'; } }catch(e){} }; };
   const connecte=r=>{ try{ localStorage.setItem('frg-eleve',JSON.stringify({prenom:r.prenom||'',identifiant:r.identifiant||'',formule:r.formule||''})); }catch(e){}   /* le module 1 reprend le prénom */
@@ -358,6 +358,6 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
 /* présence : un battement toutes les 2 minutes tant qu'une page élève est ouverte (pastille « en ligne » du tableau de bord) */
 (function(){ const API='https://courbe-classement.paulodubmx84.workers.dev'; const go=()=>{ if(document.hidden) return; let S0=null; try{ S0=JSON.parse(localStorage.getItem('frg-session')||'null'); }catch(e){} if(!S0||!S0.jeton) return; fetch(API+'/eleve/present',{method:'POST',body:JSON.stringify({jeton:S0.jeton})}).catch(()=>{}); }; setTimeout(go,4000); setInterval(go,120000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) go(); }); })();
 </script>
-<script src="lamantin-aide.js?v=12" defer></script>
+<script src="lamantin-aide.js?v=13" defer></script>
 </body>
 </html>

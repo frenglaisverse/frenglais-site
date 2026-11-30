@@ -1755,3 +1755,27 @@ html,body{overflow-x:clip}
 [data-theme="dark"] .ob-r{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border-color:rgba(255,255,255,.16)}
 .cav.en{color:#B97D06;border-color:#F5BE3C}.cav.en i{background:#E0A321}
 .hero-preuves a{display:inline-flex;align-items:center;gap:7px}.hero-preuves b{color:#fff}.hp-tp{flex:none;display:block;filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
+/* ===== page Noël : offrir l'anglais ===== */
+.noel{padding-bottom:40px}
+.nl-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:40px;padding-bottom:30px}
+@media (max-width:860px){.nl-hero{grid-template-columns:1fr;gap:26px;padding-top:20px}}
+.nl-sur{margin:0 0 8px;font-weight:700;letter-spacing:.06em;color:#C2412F}
+.nl-hero h1{margin:0 0 14px;font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.035em}.nl-hero h1 span{color:#1C49A5}
+.nl-sous{font-size:18px;line-height:1.55;color:var(--doux);max-width:560px}.nl-sous b{color:var(--encre)}
+.nl-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:22px}.nl-lien{color:var(--doux)}
+.nl-bon{perspective:900px}.nl-bon-in{transform:rotate(-3deg);border-radius:22px;padding:28px 26px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 20% 0%,#2D5FD0 0%,#14306F 55%,#0B1A44 100%);box-shadow:0 30px 60px -26px rgba(11,26,68,.8),inset 0 0 0 1px rgba(255,255,255,.18);position:relative;overflow:hidden}
+.nl-bon-in::before{content:"";position:absolute;top:0;bottom:0;left:30px;width:22px;background:linear-gradient(180deg,#E5484D,#B5141A);opacity:.95}
+.nl-bon-in>*{position:relative}.nl-bon-sur{margin:0 0 8px;font:600 12px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.nl-bon-in img{width:200px;height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}.nl-bon-f{margin:6px 0 4px;font-weight:700;font-size:19px}.nl-bon-de{margin:0 0 14px;opacity:.8;font-size:14px}
+.nl-bon-code{display:inline-block;margin:0;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.14);font:600 15px var(--f-mono);letter-spacing:.12em}
+.nl-etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px auto 34px}@media (max-width:860px){.nl-etapes{grid-template-columns:1fr}}
+.nl-etapes>div{padding:20px;border-radius:18px;border:1px solid var(--trait);background:var(--carte,#fff)}.nl-etapes b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1C49A5;color:#fff;font-size:14px}
+.nl-etapes h2{margin:10px 0 4px;font-size:19px}.nl-etapes p{margin:0;color:var(--doux);font-size:15px;line-height:1.5}
+.nl-offres{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px}@media (max-width:760px){.nl-offres{grid-template-columns:1fr}}
+.nl-o{padding:26px;border-radius:22px;border:1px solid var(--trait);background:var(--carte,#fff);display:flex;flex-direction:column}.nl-o h2{margin:2px 0 6px;font-size:28px}.nl-o-pour{margin:0;font:600 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#C2412F}
+.nl-o-px{margin:0 0 12px;font-size:16px;color:var(--doux)}.nl-o-px b{font-size:30px;color:var(--encre);margin-right:6px}.nl-o-px small{display:block;font-size:13px;color:#C2412F;font-weight:600}
+.nl-o ul{margin:0 0 20px;padding-left:18px;line-height:1.7;flex:1}.nl-o .btn{align-self:flex-start}
+.nl-o-phare{background:linear-gradient(165deg,#1C3A8C,#0C1A42);color:#F5F7FC;border-color:transparent}.nl-o-phare .nl-o-px,.nl-o-phare .nl-o-px b{color:#F5F7FC}.nl-o-phare .nl-o-pour{color:#F0A08F}
+.nl-faq{max-width:900px;margin-top:30px}.nl-faq details{border-bottom:1px solid var(--trait);padding:14px 0}.nl-faq summary{cursor:pointer;font-weight:600;font-size:16.5px}.nl-faq p{margin:8px 0 0;color:var(--doux)}
+.noel-bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 18px;padding:12px 18px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(100deg,#B5141A,#E5484D 55%,#C2412F);box-shadow:0 12px 30px -16px rgba(181,20,26,.7);font-size:15px}
+.noel-bandeau b{font-weight:700}.noel-bandeau i{font-style:normal;margin-left:auto;font-weight:700}.noel-bandeau:hover{filter:brightness(1.06)}

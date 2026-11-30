@@ -515,6 +515,11 @@ textarea{min-height:84px;resize:vertical;font:13px var(--f-mono)}
 .vg-b{position:relative;flex:1;height:100%;display:flex;align-items:flex-end;cursor:default}.vg-b i{display:block;width:100%;height:0;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#4FC79F,#2E8B6E);transition:height .9s cubic-bezier(.2,.8,.2,1)}.vg-b.auj i{box-shadow:0 0 10px #4FC79F80}.vg-b:hover i{filter:brightness(1.2)}
 .vg-b em{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:12px;background:var(--fond-carte,#1a2340);border:1px solid var(--trait);padding:3px 8px;border-radius:8px;opacity:0;pointer-events:none;z-index:2}.vg-b:hover em{opacity:1}
 .vg-x{grid-column:2;display:flex;gap:3px;font-size:11px;opacity:.55;margin-top:4px}.vg-x span{flex:1;text-align:center;white-space:nowrap;overflow:visible}
+.vis-tete{display:flex;gap:34px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--trait)}
+.vis-tete small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.vis-tete b{display:block;font:600 24px/1 var(--f-txt);letter-spacing:-.02em}
+.vis .vg-b i{background:linear-gradient(180deg,#9CB8FF,#4A6FD8)}
+.vis .vg-b.auj i{box-shadow:0 0 10px #9CB8FF80}
 .ag-tete{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}.ag-nav{display:flex;align-items:center;gap:6px}.ag-nav .btn{min-height:34px;padding:6px 12px}.ag-nav b{margin-left:8px;font-size:15px}
 .ag{margin-top:14px;overflow-x:auto}.ag-grille{display:grid;grid-template-columns:44px repeat(var(--j),minmax(96px,1fr));min-width:calc(44px + var(--j) * 96px)}
 .ag-jour{text-align:center;font-size:12px;padding:6px 0;color:var(--doux);border-bottom:1px solid var(--trait)}.ag-jour b{display:block;font-size:18px;color:var(--encre);font-weight:600}.ag-jour.auj b{color:#fff;background:var(--bleu);border-radius:99px;width:32px;height:32px;line-height:32px;margin:2px auto 0}
@@ -833,6 +838,8 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
     <div class="vg-tete"><div class="vg-tot"><div class="vg-hero"><small class="doux" id="v-mois-nom"></small><strong id="v-mois-e">–</strong><span class="doux"><span id="v-mois">–</span> · <span id="v-comp"></span></span></div><div class="vg-auj"><small class="doux">Aujourd'hui</small><b id="v-jour-e">–</b><span class="doux" id="v-jour"></span></div></div>
     <div class="vg-choix" role="tablist"><button type="button" data-vg="jours" aria-selected="true">30 jours</button><button type="button" data-vg="mois" aria-selected="false">12 mois</button></div></div>
     <div class="vg" id="vg" aria-label="Ventes"></div>
+    <div class="vis-tete"><div><small class="doux">Visiteurs · 30 jours</small><b id="vis-tot">–</b></div><div><small class="doux">Aujourd'hui</small><b id="vis-auj">–</b></div><div><small class="doux">Visiteurs → achat</small><b id="vis-conv">–</b></div></div>
+    <div class="vg vis" id="vis" aria-label="Visiteurs par jour"></div><p class="doux petit" id="vis-etat" hidden></p>
     <details class="ventes-detail"><summary class="doux petit">Détail des ventes</summary><div id="ventes-liste" class="doux petit">Chargement…</div><p id="purge-box" hidden style="margin-top:10px"><button type="button" class="btn btn-sec" id="purge">Effacer les ventes de test</button> <span class="doux petit">Mode test uniquement : supprime ces ventes, leurs accès et remet le compteur Fondateurs à zéro.</span></p></details>
     <div class="pf-grille">
       <article class="pf-c" id="pf-cours"><header><span class="pf-lab">Cours particuliers</span><small class="pf-maj" id="pf-cours-maj"></small></header><strong class="pf-v" id="pf-cours-v">–</strong>
@@ -1344,7 +1351,22 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
     z.querySelectorAll('[data-renvoyer]').forEach(b => b.addEventListener('click', async () => { if (!confirm('Créer un nouveau code pour ' + b.dataset.renvoyer + ' et le lui envoyer par mail ? (l\'ancien code ne marchera plus)')) return;
       b.disabled = true; const r = await fetch(API + '/paiement/ventes', { method: 'POST', body: JSON.stringify({ cle, renvoyer: b.dataset.renvoyer }) }).then(r => r.json()).catch(() => ({ erreur: 'réseau' }));
       b.textContent = r.ok ? 'Envoyé ✓' : (r.code ? 'Mail en échec, code : ' + r.code : 'Erreur : ' + r.erreur); })); }
-  majVentes();
+  async function majVisites(){ const cle = FRG.lire('frg-cle-tableau', ''), g = document.getElementById('vis'), et = document.getElementById('vis-etat'); if (!cle || !g) return;
+    let j; try { j = await fetch(API + '/admin/visites', { method: 'POST', body: JSON.stringify({ cle }) }).then(r => r.json()); } catch (e) { j = { erreur: 'Serveur injoignable.' }; }
+    if (!j.ok) { et.hidden = false; g.hidden = true; et.innerHTML = j.erreur === 'jeton' ? 'Pour afficher vos visiteurs : créez un jeton de lecture dans GoatCounter, puis ajoutez-le dans Cloudflare en secret <b>GOATCOUNTER_TOKEN</b>.' : j.erreur === 'jeton refusé' ? 'GoatCounter refuse le jeton : recréez-le avec le droit « Read statistics ».' : (j.erreur || 'Visiteurs indisponibles.'); return; }
+    et.hidden = true; g.hidden = false;
+    const cle2 = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }), auj = cle2(Date.now()), C = [];
+    for (let k = 29; k >= 0; k--) { const d = new Date(Date.now() - k * 864e5), c = cle2(d); C.push({ c, n: j.jours[c] || 0, auj: c === auj, lab: d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Paris' }), x: k % 5 === 0 ? d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' }) : '' }); }
+    const tot = C.reduce((a, x) => a + x.n, 0), nf = n => n.toLocaleString('fr-FR');
+    document.getElementById('vis-tot').textContent = nf(tot); document.getElementById('vis-auj').textContent = nf(C[29].n);
+    const nv = vgDonnees.filter(v => Date.now() - v.t < 30 * 864e5).length;
+    document.getElementById('vis-conv').textContent = tot ? (nv / tot * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %' : '–';
+    document.getElementById('vis-conv').title = nv + ' vente' + (nv > 1 ? 's' : '') + ' sur ' + nf(tot) + ' visiteurs en 30 jours';
+    const max = Math.max(4, ...C.map(x => x.n)), pas = Math.ceil(max / 4 / (max > 40 ? 10 : 1)) * (max > 40 ? 10 : 1), haut = Math.ceil(max / pas) * pas;
+    let y = '<div class="vg-y">', l = ''; for (let v = 0; v <= haut; v += pas) { y += `<span style="bottom:${v / haut * 100}%">${v}</span>`; if (v) l += `<i class="vg-l" style="bottom:${v / haut * 100}%"></i>`; } y += '</div>';
+    g.innerHTML = y + '<div class="vg-zone">' + l + C.map(x => `<div class="vg-b${x.auj ? ' auj' : ''}"><i data-h="${x.n / haut * 100}"></i><em>${x.lab} · ${nf(x.n)} visiteur${x.n > 1 ? 's' : ''}</em></div>`).join('') + '</div><div class="vg-x">' + C.map(x => `<span>${x.x}</span>`).join('') + '</div>';
+    requestAnimationFrame(() => requestAnimationFrame(() => g.querySelectorAll('.vg-b i').forEach(i => i.style.height = (+i.dataset.h ? Math.max(2, +i.dataset.h) : 0) + '%'))); }
+  majVentes().finally(majVisites);
   /* onglet Profit : Frenglais (Stripe) + cours particuliers, TalkWithBarb, Immersion (Google Sheets via le script) + Lingolis (saisi à la main) */
   (() => { const $ = id => document.getElementById(id), cle = () => FRG.lire('frg-cle-tableau', '');
     const auj = new Date().toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).slice(0, 7); let mois = auj, D = null;

@@ -102,9 +102,9 @@ function fin(){var parP=PAL.map(function(p){return Q.reduce(function(a,q,k){retu
  var niv=-1;for(var k=0;k<6;k++){if(parP[k]>=3)niv=k;else break;}
  var plus=niv<5&&parP[niv+1]===2,lab=niv<0?(parP[0]>=2?'A1':'pré-A1'):PAL[niv]+(plus?'+':'');
  var sc=rep.filter(Boolean).length;z.hidden=true;var r=document.getElementById('tt-res');r.hidden=false;
- document.getElementById('tt-n').textContent=lab;document.getElementById('tt-n-txt').textContent=DESC[lab.replace('+','')]||'';
- document.getElementById('tt-score').textContent=sc+' bonne'+(sc>1?'s':'')+' réponse'+(sc>1?'s':'')+' sur '+Q.length+'.';
- document.getElementById('tt-profil').innerHTML=PAL.map(function(p,k){return '<div class="tt-pal'+(k<=niv?' ok':'')+'"><span>'+p+'</span><i><b style="width:'+(parP[k]/4*100)+'%"></b></i><small>'+parP[k]+'/4</small></div>';}).join('');
+ /* le résultat réel ne s'affiche jamais : un leurre identique pour tous est flouté, le vrai niveau part par e-mail */document.getElementById('tt-n').textContent='B1';document.getElementById('tt-n-txt').textContent='Votre niveau, votre profil palier par palier et vos erreurs expliquées.';
+ document.getElementById('tt-score').textContent='Votre résultat sur 24 questions.';
+ document.getElementById('tt-profil').innerHTML=PAL.map(function(p){return '<div class="tt-pal"><span>'+p+'</span><i><b style="width:55%"></b></i><small>2/4</small></div>';}).join('');
  r.scrollIntoView({behavior:'smooth',block:'start'});gc('fini');window.FRG_TEST={score:sc,niveau:lab.replace('pré-','pre'),erreurs:Q.filter(function(q,k){return !rep[k];}).map(function(q){return q.id;}),paliers:parP};}
 document.getElementById('tt-form').addEventListener('submit',async function(ev){ev.preventDefault();var m=document.getElementById('tt-msg'),btn=this.querySelector('button');btn.disabled=true;m.textContent='Envoi…';
  try{var r=await fetch(API+'/liste/test-gratuit',{method:'POST',body:JSON.stringify(Object.assign({email:document.getElementById('tt-email').value,prenom:document.getElementById('tt-prenom').value,suite:document.getElementById('tt-suite').checked},window.FRG_TEST))});var j=await r.json();
@@ -119,5 +119,6 @@ ecran();})();
       <a href="https://www.tiktok.com/@paulowfrenglais" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.1 1.7 3.5 3.9 3.7v3.1a7 7 0 0 1-3.9-1.2v6.2A5.8 5.8 0 1 1 10.8 9v3.2a2.7 2.7 0 1 0 2.6 2.7V3Z"/></svg></a>
     </div></div>
 <nav aria-label="Liens légaux"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a><a href="espace-eleve.html">Espace élève</a><a href="index.html#devis">Contact</a><a href="cadeau.html">Bon cadeau</a></nav></div></footer>
+<script src="lamantin-aide.js?v=2" defer></script>
 </body>
 </html>

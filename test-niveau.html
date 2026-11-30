@@ -100,7 +100,7 @@ function fin(){var parP=PAL.map(function(p){return Q.reduce(function(a,q,k){retu
  document.getElementById('tt-profil').innerHTML=PAL.map(function(p,k){return '<div class="tt-pal'+(k<=niv?' ok':'')+'"><span>'+p+'</span><i><b style="width:'+(parP[k]/4*100)+'%"></b></i><small>'+parP[k]+'/4</small></div>';}).join('');
  r.scrollIntoView({behavior:'smooth',block:'start'});gc('fini');window.FRG_TEST={score:sc,niveau:lab.replace('pré-','pre'),erreurs:Q.filter(function(q,k){return !rep[k];}).map(function(q){return q.id;}),paliers:parP};}
 document.getElementById('tt-form').addEventListener('submit',async function(ev){ev.preventDefault();var m=document.getElementById('tt-msg'),btn=this.querySelector('button');btn.disabled=true;m.textContent='Envoi…';
- try{var r=await fetch(API+'/test-gratuit',{method:'POST',body:JSON.stringify(Object.assign({email:document.getElementById('tt-email').value,prenom:document.getElementById('tt-prenom').value,suite:document.getElementById('tt-suite').checked},window.FRG_TEST))});var j=await r.json();
+ try{var r=await fetch(API+'/liste/test-gratuit',{method:'POST',body:JSON.stringify(Object.assign({email:document.getElementById('tt-email').value,prenom:document.getElementById('tt-prenom').value,suite:document.getElementById('tt-suite').checked},window.FRG_TEST))});var j=await r.json();
   if(j.ok){m.textContent='C\u2019est envoyé ! Regardez votre boîte mail (et les indésirables, au cas où).';this.querySelectorAll('input').forEach(function(x){x.disabled=true;});gc('email');}else{m.textContent=j.erreur||'Envoi impossible, réessayez.';btn.disabled=false;}}catch(e){m.textContent='Connexion impossible, réessayez.';btn.disabled=false;}});
 ecran();})();
 </script>

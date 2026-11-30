@@ -302,7 +302,7 @@
   const lignes = () => D.ecoute[S()].lignes;
   const nu = t => t.replace(/\{([^|}]+)\|[^}]+\}/g,'$1');
   function lireTout(btn, fin){ const L=lignes(); let k=0; btn.disabled=true;
-    const enr=new Audio('audio/m01-ecoute-'+S()+'.mp3'); enr.onended=()=>{ btn.disabled=false; fin&&fin(); };
+    const enr=new Audio('audio/m01-ecoute-'+S()+'.mp3?v=4'); enr.onended=()=>{ btn.disabled=false; fin&&fin(); };
     enr.onerror=()=>{ const vn=document.getElementById('voixnote'); if(vn) vn.textContent='Voix de synthèse, en attendant l\'enregistrement.'; un(); }; enr.play().catch(()=>{}); return;
     function un(){ if(k>=L.length){ btn.disabled=false; fin&&fin(); return; } const ok=dire(L[k][1], k%2, ()=>{ k++; setTimeout(un,250); }); if(!ok){ btn.disabled=false; fin&&fin(false); } } }
   function _ancien(btn, fin){ const L=lignes(); let k=0;
@@ -312,7 +312,7 @@
     const Ec=D.ecoute[S()]; let bons=0;
     z.append(el(`<p class="eyebrow">Temps 4 · L'écoute · 1 / 3</p><h1>Écoutez, sans le texte.</h1>
       <p>Un message vocal d'une minute, un peu au-dessus de votre niveau. C'est voulu : vous comprenez grâce au contexte. Écoutez autant de fois que vous voulez, puis répondez.</p>
-      ${telVocal(lignes()[0][0],`<div class="trans">${lignes().map(([,t])=>`<p class="t-l">${esc(nu(t)).replace(/&#39;/g,"'")}</p>`).join('')}</div>`,'audio/m01-ecoute-'+S()+'.mp3')}
+      ${telVocal(lignes()[0][0],`<div class="trans">${lignes().map(([,t])=>`<p class="t-l">${esc(nu(t)).replace(/&#39;/g,"'")}</p>`).join('')}</div>`,'audio/m01-ecoute-'+S()+'.mp3?v=4')}
       <p class="doux petit">Perdu ? La transcription est là, sous le message. Essayez d'abord sans.</p>
       <div id="qs"></div>`));
     FRGNote.monter(z, secoursM1);
@@ -326,7 +326,7 @@
     const tx = t => t.replace(/\{([^|}]+)\|([^|}]+)(\|inv)?\}/g,(m,mot,c,inv)=>{ total++; return `<span class="mc v" data-c="${c}" data-inv="${inv?1:''}" role="button" tabindex="0">${mot}</span>`; });
     z.append(el(`<p class="eyebrow">Temps 4 · L'écoute · 2 / 3</p><h1>Repérez les codes.</h1>
       <p>Ouvrez la <b>transcription</b>. <b class="consigne-forte">Touchez chaque verbe conjugué</b> (souligné en pointillé) : il s'allume et son code apparaît au-dessus.</p>
-      ${telVocal(L[0][0],`<div class="trans">${L.map(([q,t])=>`<p class="t-l">${tx(esc(t).replace(/&#39;/g,"'"))}</p>`).join('')}</div>`,'audio/m01-ecoute-'+S()+'.mp3')}
+      ${telVocal(L[0][0],`<div class="trans">${L.map(([q,t])=>`<p class="t-l">${tx(esc(t).replace(/&#39;/g,"'"))}</p>`).join('')}</div>`,'audio/m01-ecoute-'+S()+'.mp3?v=4')}
       <p class="compteur" id="cpt"></p>`));
     FRGNote.monter(z, secoursM1);
     const cpt=z.querySelector('#cpt'); const majc=()=>cpt.textContent=`${vus} / ${total} codes trouvés`; majc();
@@ -543,7 +543,7 @@
       <div id="suite" hidden>
         <p><b>Je voyais, j'ai vu, je vis : en anglais, les trois se disent <em>I saw</em>.</b> Un seul passé, avec un seul code : -ed (ici invisible, <em>saw</em> = <em>see</em> + -ed). Moins de choix, donc plus simple. Ne cherchez pas l'équivalent de chaque temps français : si c'est fini, c'est -ed.</p>
         <p class="choc">« ${esc(fr)} »</p>
-        <p class="en" lang="en">${esc(en)}</p><div class="nv-slot petit" data-src="audio/m01-bilingue-${S()}.mp3"></div>
+        <p class="en" lang="en">${esc(en)}</p><div class="nv-slot petit" data-src="audio/m01-bilingue-${S()}.mp3?v=4"></div>
         <p>Le piège : traduire « a signé » mot à mot par <em>${esc(piege)}</em>. Le moment est précis (hier, à une heure donnée) et c'est fini : l'anglais met simplement -ed.</p>
         <p class="doux petit">L'anglais reste souple : selon le contexte, d'autres formulations existent. C'est simplement le choix le plus naturel quand le moment passé est précis.</p>
       </div>`));

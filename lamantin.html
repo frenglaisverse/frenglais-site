@@ -54,6 +54,8 @@
 @keyframes bulle-vole{0%{opacity:0;transform:translateY(8px) scale(.7)}18%{opacity:1;transform:translateY(0) scale(1)}75%{opacity:1;transform:translateY(-8px)}100%{opacity:0;transform:translateY(-18px)}}
 @media (prefers-reduced-motion:reduce){.bulle-drapeau{animation:none}}
 </style>
+<script>/* bug remonté à Paul (sans données personnelles) */(function(){var n=0;function e(m,o){if(n++>2)return;try{fetch('https://courbe-classement.paulodubmx84.workers.dev/liste/erreur',{method:'POST',keepalive:true,body:JSON.stringify({page:location.pathname.split('/').pop()||'index.html',msg:String(m||'').slice(0,300),ou:o||'',nav:navigator.userAgent.slice(0,80)})});}catch(x){}}
+addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.host)<0&&v.filename.indexOf('frenglais')<0)return;e(v.message,(v.filename||'').split('/').pop()+':'+v.lineno);});addEventListener('unhandledrejection',function(v){var r=v.reason;if(r&&/fetch|network|Load failed/i.test(String(r.message||r)))return;e(r&&(r.message||r),'promesse');});})();</script>
 </head>
 <body>
 <header class="bandeau"><div class="in">

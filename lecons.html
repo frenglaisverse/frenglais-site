@@ -67,6 +67,8 @@
 @media (max-width:760px){.lv-une{grid-template-columns:1fr;gap:18px;margin:26px 0 40px}.lv-grille{grid-template-columns:repeat(2,1fr);gap:12px}.ep-n{font-size:21px}.ep b{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.lv-ecran img,.ep-v,.lv-play{transition:none}}
 </style>
+<script>/* bug remonté à Paul (sans données personnelles) */(function(){var n=0;function e(m,o){if(n++>2)return;try{fetch('https://courbe-classement.paulodubmx84.workers.dev/liste/erreur',{method:'POST',keepalive:true,body:JSON.stringify({page:location.pathname.split('/').pop()||'index.html',msg:String(m||'').slice(0,300),ou:o||'',nav:navigator.userAgent.slice(0,80)})});}catch(x){}}
+addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.host)<0&&v.filename.indexOf('frenglais')<0)return;e(v.message,(v.filename||'').split('/').pop()+':'+v.lineno);});addEventListener('unhandledrejection',function(v){var r=v.reason;if(r&&/fetch|network|Load failed/i.test(String(r.message||r)))return;e(r&&(r.message||r),'promesse');});})();</script>
 </head>
 <body>
 <header class="bandeau"><div class="in in-mousse"><canvas class="mousse" id="mousse" data-relatif="1" data-pash="0.075" data-modele='[[0.027,8],[0.113,10],[0.233,3],[0.367,2],[0.5,3],[0.15,4],[0.165,6],[0.18,3],[0.29,5],[0.305,7],[0.32,4],[0.42,4],[0.435,6],[0.45,3],[0.56,3],[0.575,5],[0.59,3]]' aria-hidden="true"></canvas><nav class="nav" aria-label="Navigation principale">

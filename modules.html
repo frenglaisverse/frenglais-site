@@ -69,6 +69,8 @@
 .pied button{font:inherit;color:var(--ko);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
 .demo-bandeau{display:block;padding:12px 16px;border-radius:14px;background:rgba(240,118,111,.12);border:1px solid rgba(240,118,111,.35)}.demo-bandeau a{color:inherit;font-weight:600}
 </style>
+<script>/* bug remonté à Paul (sans données personnelles) */(function(){var n=0;function e(m,o){if(n++>2)return;try{fetch('https://courbe-classement.paulodubmx84.workers.dev/liste/erreur',{method:'POST',keepalive:true,body:JSON.stringify({page:location.pathname.split('/').pop()||'index.html',msg:String(m||'').slice(0,300),ou:o||'',nav:navigator.userAgent.slice(0,80)})});}catch(x){}}
+addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.host)<0&&v.filename.indexOf('frenglais')<0)return;e(v.message,(v.filename||'').split('/').pop()+':'+v.lineno);});addEventListener('unhandledrejection',function(v){var r=v.reason;if(r&&/fetch|network|Load failed/i.test(String(r.message||r)))return;e(r&&(r.message||r),'promesse');});})();</script>
 </head>
 <body>
 <header class="bandeau"><div class="in">

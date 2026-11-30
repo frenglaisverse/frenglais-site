@@ -32,6 +32,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,t
 .tt-champ{display:flex;flex-direction:column;gap:6px;font-size:14px}.tt-champ input{font:16px var(--f-txt);padding:12px 14px;border-radius:12px;border:1px solid var(--trait);background:transparent;color:var(--encre)}
 .tt-case{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--doux)}.tt-case input{margin-top:3px}
 .tt-msg{margin:0;font-size:14px;min-height:1em}.tt-mini{margin:0;font-size:12px;color:var(--doux)}.tt-mini a{color:inherit}
+.tt-pret{margin:4px 0 14px;font-size:clamp(26px,4.4vw,34px);letter-spacing:-.02em}.tt-voile{position:relative;user-select:none;pointer-events:none}.tt-voile>*:not(.tt-cadenas){filter:blur(9px);opacity:.75}.tt-voile .tt-pal i b{width:55%!important;background:var(--doux)!important;opacity:.5!important}.tt-voile .tt-pal small{visibility:hidden}.tt-cadenas{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);display:flex;gap:8px;align-items:center;margin:0;padding:10px 16px;border-radius:999px;background:rgba(10,18,44,.82);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 .tt-profil{display:grid;gap:7px;margin:4px 0 12px}.tt-pal{display:grid;grid-template-columns:34px 1fr 34px;gap:10px;align-items:center;font-size:13px;color:var(--doux)}.tt-pal i{height:8px;border-radius:8px;background:var(--trait);overflow:hidden}.tt-pal i b{display:block;height:100%;background:var(--doux);opacity:.5}.tt-pal.ok{color:var(--encre)}.tt-pal.ok i b{background:linear-gradient(90deg,#4C7BEA,#F0766F);opacity:1}.tt-pal span{font-weight:600}
 .tt-methode{margin-bottom:6px}.tt-etape{display:flex;justify-content:space-between}.tt-palier{color:#F0766F;font-weight:600}
 .tt-passer{margin-top:14px;background:none;border:0;color:var(--doux);font:14px var(--f-txt);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
@@ -47,21 +48,25 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,t
 <main class="in tn-test">
 <p class="eyebrow">Gratuit · 2 à 5 minutes · sans inscription</p>
 <h1>Quel est votre vrai niveau d'anglais ?</h1>
-<p class="tt-chapo">Jusqu’à 24 phrases, du niveau A1 au C2 du Cadre européen (CECR), de plus en plus fines : le test s’arrête de lui-même quand il a trouvé votre niveau. Choisissez la bonne forme, ou « Je ne sais pas » : deviner fausse le résultat. Votre niveau s'affiche tout de suite.</p>
+<p class="tt-chapo">Jusqu’à 24 phrases, du niveau A1 au C2 du Cadre européen (CECR), de plus en plus fines : le test s’arrête de lui-même quand il a trouvé votre niveau. Choisissez la bonne forme, ou « Je ne sais pas » : deviner fausse le résultat. Votre niveau et votre bilan vous sont envoyés par e-mail.</p>
 <div id="tt-quiz"></div>
 <section id="tt-res" hidden>
-  <p class="eyebrow">Votre niveau estimé</p>
-  <p class="tt-niveau"><b id="tt-n"></b><span id="tt-n-txt"></span></p>
-  <p id="tt-score" class="tt-chapo"></p>
-  <div id="tt-profil" class="tt-profil" aria-label="Résultat par niveau"></div>
+  <p class="eyebrow">Test terminé</p>
+  <h2 class="tt-pret">Votre niveau est prêt.</h2>
+  <div class="tt-voile" aria-hidden="true">
+    <p class="tt-niveau"><b id="tt-n"></b><span id="tt-n-txt"></span></p>
+    <p id="tt-score" class="tt-chapo"></p>
+    <div id="tt-profil" class="tt-profil"></div>
+    <p class="tt-cadenas"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Envoyé uniquement par e-mail</p>
+  </div>
   <p class="tt-mini tt-methode">Comment c'est calculé : chaque niveau du CECR (Conseil de l'Europe) compte 4 questions, construites sur les structures que le profil grammatical de l'anglais (English Grammar Profile, Cambridge) associe à ce niveau. Un niveau est acquis à 3 bonnes réponses sur 4. Ce test mesure la grammaire et le vocabulaire ; l'oral et la compréhension se mesurent dans la formation, et il ne remplace pas une certification.</p>
   <form id="tt-form" class="tt-form">
-    <p class="tt-form-titre">Recevez votre bilan détaillé par e-mail</p>
-    <p class="tt-chapo">Chaque erreur expliquée sur la Courbe des Temps, et la règle à retenir pour ne plus la refaire.</p>
+    <p class="tt-form-titre">Recevez votre niveau et votre bilan par e-mail</p>
+    <p class="tt-chapo">Votre niveau CECR, votre résultat palier par palier, et chaque erreur expliquée sur la Courbe des Temps, avec la règle à retenir.</p>
     <label class="tt-champ"><span>Votre prénom</span><input id="tt-prenom" autocomplete="given-name" maxlength="40"></label>
     <label class="tt-champ"><span>Votre e-mail</span><input id="tt-email" type="email" autocomplete="email" required maxlength="120"></label>
     <label class="tt-case"><input type="checkbox" id="tt-suite"><span>Recevoir aussi 4 conseils de la Courbe des Temps dans les 7 prochains jours (désinscription en un clic).</span></label>
-    <button class="btn btn-bleu" type="submit">Recevoir mon bilan</button>
+    <button class="btn btn-bleu" type="submit">Recevoir mon niveau</button>
     <p class="tt-msg" id="tt-msg" role="status"></p>
     <p class="tt-mini">Votre adresse sert uniquement à vous envoyer ce bilan (et les conseils si vous les demandez). <a href="confidentialite.html">Confidentialité</a></p>
   </form>
@@ -101,7 +106,7 @@ function fin(){var parP=PAL.map(function(p){return Q.reduce(function(a,q,k){retu
  r.scrollIntoView({behavior:'smooth',block:'start'});gc('fini');window.FRG_TEST={score:sc,niveau:lab.replace('pré-','pre'),erreurs:Q.filter(function(q,k){return !rep[k];}).map(function(q){return q.id;}),paliers:parP};}
 document.getElementById('tt-form').addEventListener('submit',async function(ev){ev.preventDefault();var m=document.getElementById('tt-msg'),btn=this.querySelector('button');btn.disabled=true;m.textContent='Envoi…';
  try{var r=await fetch(API+'/liste/test-gratuit',{method:'POST',body:JSON.stringify(Object.assign({email:document.getElementById('tt-email').value,prenom:document.getElementById('tt-prenom').value,suite:document.getElementById('tt-suite').checked},window.FRG_TEST))});var j=await r.json();
-  if(j.ok){m.textContent='C\u2019est envoyé ! Regardez votre boîte mail (et les indésirables, au cas où).';this.querySelectorAll('input').forEach(function(x){x.disabled=true;});gc('email');}else{m.textContent=j.erreur||'Envoi impossible, réessayez.';btn.disabled=false;}}catch(e){m.textContent='Connexion impossible, réessayez.';btn.disabled=false;}});
+  if(j.ok){m.textContent='C\u2019est envoyé : votre niveau vous attend dans votre boîte mail (regardez aussi les indésirables).';this.querySelectorAll('input').forEach(function(x){x.disabled=true;});gc('email');}else{m.textContent=j.erreur||'Envoi impossible, réessayez.';btn.disabled=false;}}catch(e){m.textContent='Connexion impossible, réessayez.';btn.disabled=false;}});
 ecran();})();
 </script>
 <footer><div class="in pied"><div><img src="logo.webp" class="logo-pied" alt="Frenglais" width="197" height="70"><small>© 2026 Frenglais · Paul Moreaux</small>

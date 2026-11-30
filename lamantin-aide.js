@@ -104,10 +104,11 @@
       CADEAU = F('Offrir la formation', 'Cochez « C’est un cadeau » au paiement : vous recevez un bon à imprimer avec un code, à activer sur frenglais.co/cadeau dans les 12 mois. L’accès démarre à l’activation.'),
       CODECAD = F('Mon code cadeau est refusé', '1. Il a la forme CADEAU-XXXX-XXXX : copiez-collez-le sans espace.\n2. Un bon déjà activé a envoyé les accès à l’adresse saisie à l’activation : regardez dans cette boîte, indésirables compris.\n3. Un bon est valable 12 mois.'),
       NIVEAU = F('Résultat du test non reçu', 'Le niveau n’est envoyé que par e-mail, dans la minute. Regardez dans les courriers indésirables et l’onglet Promotions, et vérifiez l’adresse saisie. Rien après 15 minutes : transmettez à Paul.'),
+      APPEL = { t: 'Échanger 10 min avec Paul', appel: 1 },
       CHOIX = T('Quelle formule pour moi ?', 'Qu’est-ce qui vous ressemble le plus ?', [
         Q('J’ai des bases mais je bloque à l’oral'), Q('Je débute, ou presque'), Q('C’est pour mon travail'), CPF,
         F('Je ne connais pas mon niveau', 'Le test de niveau gratuit, de A1 à C2, prend 5 minutes, sans inscription : frenglais.co/test-niveau.html. Le résultat arrive par e-mail.'),
-        Q('L’Intégral ou Signature ?')]),
+        Q('L’Intégral ou Signature ?'), APPEL]),
       PRIX = T('Prix et paiement', 'Sur quel point ?', [TROIS, GARANTIE, Q('Combien coûte chaque formule ?'), CPF, CADEAU]),
       FONCTION = T('Comment ça marche', 'Qu’aimeriez-vous savoir ?', [
         F('Combien de temps par jour ?', 'Un à deux modules par semaine, de 45 minutes à 1 heure chacun, quand vous voulez, plus une minute par jour. Aucun rendez-vous imposé, accès à vie.'),
@@ -136,6 +137,7 @@
     if (x === 'C’est réglé, merci') { dire('u', x); dire('a', 'Parfait. Bonne suite avec la Courbe !'); gc('regle'); return montrerPuces(RACINE()); }
     if (x === 'Toujours bloqué') { dire('u', x); dire('a', 'Dites-moi ce que vous voyez exactement : l’appareil, le navigateur et le message affiché. Je cherche avec vous, ou transmettez directement à Paul.', true); boutonPaul(); puces.innerHTML = ''; gc('bloque'); if (!mobile()) ta.focus(); return; }
     gc('t-' + x.t.slice(0, 30));
+    if (x.appel) { dire('u', x.t); dire('a', 'Avec plaisir. Laissez votre e-mail, votre numéro et deux ou trois moments qui vous arrangent : Paul vous rappelle pour 10 minutes, sans engagement.'); return ecrirePaul('Bonjour Paul, j’aimerais échanger 10 minutes avec vous avant de m’inscrire.\nMon numéro : \nMes disponibilités : '); }
     if (x.ia) return envoyer(x.t);
     dire('u', x.t);
     if (x.s) { dire('a', x.q); return montrerPuces(x); }
@@ -165,9 +167,9 @@
     if (!enCours) { r = r.trim().replace(/[,;:\u202f]+\s*\.?\s*$/, ''); if (r && !/[.!?…»)\]]$/.test(r)) r += '.'; if (/contactez|écrivez à Paul|écrire à Paul|contact@frenglais|transmet/i.test(r)) tr = true; }
     return { t: r.trim(), tr: tr }; }
 
-  function ecrirePaul() { if (pan.querySelector('.la-ecrire')) return; gc('paul');
+  function ecrirePaul(modele) { if (pan.querySelector('.la-ecrire')) return; gc(typeof modele === 'string' ? 'appel' : 'paul');
     var co = !!jeton(), z = document.createElement('form'); z.className = 'la-ecrire';
-    var der = ''; for (var k = msgs.length - 1; k >= 0; k--) if (msgs[k].r === 'u') { der = msgs[k].t; break; }
+    var der = typeof modele === 'string' ? modele : ''; if (!der) for (var k = msgs.length - 1; k >= 0; k--) if (msgs[k].r === 'u') { der = msgs[k].t; break; }
     z.innerHTML = (co ? '' : '<input type="email" required maxlength="120" placeholder="Votre e-mail (pour la réponse)" autocomplete="email">') + '<textarea maxlength="1500" placeholder="Votre message pour Paul">' + esc(der) + '</textarea><div class="la-l"><button type="submit">Envoyer à Paul</button><a href="#" class="la-annul">Annuler</a></div><p class="la-mini">Paul vous répond par e-mail dès que possible.</p>';
     form.hidden = true; puces.innerHTML = ''; pan.appendChild(z);
     z.querySelector('.la-annul').onclick = function (e) { e.preventDefault(); z.remove(); form.hidden = false; montrerPuces(RACINE()); };

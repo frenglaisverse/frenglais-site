@@ -701,7 +701,7 @@ function maj(){var passe=of.getBoundingClientRect().bottom<0;var on=passe&&!vis.
 addEventListener('scroll',maj,{passive:true});addEventListener('resize',maj);maj();})();
 </script>
 <script>(function(){try{var c=new URLSearchParams(location.search).get('parrain');if(c&&/^[A-Za-z0-9]{4,12}$/.test(c))localStorage.setItem('frg-parrain',c.toUpperCase());}catch(e){}})();</script>
-<script src="lamantin-aide.js?v=13" defer></script>
+<script src="lamantin-aide.js?v=14" defer></script>
 <script>/* « Laquelle est faite pour vous ? » : un clic, la bonne carte s'éclaire */
 (function(){var z=document.getElementById('choix-offre');if(!z)return;z.addEventListener('click',function(e){var b=e.target.closest('button[data-vers]');if(!b)return;
   z.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('co-rep').textContent=b.dataset.pourquoi;

@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611300040">
+<link rel="stylesheet" href="style.css?v=202611300100">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -235,15 +235,15 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
     </details>
     <article class="offre o-prive o-solo" data-offre="solo"><span class="o-bande os-bande" style="--img:url(bande-particuliers.webp)" aria-hidden="true"></span><canvas class="mousse o-mousse" data-relatif="1" data-pash="0.05" data-modele='[[0.03,8],[0.08,11],[0.13,6],[0.88,7],[0.93,10],[0.97,6]]' aria-hidden="true"></canvas>
       <div class="os-tete">
-        <p class="o-pour">Particuliers · en direct</p>
+        <p class="o-pour">Particuliers · en visio</p>
         <h3 class="o-nom os-nom">Cours particuliers</h3>
-        <p class="o-promesse">En tête-à-tête, en visio : la Courbe des Temps appliquée à votre anglais, à votre rythme.</p>
+        <p class="o-promesse">En tête-à-tête : la Courbe des Temps appliquée à votre anglais, à votre rythme.</p>
         <div class="o-durees o-tailles" role="radiogroup" aria-label="Heures de cours par semaine"><button type="button" role="radio" data-k="1" aria-checked="true">1 h</button><button type="button" role="radio" data-k="2">2 h</button><button type="button" role="radio" data-k="3">3 h</button><button type="button" role="radio" data-k="4">4 h</button><span class="o-tailles-u">par semaine</span></div>
         <div class="o-tarif o-tarif-solo"></div>
       </div>
       <div class="os-corps">
         <ul class="o-liste">
-          <li>De 1 à 4 heures de cours individuels par semaine, en visio</li>
+          <li>De 1 à 4 heures de cours individuels par semaine</li>
           <li>Les 24 modules de L'Intégral, et un compte rendu écrit après chaque cours</li>
           <li>Test d'entrée, test de sortie et certificat de niveau</li>
           <li>Préparation TOEIC, IELTS, TOEFL et concours</li>
@@ -465,7 +465,7 @@ document.querySelectorAll('.av-vitre').forEach(b=>b.addEventListener('click',()=
   b.setAttribute('aria-pressed',on);b.textContent=on?'FR':'EN';b.setAttribute('aria-label',on?'Revenir au français':'Traduire en anglais et montrer les codes');
   f.querySelector('.av-fr').hidden=on;f.querySelector('.av-en').hidden=!on;f.classList.toggle('en',on);}));
 </script>
-<script src="script.js?v=202611282200"></script>
+<script src="script.js?v=202611300100"></script>
 <script>
 /* ouverture : branche de jacaranda — tronc solide hors champ à gauche, écorce en plaques fissurées avec lichen, une fourche qui sort par le haut */
 (function(){var o=document.getElementById('ouverture');if(!o)return;var c=o.querySelector('.ouv-branche');if(!c||!c.getContext)return;

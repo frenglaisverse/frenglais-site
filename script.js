@@ -77,6 +77,12 @@ const WEB3FORMS_KEY = '9c80d821-b9dd-4ced-b68f-da52bf63e6ad';
     const pro=$('p-pro').checked, ent=$('p-ent').checked;
     $('ligne-secteur').hidden=!(pro||ent);
     $('champ-effectif').hidden=!ent;
+    /* un particulier n'a ni entreprise ni e-mail professionnel : le formulaire s'adapte */
+    const part=$('p-part').checked, lsoc=$('f-societe').closest('.ligne2'); if(lsoc) lsoc.hidden=part;
+    const lab=t=>{const l=document.querySelector('label[for="'+t[0]+'"]'); if(l&&l.firstChild) l.firstChild.textContent=t[1];};
+    lab(['f-email',ent?'E-mail professionnel':'E-mail']); lab(['f-societe',pro?'Entreprise ou activité':'Entreprise']);
+    $('f-msg').placeholder=ent?'Vos équipes, leur niveau, vos objectifs, votre calendrier.':'Votre niveau, votre objectif (travail, examen, voyage…), vos disponibilités.';
+    const t2=document.querySelector('.dv-tete li[data-i="1"]'); if(t2&&t2.lastChild) t2.lastChild.textContent=ent?'Votre équipe':'Votre formation';
     $('champ-tel').hidden=!$('f-rappel').checked;
     $('champ-heures').hidden=$('f-duree').value!=='Cours particuliers';
   }
@@ -97,7 +103,7 @@ const WEB3FORMS_KEY = '9c80d821-b9dd-4ced-b68f-da52bf63e6ad';
   f.addEventListener('click',e=>{ if(e.target.closest('.dv-suiv')){ if(valide(cur)) aller(cur+1,true); } else if(e.target.closest('.dv-ret')) aller(cur-1,true); });
   tete.addEventListener('click',e=>{ const li=e.target.closest('li'); if(!li) return; const i=+li.dataset.i; if(i<cur||valide(cur)&&i===cur+1) aller(i,true); });
   f.addEventListener('keydown',e=>{ if(e.key==='Enter'&&cur<2&&e.target.tagName==='INPUT'){ e.preventDefault(); if(valide(cur)) aller(cur+1,true); } });
-  aller(0);
+  aller(0); maj();
   window.FRG_DEVIS_ETAPE=aller;
   const dire=(txt,ok)=>{ etat.className='etat '+(ok?'ok':'ko'); etat.textContent=txt; };
   f.addEventListener('submit',async e=>{

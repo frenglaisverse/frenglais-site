@@ -214,7 +214,7 @@
   /* parcours Approfondi · nuances du module 1 */
   function nuances1(z){
     const K=[
-      ['Will n\'est pas un temps', 'Will est un modal, comme can ou must : il ne porte aucun code. C\'est pour ça que la Courbe n\'a que deux temps. T+1 se construit avec will, be going to, ou même T0.', '<em>I <b>will</b> call you. · I\'m <b>going to</b> call you. · The meeting <b>starts</b> at 9.</em>'],
+      ['Will n\'est pas un temps', 'Will est un modal, comme can, may, must ou need : il ne porte aucun code. Les modaux ne se posent pas sur la Courbe, ils restent en suspens au-dessus : l\'action est envisagée, pas encore réalisée. C\'est le cambouis de l\'anglais, on le démonte en détail au module 8. T+1 se construit avec will, be going to, ou même T0.', '<em>I <b>will</b> call you. · I\'m <b>going to</b> call you. · The meeting <b>starts</b> at 9.</em>'],
       ['Le passé composé n\'a pas d\'équivalent unique', '« J\'ai travaillé » se traduit worked (T-1) ou have worked (HAVE + -EN) selon que le moment est fini ou non. Le français mélange, l\'anglais tranche.', '<em>I worked there in 2019. · I have worked here since 2019.</em>'],
       ['Le code invisible se voit à la négation', 'Pour vérifier qu\'un verbe irrégulier est bien à T-1, mettez-le à la négation : did apparaît. Went devient didn\'t go.', '<em>She <b>went</b> home. → She <b>didn\'t go</b> home.</em>'],
       ['L\'ordre bouge, la logique non', 'On peut déplacer un repère de temps (yesterday, at 8) en tête ou en fin de phrase. Le bloc qui / fait quoi / à quoi, lui, ne se coupe jamais.', '<em><b>Yesterday</b>, I called the client. · I called the client <b>yesterday</b>.</em>']];

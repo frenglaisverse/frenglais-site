@@ -675,7 +675,7 @@
   }
 
   /* ---------- la boîte de vitesses : on règle le code, la phrase se déduit ---------- */
-  const MODAUX = { will:['will', 'would'], can:['can', 'could'], may:['may', 'might'], shall:['shall', 'should'], must:['must', 'must'] };
+  const MODAUX = { will:['will', 'would'], can:['can', 'could'], may:['may', 'might'], should:['should', 'should'], must:['must', 'must'] };   /* shall : rare et formel, on ne l'enseigne plus */
   const personne = s => /^i$/i.test(s) ? 'I' : (/^(you|we|they)$/i.test(s) ? 'pl' : 'he');
   function embrayer(M, st){
     const [b, s3, ed, en, ing] = M.verbe, p = personne(st.sujet), ch = [], t = st.t;
@@ -687,7 +687,7 @@
     else ch.push([t === 'ed' ? 'did' : (p === 'he' ? 'does' : 'do'), t], [b, 'v']);
     const suj = [st.sujet, 'suj']; let mots = st.forme === 'q' ? [ch[0], [st.sujet === 'I' ? 'I' : st.sujet.charAt(0).toLowerCase() + st.sujet.slice(1), 'suj'], ...ch.slice(1)] : st.forme === 'neg' ? [suj, ch[0], ['not', 'neg'], ...ch.slice(1)] : [suj, ...ch];
     mots = mots.map(([m, c], i) => [i === 0 ? m.charAt(0).toUpperCase() + m.slice(1) : m, c]);
-    const parts = [st.modal ? (t === 'ed' ? `${st.modal} + -ed` : st.modal) : `-${t}`]; if (st.have) parts.push('have + -en'); if (st.be) parts.push('be + -ing');
+    const parts = [st.modal ? (t === 'ed' && !['should', 'must'].includes(st.modal) ? `${st.modal} + -ed` : st.modal) : `-${t}`]; if (st.have) parts.push('have + -en'); if (st.be) parts.push('be + -ing');
     if (!st.modal && !st.have && !st.be && st.forme !== 'aff') parts.push(st.forme === 'neg' ? 'do + not' : 'do devant');
     const ou = st.modal ? (st.have ? 'regard sur T-1' : st.modal === 'will' && t === 's' ? 'T+1' : t === 'ed' ? 'T0 · -ed d\'éloignement' : 'T0') : st.have ? (t === 'ed' ? 'T-2' : 'T-1, tourné vers T0') : t === 'ed' ? 'T-1' : 'T0';
     return { html: mots.map(([m, c]) => `<span class="m-${c}">${esc(m)}</span>`).join(' ') + ' ' + esc(M.comp) + (st.forme === 'q' ? '?' : '.'), code: '(' + parts.join(' ; ') + ')', ou };
@@ -705,7 +705,7 @@
           <div><span class="lab-l">Phrase</span>${seg('forme', [['aff', '<b>+</b> J\'affirme'], ['neg', '<b>−</b> Je dis non'], ['q', '<b>?</b> Je demande']])}</div>
           ${peut.t ? `<div><span class="lab-l">Code</span>${seg('t', [['s', ICO_S + '<b>-s</b> T0', 'l-s'], ['ed', ICO_ED + '<b>-ed</b> T-1', 'l-ed']])}</div>` : ''}
           ${peut.have || peut.be ? `<div><span class="lab-l">Aspect</span><div class="levier multi">${peut.have ? '<button type="button" data-b="have" class="l-have">HAVE + -EN</button>' : ''}${peut.be ? '<button type="button" data-b="be" class="l-be">BE + -ING</button>' : ''}</div></div>` : ''}
-          ${peut.will ? `<div><span class="lab-l">Modal</span>${seg('modal', [['', 'aucun'], ['will', 'will'], ...(peut.modaux ? [['can', 'can'], ['may', 'may'], ['shall', 'shall'], ['must', 'must']] : [])])}</div>` : ''}
+          ${peut.will ? `<div><span class="lab-l">Modal</span>${seg('modal', [['', 'aucun'], ['will', 'will'], ...(peut.modaux ? [['can', 'can'], ['may', 'may'], ['should', 'should'], ['must', 'must']] : [])])}</div>` : ''}
         </div>
         <p class="code-vif" id="cv" aria-live="polite"></p>
         <p class="sortie" id="sortie" lang="en">• • •</p>

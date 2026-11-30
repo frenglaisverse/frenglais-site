@@ -103,7 +103,7 @@
       NIVEAU = F('Résultat du test non reçu', 'Le niveau n’est envoyé que par e-mail, dans la minute. Regardez dans les courriers indésirables et l’onglet Promotions, et vérifiez l’adresse saisie. Rien après 15 minutes : transmettez à Paul.'),
       CHOIX = T('Quelle formule pour moi ?', 'Qu’est-ce qui vous ressemble le plus ?', [
         Q('J’ai des bases mais je bloque à l’oral'), Q('Je débute, ou presque'), Q('C’est pour mon travail'), CPF,
-        F('Je ne connais pas mon niveau', 'Le test de niveau gratuit, de A1 à C2, prend une dizaine de minutes : frenglais.co/test-niveau.html. Le résultat arrive par e-mail.'),
+        F('Je ne connais pas mon niveau', 'Le test de niveau gratuit, de A1 à C2, prend 5 minutes, sans inscription : frenglais.co/test-niveau.html. Le résultat arrive par e-mail.'),
         Q('L’Intégral ou Signature ?')]),
       PRIX = T('Prix et paiement', 'Sur quel point ?', [TROIS, GARANTIE, Q('Combien coûte chaque formule ?'), CPF, CADEAU]),
       FONCTION = T('Comment ça marche', 'Qu’aimeriez-vous savoir ?', [
@@ -114,23 +114,23 @@
       CONNEXION = T('Connexion et accès', 'Que se passe-t-il ?', [RECU, CODE, SESSION, DEUX, PERDU]),
       MODULES = T('Un module ou ma progression', 'Plutôt :', [BLOQUE, PROCHAIN, PROGRES]),
       COMPTE = T('Paiement, facture, parrainage', 'Sur quel point ?', [FACTURE, PARRAIN, SUSP, GARANTIE]);
-  var RACINE = { s: jeton() ? [TECH, MODULES, IA, CONNEXION, COMPTE]
+  var RACINE = function () { return { racine: 1, s: jeton() ? [TECH, MODULES, IA, CONNEXION, COMPTE]
     : page === 'espace-eleve.html' ? [CONNEXION, TECH, T('Je n’ai pas encore de formation', 'Que voulez-vous savoir ?', [CHOIX, PRIX, FONCTION])]
     : page === 'paiement-merci.html' ? [RECU, CODE, FACTURE, TROIS]
     : /^paiement/.test(page) ? [REFUSE, TROIS, GARANTIE, T('Facture ou entreprise', 'Plutôt :', [FACTURE, CPF]), CADEAU, PARRAIN, DOUBLE]
     : page === 'cadeau.html' ? [CODECAD, RECU, CADEAU]
     : page === 'test-niveau.html' ? [NIVEAU, T('Et après le test ?', 'Qu’aimeriez-vous savoir ?', [CHOIX, PRIX, FONCTION]), LENT]
-    : [CHOIX, PRIX, FONCTION, CADEAU, TECH] };
-  var noeud = RACINE, AUTRES = '← Autres questions';
+    : [CHOIX, PRIX, FONCTION, CADEAU, TECH] }; };
+  var noeud = null, AUTRES = '← Autres questions';
   var montrerPuces = function (n, apres) { noeud = n;
-    var l = apres ? ['C’est réglé, merci', 'Toujours bloqué', AUTRES] : n.s.map(function (x) { return x.t; }).concat(n === RACINE ? ['Écrire à Paul'] : [AUTRES]);
+    var l = apres ? ['C’est réglé, merci', 'Toujours bloqué', AUTRES] : n.s.map(function (x) { return x.t; }).concat(n.racine ? ['Écrire à Paul'] : [AUTRES]);
     puces.innerHTML = l.map(function (t) { return '<button type="button"' + (t === AUTRES || t === 'Écrire à Paul' ? ' class="la-sec"' : '') + '>' + esc(t) + '</button>'; }).join('');
     puces.querySelectorAll('button').forEach(function (b, i) { b.onclick = function () { choisir(apres ? b.textContent : (n.s[i] || b.textContent)); }; }); };
   var dire = function (r, t, p) { msgs.push({ r: r, t: t, p: p }); bulle(r, t); garder(); };
   function choisir(x) {
     if (x === 'Écrire à Paul') return ecrirePaul();
-    if (x === AUTRES) { dire('a', 'Sur quoi d’autre puis-je vous aider ?'); return montrerPuces(RACINE); }
-    if (x === 'C’est réglé, merci') { dire('u', x); dire('a', 'Parfait. Bonne suite avec la Courbe !'); gc('regle'); return montrerPuces(RACINE); }
+    if (x === AUTRES) { dire('a', 'Sur quoi d’autre puis-je vous aider ?'); return montrerPuces(RACINE()); }
+    if (x === 'C’est réglé, merci') { dire('u', x); dire('a', 'Parfait. Bonne suite avec la Courbe !'); gc('regle'); return montrerPuces(RACINE()); }
     if (x === 'Toujours bloqué') { dire('u', x); dire('a', 'Dites-moi ce que vous voyez exactement : l’appareil, le navigateur et le message affiché. Je cherche avec vous, ou transmettez directement à Paul.', true); boutonPaul(); puces.innerHTML = ''; gc('bloque'); if (!mobile()) ta.focus(); return; }
     gc('t-' + x.t.slice(0, 30));
     if (x.ia) return envoyer(x.t);
@@ -138,7 +138,7 @@
     if (x.s) { dire('a', x.q); return montrerPuces(x); }
     dire('a', x.r); montrerPuces(x, true); }
   var dessiner = function () { fil.innerHTML = ''; bulle('a', salut()); msgs.forEach(function (m) { bulle(m.r, m.t); if (m.p) boutonPaul(); });
-    if (!attente && !pan.querySelector('.la-ecrire')) montrerPuces(msgs.length ? noeud : RACINE); };
+    if (!attente && !pan.querySelector('.la-ecrire')) montrerPuces(msgs.length && noeud ? noeud : RACINE()); };
 
   async function envoyer(t) { t = String(t || '').trim(); if (!t || attente) return; attente = true; puces.innerHTML = '';
     msgs.push({ r: 'u', t: t }); bulle('u', t); ta.value = ''; var p = bulle('a', '', 'p'); p.innerHTML = '<i></i><i></i><i></i>'; gc('question');
@@ -151,7 +151,7 @@
     var der = ''; for (var k = msgs.length - 1; k >= 0; k--) if (msgs[k].r === 'u') { der = msgs[k].t; break; }
     z.innerHTML = (co ? '' : '<input type="email" required maxlength="120" placeholder="Votre e-mail (pour la réponse)" autocomplete="email">') + '<textarea maxlength="1500" placeholder="Votre message pour Paul">' + esc(der) + '</textarea><div class="la-l"><button type="submit">Envoyer à Paul</button><a href="#" class="la-annul">Annuler</a></div><p class="la-mini">Paul vous répond par e-mail dès que possible.</p>';
     form.hidden = true; puces.innerHTML = ''; pan.appendChild(z);
-    z.querySelector('.la-annul').onclick = function (e) { e.preventDefault(); z.remove(); form.hidden = false; montrerPuces(RACINE); };
+    z.querySelector('.la-annul').onclick = function (e) { e.preventDefault(); z.remove(); form.hidden = false; montrerPuces(RACINE()); };
     z.onsubmit = async function (e) { e.preventDefault(); var b = z.querySelector('button'); b.disabled = true; b.textContent = 'Envoi…';
       var em = z.querySelector('input'), j = { ok: false };
       try { j = await (await fetch(API + '/liste/aide-paul', { method: 'POST', body: JSON.stringify({ message: z.querySelector('textarea').value, email: em ? em.value : '', jeton: jeton(), messages: msgs.slice(-6) }) })).json(); } catch (x) {}

@@ -15,7 +15,7 @@
   css.textContent = '.la-tir{transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s}.la-tir.cache{transform:translate(120%,-50%)!important;opacity:0;pointer-events:none}@media (max-width:720px){.la-tir.cache{transform:translateX(120%)!important}}.la-tir{position:fixed;right:0;top:58%;z-index:2147483000;transform:translateY(-50%);width:54px;height:64px;border:0;padding:0;cursor:grab;background:none;touch-action:none;-webkit-tap-highlight-color:transparent}' +
     '.la-tir .la-poche{position:absolute;inset:0 0 0 auto;width:54px;border-radius:32px 0 0 32px;background:linear-gradient(180deg,#2557BE,#16357F);box-shadow:-6px 8px 24px -10px rgba(5,14,42,.7),inset 1px 1px 0 rgba(255,255,255,.25);transition:width .25s}' +
     '.la-tir img{-webkit-user-drag:none;user-select:none;pointer-events:none;position:absolute;left:7px;top:9px;width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.55);transition:transform .3s}' +
-    '.la-tir:hover .la-poche{width:60px}.la-tir:hover img{transform:translateX(-4px) rotate(-6deg)}' +
+    '.la-tir:hover .la-poche{width:60px}.la-tir img,.la-tete img{transform:scaleX(-1)}.la-tir:hover img{transform:scaleX(-1) translateX(4px) rotate(6deg)}' +
     '.la-tir .la-pastille{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#F0766F;box-shadow:0 0 0 2px #0B1532;animation:laBip 2.4s ease-in-out infinite}' +
     '@keyframes laBip{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}' +
     '.la-tir.vu .la-pastille{display:none}.la-ouvert .la-tir{opacity:0;pointer-events:none}' +
@@ -42,7 +42,7 @@
     '@media print{.la-tir,.la-pan{display:none}}';
   document.head.appendChild(css);
 
-  var img = 'lamantin-face.webp';
+  var img = 'lamantin-aide.webp?v=1';
   var tir = document.createElement('button'); tir.type = 'button'; tir.className = 'la-tir'; tir.setAttribute('aria-label', 'Ouvrir l’aide du lamantin');
   tir.innerHTML = '<span class="la-poche"></span><img src="' + img + '" alt="" width="46" height="46" draggable="false"><span class="la-pastille" aria-hidden="true"></span>';
   try { if (localStorage.getItem('frg-aide-vu')) tir.classList.add('vu'); } catch (e) {}

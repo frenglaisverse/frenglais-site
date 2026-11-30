@@ -879,6 +879,7 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
       <p class="pf-l" style="max-width:420px"><span>TalkWithBarb payé en</span><select id="pf-barb-dev" class="pf-in"><option value="EUR">€</option><option value="USD">$</option></select></p>
       <p class="doux petit">Net = brut − cotisations URSSAF (micro‑entreprise, prestations libérales BNC : 25,6 % + 0,2 % de formation professionnelle). Sans versement libératoire de l'impôt ; ajoutez 2,2 % si vous l'avez choisi.</p>
     </div></details>
+    <div class="ligne lv-adm" style="justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--trait,#e3e7f1);flex-wrap:wrap;gap:10px"><span><b>Livre numérique</b> <span class="doux petit" id="lv-etat">…</span></span><label class="btn btn-sec" style="cursor:pointer">Déposer le PDF ou l'EPUB<input type="file" id="lv-fichier" accept=".pdf,.epub,application/pdf,application/epub+zip" hidden></label></div>
     <div class="ligne" style="justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--trait,#e3e7f1)"><span><b>Liste « prévenez-moi »</b> <span class="doux petit" id="liste-n"></span></span><button type="button" class="btn btn-sec" id="liste-csv">Exporter (CSV)</button></div>
   </section>
   <section data-onglet="pilotage" class="carte" id="agenda">
@@ -1383,7 +1384,17 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
     let y = '<div class="vg-y">', l = ''; for (let v = 0; v <= haut; v += pas) { y += `<span style="bottom:${v / haut * 100}%">${v}</span>`; if (v) l += `<i class="vg-l" style="bottom:${v / haut * 100}%"></i>`; } y += '</div>';
     g.innerHTML = y + '<div class="vg-zone">' + l + C.map(x => `<div class="vg-b${x.auj ? ' auj' : ''}"><i data-h="${x.n / haut * 100}"></i><em>${x.lab} · ${nf(x.n)} visiteur${x.n > 1 ? 's' : ''} · moy. 7 j : ${Math.round(x.m7)}</em></div>`).join('') + `<svg class="vis-moy" viewBox="0 0 30 100" preserveAspectRatio="none"><polyline fill="none" stroke="#F4C95D" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${C.map((x, i) => (i + .5) + ',' + (100 - x.m7 / haut * 100).toFixed(1)).join(' ')}"/></svg>` + '</div><div class="vg-x">' + C.map(x => `<span>${x.x}</span>`).join('') + '</div>';
     requestAnimationFrame(() => requestAnimationFrame(() => g.querySelectorAll('.vg-b i').forEach(i => i.style.height = (+i.dataset.h ? Math.max(2, +i.dataset.h) : 0) + '%'))); }
-  majVentes().finally(majVisites); setInterval(() => { if (!document.hidden) majVisites(); }, 5 * 60e3);
+  majVentes().finally(majVisites);
+  /* livre numérique : un dépôt ici, et chaque élève le télécharge depuis son espace */
+  (function(){ const et = document.getElementById('lv-etat'), f = document.getElementById('lv-fichier'); if (!et || !f) return;
+    const mo = n => (n / 1048576).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' Mo';
+    async function etat(){ const cle = FRG.lire('frg-cle-tableau', ''); if (!cle) return; try { const j = await fetch(API + '/admin/livre-etat', { method: 'POST', body: JSON.stringify({ cle }) }).then(r => r.json());
+      et.textContent = j.meta ? 'en ligne · ' + j.meta.nom + ' · ' + mo(j.meta.taille) + ' · déposé le ' + new Date(j.meta.t).toLocaleDateString('fr-FR') + ' · ' + j.telechargements + ' élève' + (j.telechargements > 1 ? 's l’ont' : ' l’a') + ' téléchargé' : 'pas encore déposé : les élèves voient « arrive très bientôt »'; } catch (e) { et.textContent = 'état indisponible'; } }
+    f.addEventListener('change', async () => { const x = f.files[0]; if (!x) return; if (x.size > 24 * 1048576) { et.textContent = 'Trop lourd (' + mo(x.size) + ') : 24 Mo au maximum. Exportez en qualité « écran ».'; return; }
+      et.textContent = 'Envoi de ' + x.name + ' (' + mo(x.size) + ')…';
+      try { const j = await fetch(API + '/admin/livre', { method: 'POST', headers: { 'x-cle': FRG.lire('frg-cle-tableau', ''), 'x-nom': encodeURIComponent(x.name), 'content-type': x.type || 'application/octet-stream' }, body: x }).then(r => r.json());
+        if (j.ok) etat(); else et.textContent = j.erreur || 'Échec de l’envoi.'; } catch (e) { et.textContent = 'Serveur injoignable.'; } f.value = ''; });
+    etat(); })(); setInterval(() => { if (!document.hidden) majVisites(); }, 5 * 60e3);
   /* onglet Profit : Frenglais (Stripe) + cours particuliers, TalkWithBarb, Immersion (Google Sheets via le script) + Lingolis (saisi à la main) */
   (() => { const $ = id => document.getElementById(id), cle = () => FRG.lire('frg-cle-tableau', '');
     const auj = new Date().toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }).slice(0, 7); let mois = auj, D = null;

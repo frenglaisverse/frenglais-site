@@ -97,6 +97,7 @@
       FACTURE = F('Ma facture', 'Elle est dans l’e-mail d’accès (lien vers la facture et le reçu). Pour une facture au nom d’une entreprise ou une correction de nom ou d’adresse, transmettez à Paul.'),
       SUSP = F('Accès suspendu', 'Une mensualité du paiement en 3 fois n’est pas passée. Mettez votre carte à jour via le lien reçu de Stripe par e-mail : l’accès se rouvre dès le paiement. Pas de lien reçu : transmettez à Paul.'),
       PARRAIN = F('Le parrainage', 'Votre code est dans votre espace élève. Votre filleul a 30 € de remise sur L’Intégral (50 € sur Signature) ; vous êtes remboursé de 20 € (40 € pour Signature) sur votre carte, 8 jours après son inscription, ou après sa 3e mensualité s’il paie en 3 fois.'),
+      LIVRE = F('Mon livre numérique', 'Il est dans votre espace élève, carte « Votre livre » : touchez « Télécharger mon livre ». Sur iPhone, ouvrez ensuite le fichier avec Livres ; sur ordinateur, il est dans vos Téléchargements.'),
       CPF = F('CPF, OPCO, entreprise', 'Frenglais n’est pas certifié Qualiopi : ni CPF ni OPCO. Une entreprise peut en revanche payer directement, avec une facture à son nom. Pour une équipe : la formule Boardroom, sur devis (rubrique Devis).'),
       CADEAU = F('Offrir la formation', 'Cochez « C’est un cadeau » au paiement : vous recevez un bon à imprimer avec un code, à activer sur frenglais.co/cadeau dans les 12 mois. L’accès démarre à l’activation.'),
       CODECAD = F('Mon code cadeau est refusé', '1. Il a la forme CADEAU-XXXX-XXXX : copiez-collez-le sans espace.\n2. Un bon déjà activé a envoyé les accès à l’adresse saisie à l’activation : regardez dans cette boîte, indésirables compris.\n3. Un bon est valable 12 mois.'),
@@ -113,10 +114,10 @@
       TECH = T('Son, micro ou vidéo', 'Qu’est-ce qui ne marche pas ?', [SON, MICRO, VIDEO, LENT]),
       CONNEXION = T('Connexion et accès', 'Que se passe-t-il ?', [RECU, CODE, SESSION, DEUX, PERDU]),
       MODULES = T('Un module ou ma progression', 'Plutôt :', [BLOQUE, PROCHAIN, PROGRES]),
-      COMPTE = T('Paiement, facture, parrainage', 'Sur quel point ?', [FACTURE, PARRAIN, SUSP, GARANTIE]);
+      COMPTE = T('Paiement, facture, livre, parrainage', 'Sur quel point ?', [FACTURE, LIVRE, PARRAIN, SUSP, GARANTIE]);
   var RACINE = function () { return { racine: 1, s: jeton() ? [TECH, MODULES, IA, CONNEXION, COMPTE]
     : page === 'espace-eleve.html' ? [CONNEXION, TECH, T('Je n’ai pas encore de formation', 'Que voulez-vous savoir ?', [CHOIX, PRIX, FONCTION])]
-    : page === 'paiement-merci.html' ? [RECU, CODE, FACTURE, TROIS]
+    : page === 'paiement-merci.html' ? [RECU, CODE, FACTURE, LIVRE, TROIS]
     : /^paiement/.test(page) ? [REFUSE, TROIS, GARANTIE, T('Facture ou entreprise', 'Plutôt :', [FACTURE, CPF]), CADEAU, PARRAIN, DOUBLE]
     : page === 'cadeau.html' ? [CODECAD, RECU, CADEAU]
     : page === 'test-niveau.html' ? [NIVEAU, T('Et après le test ?', 'Qu’aimeriez-vous savoir ?', [CHOIX, PRIX, FONCTION]), LENT]

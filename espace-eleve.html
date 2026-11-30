@@ -147,6 +147,7 @@ body.eleve-in .tb-acces{display:none}
 /* icône pixel : elle occupe tout le milieu de la tuile */
 .pc-tuile .pc-ico.pc-pix{width:auto;height:auto;flex:1 1 auto;min-height:0;max-height:96px;aspect-ratio:1;align-self:center;padding:0;margin:8px auto;background:none!important;border-radius:0;image-rendering:pixelated}
 .pc-tuile.pc-bloque .pc-ico.pc-pix{filter:grayscale(1) blur(1.5px);opacity:.45}
+.livre-carte{display:none;margin:28px auto 0}body.eleve-in .livre-carte{display:block}.lv-in{display:flex;gap:20px;align-items:flex-start;border:1px solid var(--trait);border-radius:22px;padding:24px;background:linear-gradient(135deg,rgba(255,210,90,.10),rgba(76,123,234,.08))}.lv-in img{flex:none;width:90px;height:auto;border-radius:6px;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)}.lv-in h2{margin:2px 0 6px;font-size:22px}.lv-in p{margin:0 0 12px}@media (max-width:520px){.lv-in{flex-direction:column}}
 .parrain-carte{display:none;margin:28px auto 48px}body.eleve-in .parrain-carte{display:block}.pc-in{border:1px solid var(--trait);border-radius:22px;padding:24px;background:linear-gradient(135deg,rgba(76,123,234,.10),rgba(240,118,111,.10))}.pc-sur{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--doux)}.pc-in h2{margin:6px 0 8px;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.02em}.pc-in p{max-width:640px}.pc-code{display:inline-flex;gap:12px;align-items:baseline;margin:6px 0 14px;padding:10px 16px;border-radius:12px;border:1px dashed var(--trait)}.pc-code span{font-size:13px;color:var(--doux)}.pc-code b{font:600 20px ui-monospace,Menlo,monospace;letter-spacing:.08em}.pc-actions{display:flex;gap:16px;align-items:center}.pc-cgv{color:var(--doux);font-size:14px}.pc-msg{min-height:1em;font-size:13px;color:#2FAE79;margin:8px 0 0}
 </style>
 
@@ -301,6 +302,16 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
     H1.textContent = h>=5&&h<12 ? 'Good morning'+n+'!' : h>=18&&h<23 ? 'Good evening'+n+'!' : h>=23||h<5 ? 'Still up'+n+'?' : jour(n);
     SUR.textContent='Votre espace · '+(NOMF[r.formule]||r.formule||''); document.title=(p?p+' · ':'')+'Espace élève · Frenglais'; };
   /* parrainage : code personnel, lien à partager, conditions en clair */
+  /* le livre numérique : téléchargé depuis le serveur, réservé à l'élève connecté */
+  const livre=r=>{ if(document.getElementById('livre-carte')) return; const z=document.createElement('section'); z.id='livre-carte'; z.className='livre-carte'; (document.querySelector('main')||document.body).appendChild(z);
+    z.innerHTML='<div class="lv-in"><img src="livre-couverture-180.webp" alt="" width="90" height="135" loading="lazy"><div><p class="pc-sur">Votre livre, inclus</p><h2>Tu n’as rien compris à l’anglais</h2><p>La méthode de la Courbe des Temps, en version numérique. À lire sur téléphone, liseuse ou ordinateur.</p><button type="button" class="btn btn-bleu" id="lv-dl">Télécharger mon livre</button><p class="pc-msg" id="lv-msg" role="status"></p></div></div>';
+    document.getElementById('lv-dl').onclick=async()=>{ const b=document.getElementById('lv-dl'), m=document.getElementById('lv-msg'); let S0=null; try{ S0=JSON.parse(localStorage.getItem('frg-session')||'null'); }catch(e){}
+      if(!S0||!S0.jeton){ m.textContent='Reconnectez-vous pour télécharger le livre.'; return; } b.disabled=true; b.textContent='Préparation…'; m.textContent='';
+      try{ const rep=await fetch(API+'/eleve/livre',{method:'POST',body:JSON.stringify({jeton:S0.jeton})}); const ct=rep.headers.get('content-type')||'';
+        if(ct.indexOf('json')>-1){ const j=await rep.json(); m.textContent=j.erreur||'Téléchargement impossible pour le moment.'; }
+        else { const bl=await rep.blob(), u=URL.createObjectURL(bl), a=document.createElement('a'), ext=ct.indexOf('epub')>-1?'epub':'pdf'; a.href=u; a.download='Tu-n-as-rien-compris-a-l-anglais.'+ext; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); m.textContent='C’est parti : le livre est dans vos téléchargements.'; } }
+      catch(e){ m.textContent='Connexion impossible : réessayez dans un instant.'; }
+      b.disabled=false; b.textContent='Télécharger mon livre'; }; };
   const parrainage=r=>{ let z=document.getElementById('parrain-carte'); if(!r.parrain){ if(z) z.remove(); return; }
     const lien='https://frenglais.co/?parrain='+r.parrain;
     if(!z){ z=document.createElement('section'); z.id='parrain-carte'; z.className='parrain-carte'; const m=document.querySelector('main')||document.body; m.appendChild(z); }
@@ -308,7 +319,7 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
     document.getElementById('pc-copier').onclick=async()=>{ const t='J\u2019apprends l\u2019anglais avec la Courbe des Temps de Frenglais. Avec mon lien, tu as 30\u00a0€ de remise : '+lien;
       try{ if(navigator.share) await navigator.share({title:'Frenglais',text:t,url:lien}); else { await navigator.clipboard.writeText(t); document.getElementById('pc-msg').textContent='Lien copié : collez-le dans un message.'; } }catch(e){} }; };
   const connecte=r=>{ try{ localStorage.setItem('frg-eleve',JSON.stringify({prenom:r.prenom||'',identifiant:r.identifiant||'',formule:r.formule||''})); }catch(e){}   /* le module 1 reprend le prénom */
-    if(window.FRGParcours) FRGParcours.maj(r); saluer(r); parrainage(r); f.hidden=true; document.body.classList.add('eleve-in'); etat.className='tb-acces-etat'; etat.textContent='';
+    if(window.FRGParcours) FRGParcours.maj(r); saluer(r); livre(r); parrainage(r); f.hidden=true; document.body.classList.add('eleve-in'); etat.className='tb-acces-etat'; etat.textContent='';
     const d=document.getElementById('tb-power'); d.hidden=false; d.onclick=null;
     rdv(); clearInterval(rdvT); rdvT=setInterval(rdv,30000);
     d.onclick=()=>{ const s=lireS(); try{ localStorage.removeItem('frg-session'); }catch(e){} if(s) fetch(API+'/eleve/deconnecter',{method:'POST',body:JSON.stringify({jeton:s.jeton})}).catch(()=>{}); rdv(); f.hidden=false; f.querySelector('.tb-acces-champs').hidden=false; d.hidden=true; document.body.classList.remove('eleve-in'); etat.className='tb-acces-etat'; etat.textContent=''; if(window.FRGParcours) FRGParcours.maj(null); saluer(null); }; };
@@ -347,6 +358,6 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
 /* présence : un battement toutes les 2 minutes tant qu'une page élève est ouverte (pastille « en ligne » du tableau de bord) */
 (function(){ const API='https://courbe-classement.paulodubmx84.workers.dev'; const go=()=>{ if(document.hidden) return; let S0=null; try{ S0=JSON.parse(localStorage.getItem('frg-session')||'null'); }catch(e){} if(!S0||!S0.jeton) return; fetch(API+'/eleve/present',{method:'POST',body:JSON.stringify({jeton:S0.jeton})}).catch(()=>{}); }; setTimeout(go,4000); setInterval(go,120000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) go(); }); })();
 </script>
-<script src="lamantin-aide.js?v=9" defer></script>
+<script src="lamantin-aide.js?v=10" defer></script>
 </body>
 </html>

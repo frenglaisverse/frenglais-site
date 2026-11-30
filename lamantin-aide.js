@@ -95,7 +95,7 @@
       REFUSE = F('Mon paiement est refusé', '1. Validez le paiement dans l’application de votre banque ou avec le code reçu par SMS : c’est la cause la plus fréquente.\n2. Vérifiez le plafond de la carte (paiement en ligne souvent limité).\n3. Essayez une autre carte, Apple Pay ou Google Pay.\nRien n’est prélevé tant que le paiement n’est pas validé.'),
       DOUBLE = F('Débité deux fois', 'Une simple réservation bancaire peut apparaître puis disparaître sous quelques jours. Si deux paiements sont bien passés, transmettez à Paul avec la date : il rembourse le doublon.'),
       TROIS = F('Le paiement en 3 fois', 'Sans frais : le premier tiers est prélevé à l’achat, puis un tiers chaque mois, automatiquement, pendant deux mois. Si une mensualité échoue, de nouvelles tentatives sont faites ; mettez la carte à jour via le lien reçu de Stripe par e-mail.'),
-      GARANTIE = F('La garantie de 14 jours', 'Remboursement intégral sur simple e-mail à contact@frenglais.co dans les 14 jours suivant l’achat, tant que vous n’avez pas validé plus d’un module.'),
+      GARANTIE = F('La garantie de 14 jours', 'Remboursement intégral par e-mail à contact@frenglais.co dans les 14 jours suivant l’achat, tant que vous n’avez pas validé plus d’un module.'),
       FACTURE = F('Ma facture', 'Elle est dans l’e-mail d’accès (lien vers la facture et le reçu). Pour une facture au nom d’une entreprise ou une correction de nom ou d’adresse, transmettez à Paul.'),
       SUSP = F('Accès suspendu', 'Une mensualité du paiement en 3 fois n’est pas passée. Mettez votre carte à jour via le lien reçu de Stripe par e-mail : l’accès se rouvre dès le paiement. Pas de lien reçu : transmettez à Paul.'),
       PARRAIN = F('Le parrainage', 'Votre code est dans votre espace élève. Votre filleul a 30 € de remise sur L’Intégral (50 € sur Signature) ; vous êtes remboursé de 20 € (40 € pour Signature) sur votre carte, 15 jours après son inscription, ou après sa 3e mensualité s’il paie en 3 fois.'),
@@ -125,7 +125,7 @@
     : page === 'cadeau.html' ? [CODECAD, RECU, CADEAU]
     : page === 'test-niveau.html' ? [NIVEAU, T('Et après le test ?', 'Qu’aimeriez-vous savoir ?', [CHOIX, PRIX, FONCTION]), LENT]
     : [CHOIX, PRIX, FONCTION, CADEAU, TECH] }; };
-  var noeud = null, AUTRES = '← Autres questions';
+  var noeud = null, AUTRES = 'Autres questions';
   var montrerPuces = function (n, apres) { noeud = n;
     var l = apres ? ['C’est réglé, merci', 'Toujours bloqué', AUTRES] : n.s.map(function (x) { return x.t; }).concat(n.racine ? ['Écrire à Paul'] : [AUTRES]);
     puces.innerHTML = l.map(function (t) { return '<button type="button"' + (t === AUTRES || t === 'Écrire à Paul' ? ' class="la-sec"' : '') + '>' + esc(t) + '</button>'; }).join('');

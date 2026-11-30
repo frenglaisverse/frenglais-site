@@ -405,7 +405,7 @@ em{font-style:italic}
 .pastille-mot{display:inline-block;margin:2px;padding:2px 9px;border-radius:99px;background:var(--carte);border:1px solid var(--trait);font-size:14px}
 
 /* ===== refonte : la boucle de séance (Courbe à poser, traduire-coder, boîte de vitesses, irréguliers) ===== */
-.pose{position:relative;height:210px;margin:14px 0 6px;border-radius:20px;background:#FBF8F2;color:#1a1a1a;overflow:hidden;box-shadow:inset 0 0 0 1px #E6DFD0}
+.pose{position:relative;height:210px;margin:14px 0 6px;border-radius:20px;background:#FFFFFF;color:#1a1a1a;overflow:hidden;box-shadow:inset 0 0 0 1px #E3E7F1}
 .pose svg{position:absolute;inset:0;width:100%;height:100%;opacity:.95}
 .pose .case{position:absolute;transform:translateX(-50%);min-width:54px;padding:6px 9px;border-radius:10px;border:1.5px dashed #9A927F;background:rgba(255,255,255,.75);color:#1a1a1a;font:600 13px var(--f-mono);cursor:pointer;white-space:nowrap}
 .pose .case.haut{top:22px}.pose .case.bas{top:122px}.pose .case.bas2{top:164px}
@@ -658,7 +658,7 @@ em{font-style:italic}
 .svc span{padding:8px 12px;border-bottom:1px solid var(--trait)}.svc .h{background:var(--encre);color:var(--carte);font-weight:700;font-size:12px;letter-spacing:.08em}
 .svc .v{background:#EEF3FF;color:#1C49A5;font-weight:700}.svc span:nth-last-child(-n+3){border-bottom:0}
 /* levier de vitesses du code */
-.meca-box{background:#FBF7EE;color:var(--encre);border:1.5px solid #E6DFCF}
+.meca-box{background:#FFFFFF;color:var(--encre);border:1px solid #E3E7F1}
 .meca .m-plaque{fill:#fff;stroke:#1a1a1a;stroke-width:2.5}
 .meca .m-fente{fill:none;stroke:#1a1a1a;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
 .meca .m-fente2{fill:none;stroke:#EDE7DA;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
@@ -703,7 +703,7 @@ em{font-style:italic}
 .ecran > .chat + .saisie-chat{margin-top:-18px}
 
 /* ===== visuels chocs : papier et encre (même famille que la Courbe et la boîte de vitesses) ===== */
-.choc-visu{background:#FBF7EE;box-shadow:inset 0 0 0 1.5px #E6DFCF;color:#1a1a1a}
+.choc-visu{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E7F1;color:#1a1a1a}
 .choc-visu .l,.choc-visu .lw{stroke:#1a1a1a}
 .choc-visu .tn,.choc-visu .tnc{stroke:#1a1a1a;opacity:.4}
 .choc-visu .tnn{stroke:#1a1a1a;opacity:.35}

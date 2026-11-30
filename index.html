@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611302000">
+<link rel="stylesheet" href="style.css?v=202611301915">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -230,9 +230,9 @@ else if(h.indexOf('paiement.html')===0)n='vers-paiement';else if(h.indexOf('test
     </ul>
     
     <div class="objections" aria-label="Les trois questions qu’on se pose avant de s’inscrire">
-      <div class="ob"><p class="ob-q">« Je n’ai pas le temps. »</p><p>Un module prend 45 minutes à 1 heure, un ou deux par semaine, quand vous voulez. Pas de rendez-vous imposé, et l’accès est à vie : vous ne perdez rien en faisant une pause.</p></div>
-      <div class="ob"><p class="ob-q">« Je suis nul en anglais. »</p><p>On repart de la base, sans jargon. Le test d’entrée adapte le parcours à votre niveau, et Manatee IA vous corrige sans jamais vous juger.</p></div>
-      <div class="ob"><p class="ob-q">« Et si ça ne me convient pas ? »</p><p>Vous avez 7 jours pour décider : un e-mail suffit et vous êtes remboursé, tant que vous n’avez pas validé plus d’un module. <a href="cgv.html#garantie">Conditions</a></p></div>
+      <div class="ob"><p class="ob-q">Je n’ai pas le temps.</p><div class="ob-r"><button type="button" class="av-vitre" aria-pressed="false" aria-label="Traduire en anglais et montrer les codes">EN</button><p><span class="av-fr">45 minutes par module, quand vous voulez. Accès à vie.</span><span class="av-en" lang="en" hidden>45 minutes per module, whenever you want<span class="cav s fant"><i>-s</i></span>. Lifetime access.</span></p></div></div>
+      <div class="ob"><p class="ob-q">Je suis nul en anglais.</p><div class="ob-r"><button type="button" class="av-vitre" aria-pressed="false" aria-label="Traduire en anglais et montrer les codes">EN</button><p><span class="av-fr">On repart de la base. Manatee IA vous corrige, sans juger.</span><span class="av-en" lang="en" hidden>We start<span class="cav s fant"><i>-s</i></span> from scratch. Manatee AI correct<span class="cav s">s<i>-s</i></span> you, no judgment.</span></p></div></div>
+      <div class="ob"><p class="ob-q">Et si ça ne me plaît pas&nbsp;?</p><div class="ob-r"><button type="button" class="av-vitre" aria-pressed="false" aria-label="Traduire en anglais et montrer les codes">EN</button><p><span class="av-fr">7 jours pour décider : un e-mail, et vous êtes remboursé. <a href="cgv.html#garantie">Conditions</a></span><span class="av-en" lang="en" hidden>7 days to decide: one email and you’re refund<span class="cav en">ed<i>-en</i></span>.</span></p></div></div>
     </div>
     <details class="comparer">
       <summary>Comparer les formules en détail<span class="faq-plus" aria-hidden="true"></span></summary>
@@ -476,7 +476,7 @@ if(img.complete)init();else img.addEventListener('load',init);addEventListener('
 </script>
 <script>
 /* avis : la vitre traduit en anglais et fait apparaître les codes -ed et -s */
-document.querySelectorAll('.av-vitre').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('.avis-carte'),on=b.getAttribute('aria-pressed')!=='true';
+document.querySelectorAll('.av-vitre').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('.avis-carte,.ob'),on=b.getAttribute('aria-pressed')!=='true';
   b.setAttribute('aria-pressed',on);b.textContent=on?'FR':'EN';b.setAttribute('aria-label',on?'Revenir au français':'Traduire en anglais et montrer les codes');
   f.querySelector('.av-fr').hidden=on;f.querySelector('.av-en').hidden=!on;f.classList.toggle('en',on);}));
 </script>

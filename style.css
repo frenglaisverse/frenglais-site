@@ -1741,8 +1741,16 @@ html,body{overflow-x:clip}
 .co-r button:hover{border-color:#6E95F0}.co-r button[aria-pressed="true"]{background:#1C49A5;border-color:#1C49A5;color:#fff}
 .co-rep{margin:12px 0 0;min-height:1.2em;font-size:15px;color:var(--encre)}
 .offre.co-vise{outline:3px solid #6E95F0;outline-offset:4px;transition:outline-color .3s}
-/* les trois objections, juste sous les prix */
-.objections{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 8px}
-@media (max-width:900px){.objections{grid-template-columns:1fr}}
-.ob{padding:18px 20px;border-radius:18px;border:1px solid var(--trait);background:color-mix(in srgb,var(--carte,#fff) 70%,transparent)}
-.ob p{margin:0;font-size:15px;line-height:1.5;color:var(--doux)}.ob .ob-q{color:var(--encre);font-weight:700;font-size:16.5px;margin-bottom:6px}.ob a{color:inherit}
+/* les trois objections : des bulles de chat en verre, traduisibles comme les avis */
+.objections{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0 10px}
+@media (max-width:900px){.objections{grid-template-columns:1fr;gap:14px}}
+.ob{display:flex;flex-direction:column;gap:8px}
+.ob-q,.ob-r{margin:0;max-width:92%;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.55);box-shadow:0 12px 30px -16px rgba(14,27,61,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+.ob-q{align-self:flex-end;padding:10px 16px;border-radius:20px 20px 6px 20px;background:linear-gradient(160deg,rgba(28,73,165,.92),rgba(63,111,224,.86));color:#fff;font-weight:600;font-size:15.5px;border-color:rgba(255,255,255,.25)}
+.ob-r{position:relative;align-self:flex-start;padding:12px 58px 12px 16px;border-radius:20px 20px 20px 6px;background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(236,242,255,.5));color:var(--encre)}
+.ob-r p{margin:0;font-size:15px;line-height:1.5}.ob-r a{color:inherit}
+.ob-r .av-vitre{top:8px;right:8px;height:26px;min-width:38px;font-size:11px}
+.ob-r .av-en{display:inline-block;padding-top:10px;line-height:2.15}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ob-r{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border-color:rgba(255,255,255,.16);box-shadow:0 12px 30px -16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}}
+[data-theme="dark"] .ob-r{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border-color:rgba(255,255,255,.16)}
+.cav.en{color:#B97D06;border-color:#F5BE3C}.cav.en i{background:#E0A321}

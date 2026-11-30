@@ -6,7 +6,7 @@
 <title>Test de niveau gratuit · Frenglais</title>
 <meta name="description" content="Testez votre anglais en 2 minutes avec la Courbe des Temps : votre niveau estimé tout de suite, votre bilan détaillé par e-mail.">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202611301000">
+<link rel="stylesheet" href="style.css?v=202611301100">
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>/* mesure d'audience sans cookies (GoatCounter) : clics importants */
 document.addEventListener('click',function(e){var g=window.goatcounter;if(!g||!g.count)return;var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',n='';
@@ -45,9 +45,9 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,t
   <div class="nav-liens"><a class="lien-sec" href="index.html#methode">La méthode</a><a class="lien-sec" href="index.html#devis">Devis</a><span class="sep" aria-hidden="true"></span><a class="nav-eleve" href="espace-eleve.html"><span>Espace élève</span></a><a class="nav-devis" href="index.html#formations"><span>Voir les formations</span></a></div>
 </nav></div></header>
 <main class="in tn-test">
-<p class="eyebrow">Gratuit · 5 minutes · sans inscription</p>
+<p class="eyebrow">Gratuit · 2 à 5 minutes · sans inscription</p>
 <h1>Quel est votre vrai niveau d'anglais ?</h1>
-<p class="tt-chapo">24 phrases, du niveau A1 au C2 du Cadre européen (CECR), de plus en plus fines. Choisissez la bonne forme, ou « Je ne sais pas » : deviner fausse le résultat. Votre niveau s'affiche tout de suite.</p>
+<p class="tt-chapo">Jusqu’à 24 phrases, du niveau A1 au C2 du Cadre européen (CECR), de plus en plus fines : le test s’arrête de lui-même quand il a trouvé votre niveau. Choisissez la bonne forme, ou « Je ne sais pas » : deviner fausse le résultat. Votre niveau s'affiche tout de suite.</p>
 <div id="tt-quiz"></div>
 <section id="tt-res" hidden>
   <p class="eyebrow">Votre niveau estimé</p>
@@ -86,7 +86,10 @@ function gc(n){try{window.goatcounter&&window.goatcounter.count({path:'test-'+n,
 function ecran(){var q=Q[i],o=ORDRE[i];z.innerHTML='<div class="tt-carte"><p class="tt-etape">Question '+(i+1)+' sur '+Q.length+'<span class="tt-palier">'+(i<20?'':'Bonus expert')+'</span></p><div class="tt-barre"><i style="width:'+(i/Q.length*100)+'%"></i></div><p class="tt-phrase" lang="en">'+q.p.replace('____','<span class="tt-trou">____</span>')+'</p><div class="tt-choix">'+o.map(function(c,k){return '<button type="button" lang="en" data-k="'+k+'">'+c.t+'</button>';}).join('')+'</div><button type="button" class="tt-passer">Je ne sais pas</button></div>';
  z.querySelectorAll('[data-k]').forEach(function(b){b.addEventListener('click',function(){rep.push(!!o[+b.dataset.k].ok);suite();});});
  z.querySelector('.tt-passer').addEventListener('click',function(){rep.push(false);suite();});}
-function suite(){if(i===0)gc('debut');i++;if(i<Q.length)ecran();else fin();}
+function suite(){if(i===0)gc('debut');i++;
+ /* arrêt adaptatif : un palier à 1 bonne réponse sur 4 ou moins met fin au test (inutile d'aller plus haut) */
+ if(i%4===0&&i<Q.length){var ok=rep.slice(i-4,i).filter(Boolean).length;if(ok<=1){while(rep.length<Q.length)rep.push(false);i=Q.length;}}
+ if(i<Q.length)ecran();else fin();}
 function fin(){var parP=PAL.map(function(p){return Q.reduce(function(a,q,k){return a+(q.n===p&&rep[k]?1:0);},0);});
  /* un palier est acquis à 3 bonnes réponses sur 4 ; le niveau = le dernier palier acquis sans trou ; « + » si le suivant est à moitié réussi */
  var niv=-1;for(var k=0;k<6;k++){if(parP[k]>=3)niv=k;else break;}

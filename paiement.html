@@ -77,6 +77,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,t
 [hidden]{display:none!important}
 .tn-garantie{display:flex;gap:9px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:rgba(47,174,121,.09);font-size:13.5px;line-height:1.5}.tn-garantie svg{flex:none;color:#2FAE79;margin-top:2px}.tn-garantie a{color:inherit}
 .tn-case-douce{opacity:.85;font-size:13px}
+.tn-parrain{margin:14px 0 4px;font-size:14px}.tn-parrain label{display:block;margin-bottom:6px;color:var(--doux)}.tn-parrain-l{display:flex;gap:8px}.tn-parrain input{flex:1;min-width:0;font:600 15px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border-radius:10px;border:1px solid var(--trait);background:transparent;color:var(--encre)}.tn-parrain-msg{margin:6px 0 0;font-size:13px;color:var(--doux);min-height:1em}.tn-parrain-msg.ok{color:#2FAE79}
 </style>
 
 <div class="tn-tete"><div><h1>Votre inscription</h1><p>Tout est détaillé avant le paiement. Rien n'est prélevé avant la dernière étape.</p></div></div>
@@ -96,6 +97,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,t
       <label class="tn-opt"><input type="radio" name="formule" value="signature"><b>Signature</b><span>L'Intégral, plus l'oral</span><div class="tn-px" data-px="signature"></div></label>
     </div>
     <h3>Ce qui est inclus</h3><ul class="tn-liste" id="tn-contenu"></ul>
+    <div class="tn-parrain" id="tn-parrain"><label for="c-parrain">Un code de parrainage ?</label><div class="tn-parrain-l"><input id="c-parrain" autocomplete="off" maxlength="12" placeholder="Ex. FRK7M2Q" spellcheck="false"><button type="button" class="tn-retour" id="b-parrain">Appliquer</button></div><p class="tn-parrain-msg" id="m-parrain" role="status"></p></div>
     <label class="tn-case tn-option" id="tn-option" hidden><input type="checkbox" id="k-opt"><span><b>Ajouter l'option Suivi live · <span id="opt-px"></span></b><br><span id="opt-detail"></span></span></label>
     <label class="tn-case tn-kdo"><input type="checkbox" id="k-kdo"><span><b>🎁 C'est un cadeau</b><br>Vous recevez un bon à imprimer, avec un code. La personne active sa formation quand elle le souhaite, dans les 12 mois.</span></label>
     <div class="tn-kdo-champs" id="kdo-champs" hidden>
@@ -110,9 +112,9 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,t
     </div>
     <table class="tn-ech" id="tn-ech"></table>
     <h3>Après le paiement</h3>
-    <ul class="tn-liste" id="apres-kdo" hidden><li>Votre bon cadeau arrive par e-mail dans la minute, prêt à imprimer, et votre facture séparément.</li><li>La personne l'active sur frenglais.co/cadeau, quand elle veut dans les 12 mois : l'accès à vie démarre à ce moment-là.</li><li>Le prix Fondateurs est acquis, même si le bon est activé en 2027.</li></ul>
+    <ul class="tn-liste" id="apres-kdo" hidden><li>Votre bon cadeau arrive par e-mail dans la minute, prêt à imprimer, avec votre facture.</li><li>La personne l'active sur frenglais.co/cadeau, quand elle veut dans les 12 mois : l'accès à vie démarre à ce moment-là.</li><li>Le prix Fondateurs est acquis, même si le bon est activé en 2027.</li></ul>
     <ul class="tn-liste" id="apres-normal">
-      <li>Vos identifiants arrivent par e-mail dans la minute, et votre facture séparément. <b>Pensez à regarder dans vos courriers indésirables.</b></li>
+      <li>Vos identifiants et votre facture arrivent dans un seul e-mail, dans la minute. <b>Pensez à regarder dans vos courriers indésirables.</b></li>
       <li>Les 4 premiers modules dès votre première connexion, puis deux nouveaux chaque semaine.</li>
       <li>Accès à vie : vous gardez la formation et ses mises à jour.</li>
     </ul>
@@ -183,8 +185,18 @@ var v=function(n){var x=document.querySelector('input[name="'+n+'"]:checked');re
 var val=function(i){return ($(i).value||'').trim()};
 function client(){return {type:v('type'),prenom:val('c-prenom'),nom:val('c-nom'),raison:val('c-raison'),siret:val('c-siret').replace(/\s/g,''),tva:val('c-tva').replace(/\s/g,''),email:val('c-email'),tel:val('c-tel'),adresse:{ligne1:val('c-ligne1'),ligne2:val('c-ligne2'),cp:val('c-cp'),ville:val('c-ville'),pays:$('c-pays').value}}}
 function ech3(t){var a=Math.floor(t/3),r=t-3*a;return [0,1,2].map(function(i){return a+(i<r?1:0)})}
-function eff(){var F=T&&T.formules[v('formule')];if(!F)return F;var o=T.option&&$('k-opt').checked?T.option:null;if(!o)return F;
-  return {nom:F.nom+' + Suivi live',montant:F.montant+o.montant,public:F.public+o.montant,echeances:ech3(F.montant+o.montant),contenu:F.contenu.concat([o.nom+' : '+o.detail])};}
+function eff(){var F=T&&T.formules[v('formule')];if(!F)return F;var o=T.option&&$('k-opt').checked?T.option:null;
+  if(o)F={nom:F.nom+' + Suivi live',montant:F.montant+o.montant,public:F.public+o.montant,echeances:ech3(F.montant+o.montant),contenu:F.contenu.concat([o.nom+' : '+o.detail])};
+  /* parrainage : remise du filleul (pas sur un bon cadeau) */
+  var rm=PAR&&!kdo()?PAR.remise[v('formule')]||0:0;
+  if(rm)F={nom:F.nom+' · parrainage',montant:F.montant-rm,public:F.public,echeances:ech3(F.montant-rm),contenu:F.contenu,remise:rm};
+  return F;}
+var PAR=null;
+async function appliquerParrain(code,silencieux){code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');var m=$('m-parrain');if(!code){PAR=null;m.textContent='';maj();return;}
+  try{var j=await (await fetch(API+'/paiement/parrain?code='+encodeURIComponent(code))).json();
+    if(j.ok){PAR={code:code,remise:j.remise,prenom:j.prenom};$('c-parrain').value=code;m.className='tn-parrain-msg ok';m.textContent='Code de '+(j.prenom||'votre parrain')+' appliqué : −'+euro(j.remise.integral)+' sur L’Intégral, −'+euro(j.remise.signature)+' sur Signature.';try{localStorage.setItem('frg-parrain',code);}catch(e){}}
+    else{PAR=null;m.className='tn-parrain-msg';if(!silencieux)m.textContent='Code inconnu ou expiré.';}}catch(e){if(!silencieux)m.textContent='Vérification impossible, réessayez.';}
+  maj();}
 function kdo(){return $('k-kdo').checked}
 function maj(){
   if(!T)return;var K=kdo();$('kdo-champs').hidden=!K;$('apres-kdo').hidden=!K;$('apres-normal').hidden=K;$('retract-kdo').hidden=!K;$('case-retract').hidden=K;
@@ -239,7 +251,7 @@ document.addEventListener('input',maj);document.addEventListener('change',maj);
 ['k-cgv','k-retract','k-3x'].forEach(function(i){$(i).addEventListener('change',verifCases)});
 $('payer').addEventListener('click',async function(){var b=this;b.disabled=true;b.textContent='Connexion à Stripe…';$('err-3').textContent='';
   var F=eff();
-  try{var r=await fetch(API+'/paiement/session',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({essai1:/[?&]essai=1/.test(location.search)&&!!cle,formule:v('formule'),mode:v('mode'),client:client(),cgv:$('k-cgv').checked,renonciation:$('k-retract').checked,cadeau:kdo(),pour:val('kdo-pour'),de:val('kdo-de')||val('c-prenom'),message:val('kdo-msg'),echeancier:$('k-3x').checked,rappel:$('k-rappel').checked,option:$('k-opt').checked,montantVu:F.montant,cle:cle})});
+  try{var r=await fetch(API+'/paiement/session',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({essai1:/[?&]essai=1/.test(location.search)&&!!cle,formule:v('formule'),mode:v('mode'),client:client(),cgv:$('k-cgv').checked,renonciation:$('k-retract').checked,cadeau:kdo(),pour:val('kdo-pour'),de:val('kdo-de')||val('c-prenom'),message:val('kdo-msg'),echeancier:$('k-3x').checked,rappel:$('k-rappel').checked,parrain:PAR&&!kdo()?PAR.code:'',option:$('k-opt').checked,montantVu:F.montant,cle:cle})});
     var j=await r.json();if(j.url){$('tn-etapes').lastElementChild.className='on';location.href=j.url;return;}
     $('err-3').textContent=j.erreur||'Erreur inattendue.';if(j.tarifChange)charger();}
   catch(x){$('err-3').textContent='Connexion impossible. Vérifiez votre réseau et réessayez.';}
@@ -259,7 +271,9 @@ async function charger(){
     [['c-prenom',c.prenom],['c-nom',c.nom],['c-raison',c.raison],['c-siret',c.siret],['c-tva',c.tva],['c-email',c.email],['c-email2',c.email],['c-tel',c.tel],['c-ligne1',c.adresse.ligne1],['c-ligne2',c.adresse.ligne2],['c-cp',c.adresse.cp],['c-ville',c.adresse.ville]].forEach(function(p){if(p[1])$(p[0]).value=p[1]});
     if(c.adresse.pays)$('c-pays').value=c.adresse.pays;}
   if(q.get('annule'))$('tn-edition').textContent='Paiement annulé : rien n’a été prélevé. Vous pouvez reprendre ici.';
-  maj();}
+  maj();
+  var cp=q.get('parrain');if(!cp){try{cp=localStorage.getItem('frg-parrain');}catch(e){}}if(cp)appliquerParrain(cp,true);}
+$('b-parrain').addEventListener('click',function(){appliquerParrain($('c-parrain').value);});$('c-parrain').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();appliquerParrain(this.value);}});
 charger();
 })();
 </script>

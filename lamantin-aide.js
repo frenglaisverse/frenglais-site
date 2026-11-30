@@ -104,7 +104,7 @@
       CADEAU = F('Offrir la formation', 'Cochez « C’est un cadeau » au paiement : vous recevez un bon à imprimer avec un code, à activer sur frenglais.co/cadeau dans les 12 mois. L’accès démarre à l’activation.'),
       CODECAD = F('Mon code cadeau est refusé', '1. Il a la forme CADEAU-XXXX-XXXX : copiez-collez-le sans espace.\n2. Un bon déjà activé a envoyé les accès à l’adresse saisie à l’activation : regardez dans cette boîte, indésirables compris.\n3. Un bon est valable 12 mois.'),
       NIVEAU = F('Résultat du test non reçu', 'Le niveau n’est envoyé que par e-mail, dans la minute. Regardez dans les courriers indésirables et l’onglet Promotions, et vérifiez l’adresse saisie. Rien après 15 minutes : transmettez à Paul.'),
-      APPEL = { t: 'Échanger 10 min avec Paul', appel: 1 },
+      APPEL = { t: 'Poser ma question à Paul', appel: 1 },
       CHOIX = T('Quelle formule pour moi ?', 'Qu’est-ce qui vous ressemble le plus ?', [
         Q('J’ai des bases mais je bloque à l’oral'), Q('Je débute, ou presque'), Q('C’est pour mon travail'), CPF,
         F('Je ne connais pas mon niveau', 'Le test de niveau gratuit, de A1 à C2, prend 5 minutes, sans inscription : frenglais.co/test-niveau.html. Le résultat arrive par e-mail.'),
@@ -137,7 +137,7 @@
     if (x === 'C’est réglé, merci') { dire('u', x); dire('a', 'Parfait. Bonne suite avec la Courbe !'); gc('regle'); return montrerPuces(RACINE()); }
     if (x === 'Toujours bloqué') { dire('u', x); dire('a', 'Dites-moi ce que vous voyez exactement : l’appareil, le navigateur et le message affiché. Je cherche avec vous, ou transmettez directement à Paul.', true); boutonPaul(); puces.innerHTML = ''; gc('bloque'); if (!mobile()) ta.focus(); return; }
     gc('t-' + x.t.slice(0, 30));
-    if (x.appel) { dire('u', x.t); dire('a', 'Avec plaisir. Laissez votre e-mail, votre numéro et deux ou trois moments qui vous arrangent : Paul vous rappelle pour 10 minutes, sans engagement.'); return ecrirePaul('Bonjour Paul, j’aimerais échanger 10 minutes avec vous avant de m’inscrire.\nMon numéro : \nMes disponibilités : '); }
+    if (x.appel) { dire('u', x.t); dire('a', 'Laissez votre e-mail, et si vous le souhaitez votre numéro et vos disponibilités. Selon ses disponibilités, Paul vous propose un court échange ; sinon, il vous répond par e-mail.'); return ecrirePaul('Bonjour Paul, j’aimerais échanger avec vous avant de m’inscrire.\nMon numéro (facultatif) : \nMes disponibilités : '); }
     if (x.ia) return envoyer(x.t);
     dire('u', x.t);
     if (x.s) { dire('a', x.q); return montrerPuces(x); }

@@ -1683,3 +1683,11 @@ footer::after{opacity:.58}
 .o-solo .os-v[lang="en"]{padding-top:12px;line-height:1.85;font-style:normal}
 .o-solo .os-avis{transition:opacity .3s,transform .3s}.o-solo .os-avis.os-ferme{opacity:0;transform:scale(.96) translateY(4px)}
 .o-solo .os-fen em{display:inline-flex;align-items:center;gap:7px}.o-solo .os-fen .os-tp{width:58px;height:11px;display:block}
+/* bord à bord : la fenêtre de la Courbe et la section devis traversent toute la largeur */
+html,body{overflow-x:clip}
+#scene .demo{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0;
+  padding-left:calc(50vw - 50% + clamp(18px,3vw,28px));padding-right:calc(50vw - 50% + clamp(18px,3vw,28px))}
+#devis{--bande:#EEF2FB;background:var(--bande);box-shadow:0 0 0 100vmax var(--bande);clip-path:inset(0 -100vmax);padding-top:64px;padding-bottom:64px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #devis{--bande:#141D3C}}:root[data-theme="dark"] #devis{--bande:#141D3C}
+#devis #form-devis{background:transparent;border:0;box-shadow:none}
+#devis.devis::before{display:none}

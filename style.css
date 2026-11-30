@@ -1692,3 +1692,5 @@ html,body{overflow-x:clip}
 #devis #form-devis{background:transparent;border:0;box-shadow:none}
 #devis.devis::before{display:none}
 #methode .boite{margin-bottom:clamp(40px,6vw,72px)}
+/* drapeaux pixel de l'écran d'ouverture : bords nets, pas d'arrondi */
+.drapeau-pix{border-radius:0;image-rendering:pixelated;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 3px 0 rgba(0,0,0,.25)}

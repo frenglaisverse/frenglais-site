@@ -1712,3 +1712,11 @@ html,body{overflow-x:clip}
 /* carte Paul.M : drapeaux US et FR en pixel art sous « Fondateur » */
 .pol-drapeaux{display:flex;gap:1.8cqi;margin-top:2.4cqi}
 .pol-drapeau{width:7.6cqi;height:auto;display:block;image-rendering:pixelated;box-shadow:0 0 0 .35cqi rgba(255,255,255,.22),0 .6cqi 0 rgba(0,0,0,.25)}
+/* portrait (ordinateur) : drapeaux à droite de « Paul.M » */
+@media (min-width:1101px){
+  :is(.polaroid,.pol-grand) .pol-info>span:first-child{display:grid!important;grid-template-columns:auto 1fr;column-gap:3.4cqi;align-items:center}
+  :is(.polaroid,.pol-grand) .pol-marque,:is(.polaroid,.pol-grand) .pol-role{grid-column:1/-1}
+  :is(.polaroid,.pol-grand) .pol-nom{grid-column:1;grid-row:2}
+  :is(.polaroid,.pol-grand) .pol-drapeaux{grid-column:2;grid-row:2;margin-top:3cqi!important;align-self:center}
+  :is(.polaroid,.pol-grand) .pol-role{grid-row:3}
+}

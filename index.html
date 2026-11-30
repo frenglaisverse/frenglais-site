@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611300120">
+<link rel="stylesheet" href="style.css?v=202611300130">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -249,7 +249,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';else if(h.indexOf('courbe/')==
           <li>Préparation TOEIC, IELTS, TOEFL et concours</li>
         </ul>
         <p class="os-essai"><b>Cours d'essai de 20 min</b> pour faire connaissance et situer votre niveau.</p>
-        <blockquote class="os-avis"><span class="os-fen" aria-hidden="true"><i></i><i></i><i></i><em>Trustpilot · ★★★★★</em></span><p>« Les cours se déroulent dans une bonne ambiance et on progresse sans avoir peur de faire des erreurs. »</p><span class="os-avis-src">Emilie A. · avis Trustpilot, novembre 2026</span></blockquote>
+        <blockquote class="os-avis"><span class="os-fen"><button type="button" class="os-b os-x" aria-label="Fermer l'avis"></button><button type="button" class="os-b os-ed" aria-pressed="false" aria-label="Voir en anglais, au passé (code -ed)" title="-ed"></button><button type="button" class="os-b os-s" aria-pressed="false" aria-label="Voir en anglais, au présent (code -s)" title="-s"></button><em aria-hidden="true">Trustpilot · ★★★★★</em></span><p class="os-v" data-v="fr">« Les cours se déroulent dans une bonne ambiance et on progresse sans avoir peur de faire des erreurs. »</p><p class="os-v" data-v="ed" lang="en" hidden>“Each class unfold<span class="cav ed">ed<i>-ed</i></span> in a great atmosphere, and I improv<span class="cav ed">ed<i>-ed</i></span> without being afraid of making mistakes.”</p><p class="os-v" data-v="s" lang="en" hidden>“Each class unfold<span class="cav s">s<i>-s</i></span> in a great atmosphere, and everyone improve<span class="cav s">s<i>-s</i></span> without being afraid of making mistakes.”</p><span class="os-avis-src">Emilie A. · avis Trustpilot, novembre 2026</span></blockquote>
         <p class="o-note">Programme et tarif établis sur devis, selon votre objectif et votre rythme. Sans engagement de durée, report sans frais jusqu'à 24 h avant le cours.</p>
         <p class="o-limite"><span aria-hidden="true"></span>Places limitées<a class="o-etoile" href="#pourquoi-limite" aria-label="Pourquoi des places limitées ?">✦</a></p>
         <a class="o-cta" href="#devis" data-essai="1">Réserver mon cours d'essai</a>
@@ -661,5 +661,15 @@ function m(){if(!sc)return;   /* position naturelle de la Courbe (offsetTop d'un
   -webkit-mask:linear-gradient(180deg,transparent 0,#000 14%,#000 88%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 14%,#000 88%,transparent 100%)}
 .fond-banian i{z-index:1}.fond-banian b{z-index:2}
 </style>
+<script>
+/* fenêtre d'avis des cours particuliers : rouge ferme, -ed et -s traduisent avec le code */
+(function(){var w=document.querySelector('.o-solo .os-avis');if(!w)return;
+w.addEventListener('click',function(e){var b=e.target.closest('.os-b');if(!b)return;
+  if(b.classList.contains('os-x')){w.classList.add('os-ferme');setTimeout(function(){w.hidden=true},320);return;}
+  var v=b.classList.contains('os-ed')?'ed':'s',on=b.getAttribute('aria-pressed')!=='true';
+  w.querySelectorAll('.os-ed,.os-s').forEach(function(x){x.setAttribute('aria-pressed','false')});
+  if(on)b.setAttribute('aria-pressed','true');
+  w.querySelectorAll('.os-v').forEach(function(p){p.hidden=p.dataset.v!==(on?v:'fr')});});})();
+</script>
 </body>
 </html>

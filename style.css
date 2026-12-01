@@ -1831,3 +1831,56 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.sx-b,.sx-b-moi i{animation:none}}
 .co-metier{margin:12px 0 0;font-size:14px;color:var(--doux);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.co-metier a{color:#1C49A5;font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(28,73,165,.3)}.co-metier a:hover{border-bottom-color:#1C49A5}
 @media (max-width:760px){.sx .in{padding-left:20px;padding-right:20px;box-sizing:border-box}}
+
+/* ===== sobriété v2 (1er déc.) : on retire les tics « site généré », couleurs vérifiées une à une ===== */
+/* 19 · plus d'apparition au défilement */
+.rv,.rv.vu{opacity:1!important;transform:none!important;translate:none!important;transition:none!important;animation:none!important}
+/* 3 + 15 + 2 · surtitre du hero : plus de pastille ni de point, texte clair sur le fond sombre */
+.hero .surtitre{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;animation:none!important;transform:none!important;
+  color:#fff!important;font:600 16px/1.35 var(--f-txt)!important;letter-spacing:0!important;text-transform:none!important;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.hero .surtitre .st-doux{color:rgba(255,255,255,.78)!important;opacity:1!important;font-weight:500}
+.hero .surtitre::before,.hero .surtitre::after{display:none!important}
+@media (max-width:640px){.hero .surtitre{font-size:14px!important}}
+/* 3 + 20 · surtitres des cartes et étiquettes : casse normale, police du texte (plus de capitales espacées en police machine) */
+.o-pour,.o-ruban,.fd-lab,.o-limite,.tb-sur,.solo-eti,.cmp-titre{text-transform:none!important;letter-spacing:0!important;font-family:var(--f-txt)!important}
+.o-pour{font-size:14px!important;font-weight:600!important}
+.fd-lab{font-size:13.5px!important}
+/* 15 + 2 · « Places limitées » : plus de pastille ni de point clignotant */
+.o-limite{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-size:13.5px!important}
+.o-limite>span:first-child,.fd-pastille{display:none!important}
+/* 20 · « Courbe du jour » : texte net à la place de la police pixel */
+.marque .onglet-jeu{font:700 13px/1.15 var(--f-txt)!important;letter-spacing:0!important;gap:1px!important;padding:2px 4px!important;text-shadow:0 1px 8px rgba(0,0,0,.6)!important}
+@media (max-width:1100px){.marque .onglet-jeu{font-size:12px!important}}
+@media (max-width:520px){.marque .onglet-jeu{font-size:11.5px!important;top:52px!important}}
+.marque .onglet-jeu:hover,.marque .onglet-jeu:focus-visible{transform:none!important}
+.marque .onglet-jeu .oj-jouer{display:none!important}
+.marque .onglet-jeu:hover span,.marque .onglet-jeu:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+/* 10 · coches : plus de vert « validé », la couleur du texte suffit */
+.hero-preuves span::before{color:inherit!important;opacity:.7}
+.rassure li::before{border-color:currentColor!important;opacity:.6}
+/* 11 · halos flous */
+.livre-halo,.flou-droite{display:none!important}
+/* 13 · bordures à gauche */
+.pol-grand .v-cit{border-left:0!important;padding-left:0!important}
+.o-solo .os-avis{border-left-color:rgba(255,255,255,.14)}
+/* 4 · fonds crème (mode clair) : blanc franc, filet discret */
+@media (prefers-color-scheme:light){.offre.o-prive{--fond:#fff!important;border-color:#E3E7F1!important}}
+:root[data-theme="light"] .offre.o-prive{--fond:#fff!important;border-color:#E3E7F1!important}
+.sx-papier{background:#fff!important}
+/* 14 + 7 · le choix de formule n'est plus une boîte de plus */
+.choix-offre{border:0!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+@media (prefers-color-scheme:light){.o-solo .os-essai b{color:#8A5F1E}}
+:root[data-theme="light"] .o-solo .os-essai b{color:#8A5F1E}
+/* 2 + 20 · avis du cours particulier : plus de faux boutons de fenêtre (ronds rouge/jaune/vert), de vrais libellés -ed / -s */
+.o-solo .os-fen{background:none!important;border-bottom:0!important;margin-bottom:4px!important;padding-left:0!important;padding-right:0!important;gap:10px!important}
+.o-solo .os-x{display:none!important}
+.o-solo .os-b{width:auto!important;height:auto!important;padding:2px 2px!important;border-radius:0!important;background:none!important;box-shadow:none!important;opacity:1!important;transform:none!important;font:600 13px/1 var(--f-txt);color:var(--doux);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
+.o-solo .os-ed::before{content:"-ed"}.o-solo .os-s::before{content:"-s"}
+.o-solo .os-b[aria-pressed="true"]{color:var(--acc);text-decoration-color:currentColor}
+.o-solo .os-b:hover{color:var(--encre)}
+.o-solo .os-fen em{transform:none!important;margin-right:0!important;font:500 12.5px var(--f-txt)!important;letter-spacing:0!important}
+.o-solo .os-avis-src{font:500 12.5px var(--f-txt)!important}
+/* 3 + 20 · rythme de la semaine : casse normale */
+.sem-freq{font-family:var(--f-txt)!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
+.o-etoile{transform:none!important;margin-left:8px!important;font-size:12.5px!important;text-decoration:underline!important;text-underline-offset:2px;opacity:.85!important}
+@media (max-width:520px){.marque .onglet-jeu{font-size:12.5px!important}}

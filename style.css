@@ -1898,3 +1898,6 @@ html,body{overflow-x:clip}
 /* pages métier : surtitre en casse normale, sans pastille */
 .sx-sur{text-transform:none!important;letter-spacing:0!important;font-family:var(--f-txt)!important;background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;font-size:16px!important;font-weight:600!important;color:#F7B7AE!important}
 .sx-sur .sx-pt,.sx-sur::before{display:none!important}
+/* le bandeau continue derrière la carte de Paul, jusqu'au bord droit */
+.hero .surtitre{border-image:linear-gradient(90deg,#0B1D52,#16337F) fill 0//0 100vw 0 100vw!important}
+.hero .polaroid{z-index:6!important}

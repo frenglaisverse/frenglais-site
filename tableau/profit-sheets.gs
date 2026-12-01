@@ -99,7 +99,7 @@ function lireOngletCours(f) {
       for (let c = 0; c < Math.min(V[0].length, 4) && nc < 0; c++) { let n = 0; for (let r = hr + 1; r < fin; r++) if (typeof V[r][c] === 'string' && V[r][c].trim() && nombre(V[r][c]) === null) n++; if (n >= 1) nc = c; }
       const val = c => { if (tr > 0) return nombre(V[tr][c]); let s = 0, ok = false; for (let r = hr + 1; r < fin; r++) { const n = nombre(V[r][c]); if (n !== null) { s += n; ok = true; } } return ok ? s : null; };
       V[hr].forEach((h, c) => { const t = norm(h), v = val(c); if (v === null) return; let m;
-        if ((m = t.match(/^owed (\S+)( \d{2,4})?$/)) && MOIS[m[1]]) { const k = cleMois(MOIS[m[1]], m[2] ? (m[2].trim().length === 2 ? 2000 + +m[2] : +m[2]) : 0); if (!(k in out.owed)) { out.owed[k] = v; out.ou['owed ' + k] = A1(nom, tr > 0 ? tr : hr, c); } }
+        if ((m = t.match(/^owed (\S+)( \d{2,4})?$/)) && MOIS[m[1]]) { const kt = moisOnglet(nom), k = !m[2] && kt && +kt.slice(5) === MOIS[m[1]] ? kt : cleMois(MOIS[m[1]], m[2] ? (m[2].trim().length === 2 ? 2000 + +m[2] : +m[2]) : 0); if (!(k in out.owed)) { out.owed[k] = v; out.ou['owed ' + k] = A1(nom, tr > 0 ? tr : hr, c); } }
         else if (t === 'total owed' && out.totalOwed == null) { out.totalOwed = v; out.ou.totalOwed = A1(nom, tr > 0 ? tr : hr, c); }
         else if ((t === 'paid' || t === 'total paid') && out.totalPaid == null) { out.totalPaid = v; out.ou.totalPaid = A1(nom, tr > 0 ? tr : hr, c); } });
       if (nc >= 0) for (let r = hr + 1; r < fin; r++) { const n = String(V[r][nc] || '').trim(); if (n && nombre(n) === null && !/^(total|owed|paid|sum|somme)/i.test(n)) { out.noms.push(n); out.ligneNom[r + 1] = n; } } }

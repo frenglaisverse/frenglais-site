@@ -1,0 +1,4 @@
+#!/bin/sh
+# Coupe-feu : aucune mise en ligne de main sans contrôle visuel automatique des pages clés (téléphone + ordinateur).
+while read l ls r rs; do case "$r" in refs/heads/main) cd "$(git rev-parse --show-toplevel)" && python3 outils/verif.py index.html paiement.html noel.html espace-eleve.html module-1.html introduction.html anglais-hotellerie.html || { echo "⛔ Mise en ligne bloquée : corriger les problèmes ci-dessus."; exit 1; };; esac; done
+exit 0

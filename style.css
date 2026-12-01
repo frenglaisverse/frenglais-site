@@ -1893,3 +1893,28 @@ html,body{overflow-x:clip}
 /* le bandeau continue derrière la carte de Paul, jusqu'au bord droit */
 .hero .surtitre{border-image:linear-gradient(90deg,#0B1D52,#16337F) fill 0//0 100vw 0 100vw!important}
 .hero .polaroid{z-index:6!important}
+
+/* ===== entre-deux validé le 1er déc. : moins de boîtes, offres côte à côte gardées =====
+/* offres : cadre discret (filet fin, plus d'ombre portée ni de reflet) */
+#formations .offres>.offre{box-shadow:none!important;border:1px solid rgba(20,33,61,.12)!important}
+#formations .offres>.offre::after{display:none!important}
+#formations .offres>.offre.o-phare{border-color:transparent!important}
+#formations .o-solo{box-shadow:none!important;border:1px solid rgba(20,33,61,.12)!important}
+/* garantie et Édition Fondateurs : du texte, plus de boîtes */
+#formations .garantie,#formations .fondateurs{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;margin:14px 0!important}
+#formations .garantie .g-ico{display:none!important}
+#formations .garantie .g-titre{font-size:20px!important}
+#formations .fondateurs .fd-cases span,#formations .fondateurs .fd-cases b{background:none!important;box-shadow:none!important;border:0!important}
+/* semaine type : liste avec les durées en marge */
+.semaine4{display:block!important;border-top:1px solid #D9DFEC;margin-top:18px!important}
+.semaine4 .sem-etape{display:grid!important;grid-template-columns:150px minmax(0,1fr);column-gap:28px;background:none!important;border:0!important;border-bottom:1px solid #D9DFEC!important;border-radius:0!important;box-shadow:none!important;padding:20px 0!important;margin:0!important}
+.semaine4 .sem-etape::before,.semaine4 .sem-etape::after,.semaine4 .sem-logo{display:none!important}
+.semaine4 .sem-freq{grid-row:1/3;margin:3px 0 0!important;font-weight:600!important;color:var(--encre)!important;font-size:15px!important}
+.semaine4 h3{margin:0 0 4px!important;font-size:19px!important}
+.semaine4 p{margin:0!important;color:var(--doux)}
+@media (max-width:600px){.semaine4 .sem-etape{grid-template-columns:96px minmax(0,1fr);column-gap:16px}}
+/* avis : des citations séparées par un filet */
+.avis-carte{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:18px 0!important;border-top:1px solid #D9DFEC!important}
+.avis-carte::before,.avis-carte::after{display:none!important}
+/* carte de Paul : plus de capitales espacées */
+.pol-role,.pol-eti,.polaroid small,.pol-carte small{text-transform:none!important;letter-spacing:0!important;font-family:var(--f-txt)!important}

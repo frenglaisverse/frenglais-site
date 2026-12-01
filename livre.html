@@ -7,16 +7,16 @@
 <meta name="description" content="Tu n'as rien compris à l'anglais : le livre de Paul Moreaux, disponible sur Amazon.">
 <link rel="canonical" href="https://frenglais.co/livre.html">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#1C49A5">
+<meta name="theme-color" content="#254485">
 <meta property="og:type" content="book"><meta property="og:site_name" content="Frenglais"><meta property="og:title" content="Tu n'as rien compris à l'anglais"><meta property="og:url" content="https://frenglais.co/livre.html"><meta property="og:image" content="https://frenglais.co/livre-couverture.jpg">
 
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>document.addEventListener('click',function(e){var g=window.goatcounter;if(!g||!g.count)return;var a=e.target.closest&&e.target.closest('a');if(a&&(a.getAttribute('href')||'').indexOf('amazon')>-1)g.count({path:'clic-livre-amazon',title:'livre-amazon',event:true});},true);</script>
-<link rel="stylesheet" href="style.css?v=202612011540">
+<link rel="stylesheet" href="style.css?v=202612011700">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:#1C49A5;color:#fff;min-height:100dvh;display:grid;grid-template-rows:auto 1fr;position:relative;isolation:isolate;overflow-x:hidden}
+body{background:#254485;color:#fff;min-height:100dvh;display:grid;grid-template-rows:auto 1fr;position:relative;isolation:isolate;overflow-x:hidden}
 /* le bleu du site, et par-dessus la photo de Miami à 50 % */
 body::before{content:"";position:fixed;inset:-60px;z-index:-2;background:url("livre-fond.jpg") center/cover no-repeat;opacity:.5;filter:blur(20px) saturate(1.15)}
 .bandeau.bandeau-livre{background:transparent!important}
@@ -27,7 +27,7 @@ main{display:grid;place-items:center;padding:8px 16px 40px}
   -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);border-radius:50%}
 .couv{display:block;position:relative;border-radius:8px 16px 16px 8px;transition:transform .35s ease;animation:entre .6s cubic-bezier(.2,.8,.2,1) both;
   box-shadow:1.5px 1.5px 0 #F6F3EA,3px 3px 0 #D9D4C6,4.5px 4.5px 0 #F6F3EA,6px 6px 0 #D9D4C6,7.5px 7.5px 0 #F6F3EA,10px 10px 0 #0A7A76,
-    0 40px 80px rgba(6,14,40,.6),0 10px 22px rgba(6,14,40,.4)}
+    0 40px 80px rgba(8,14,32,.6),0 10px 22px rgba(8,14,32,.4)}
 .couv img{border-radius:inherit}
 /* la tranche : un pli d'ombre et de lumière le long de la reliure */
 .couv::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
@@ -37,7 +37,7 @@ main{display:grid;place-items:center;padding:8px 16px 40px}
 .couv img{display:block;width:min(340px,66vw);height:auto}
 @media (max-height:760px) and (min-width:700px){.couv img{width:min(300px,calc((100dvh - 250px) * .667))}}
 @keyframes entre{from{opacity:0;transform:translateY(22px)}}
-.amazon{display:inline-flex;align-items:center;justify-content:center;min-width:190px;min-height:48px;padding:14px 26px;border-radius:999px;background:#fff;color:#1C49A5;text-decoration:none;font-size:17px;box-shadow:0 10px 26px rgba(6,14,40,.35)}
+.amazon{display:inline-flex;align-items:center;justify-content:center;min-width:190px;min-height:48px;padding:14px 26px;border-radius:999px;background:#fff;color:#254485;text-decoration:none;font-size:17px;box-shadow:0 10px 26px rgba(8,14,32,.35)}
 .amazon:hover{background:#EAF0FF}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -67,6 +67,6 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
     <a class="amazon" href="https://www.amazon.fr/dp/B0HJM6PGKH" target="_blank" rel="noopener">Amazon</a>
   </div>
 </main>
-<script src="lamantin-aide.js?v=16" defer></script>
+<script src="lamantin-aide.js?v=202612011700" defer></script>
 </body>
 </html>

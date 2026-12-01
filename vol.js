@@ -48,7 +48,7 @@
     dessiner(); raf = requestAnimationFrame(boucle); }
 
   function dessiner(){
-    const B = ['#1C49A5', '#1A3F93', '#173682', '#132C70', '#10245C', '#0E1B3D']; B.forEach((c, i) => { cx.fillStyle = c; cx.fillRect(0, H * i / B.length, W, H / B.length + 1); });
+    const B = ['#254485', '#223C77', '#1E3369', '#192B5A', '#15234A', '#101A32']; B.forEach((c, i) => { cx.fillStyle = c; cx.fillRect(0, H * i / B.length, W, H / B.length + 1); });
     cx.fillStyle = 'rgba(244,238,220,.5)'; for (let i = 0; i < 24; i++) { const sx = (i * 97 + 13) % W, sy = 60 + (i * 53) % (H * .5); cx.fillRect(sx, sy, 3, 3); }
     /* l'eau en bas */
     cx.fillStyle = 'rgba(110,149,240,.35)'; cx.fillRect(0, H - 30, W, 30); cx.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < W; i += 40) cx.fillRect((i - (performance.now() / 20) % 40), H - 30, 22, 2);
@@ -58,12 +58,12 @@
       cx.fillRect(p.x, haut, lg, (H - 30) - haut);
       p.y.forEach((y, i) => { cx.fillStyle = '#2E8B6E'; cx.fillRect(p.x - 6, y - p.gap / 2 - 6, lg + 12, 6); cx.fillRect(p.x - 6, y + p.gap / 2, lg + 12, 6);
         cx.font = '21px VT323, monospace'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-        const t = p.ch[i], w = cx.measureText(t).width + 18, bx = p.x + lg / 2; cx.fillStyle = '#FFD25A'; cx.fillRect(bx - w / 2, y - 13, w, 26); cx.fillStyle = '#0E1B3D'; cx.fillText(t, bx, y + 1); }); });
+        const t = p.ch[i], w = cx.measureText(t).width + 18, bx = p.x + lg / 2; cx.fillStyle = '#FFD25A'; cx.fillRect(bx - w / 2, y - 13, w, 26); cx.fillStyle = '#101A32'; cx.fillText(t, bx, y + 1); }); });
     /* Manatee */
     if (perso) { cx.save(); cx.translate(perso.x, perso.y); cx.rotate(Math.max(-.5, Math.min(.9, perso.v * .07)));
       if (img.complete && img.naturalWidth) { cx.beginPath(); cx.arc(0, 0, 23, 0, 7); cx.closePath(); cx.fillStyle = '#9DBBFA'; cx.fill(); cx.save(); cx.clip(); cx.drawImage(img, -26, -26, 52, 52); cx.restore(); cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.stroke(); } else { cx.fillStyle = '#9DBBFA'; cx.beginPath(); cx.arc(0, 0, 18, 0, 7); cx.fill(); } cx.restore(); }
     /* le mot à traduire et le score */
-    cx.fillStyle = 'rgba(8,15,38,.72)'; cx.fillRect(0, 0, W, 46); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.fillStyle = 'rgba(10,15,31,.72)'; cx.fillRect(0, 0, W, 46); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
     cx.font = '15px "Press Start 2P", monospace'; cx.fillText(mot ? mot[0] : '', W / 2, 24);
     cx.textAlign = 'left'; cx.font = '15px "Press Start 2P", monospace'; cx.fillStyle = flash > 0 ? '#7FD6AE' : '#E8EEFB'; cx.fillText(score + '', 14, 24); flash = Math.max(0, flash - .05);
     cx.textAlign = 'right'; cx.fillStyle = 'rgba(232,238,251,.7)'; cx.font = '21px VT323, monospace'; cx.fillText('record ' + Math.max(meilleur || 0, score || 0), W - 14, 24);

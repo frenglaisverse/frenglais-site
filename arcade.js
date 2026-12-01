@@ -34,14 +34,14 @@
     sprint(k){ /* coucher de soleil à Miami Beach, un coureur sur le sable, un lamantin dans l'eau */
       ['#FF9E5E', '#FF8A65', '#F06C7A', '#B85C9E', '#6A4C9C'].forEach((c, i) => R(0, i * 6, W, 6, c)); R(0, 30, W, 4, '#4D3C8C');
       R(98, 14, 18, 2, '#FFD25A'); R(96, 16, 22, 6, '#FFD25A'); R(98, 22, 18, 2, '#FFC14A');
-      for (let y = 34; y < 46; y += 2) R(0, y, W, 2, y % 4 ? '#2F7FBF' : '#3B8FD0'); for (let i = 0; i < 12; i++) R(((i * 29 - k * .6) % (W + 20) + W + 20) % (W + 20) - 10, 36 + (i % 3) * 3, 6, 1, '#9FD3F5');
+      for (let y = 34; y < 46; y += 2) R(0, y, W, 2, y % 4 ? '#366E9B' : '#3C7DAF'); for (let i = 0; i < 12; i++) R(((i * 29 - k * .6) % (W + 20) + W + 20) % (W + 20) - 10, 36 + (i % 3) * 3, 6, 1, '#9FD3F5');
       sprite(LAMANTIN, ((k * .25) % (W + 40)) - 20, 39, PAL_LAM);
       R(0, 46, W, H - 46, '#F2D7A0'); R(0, 46, W, 1, '#FFF1C9'); for (let i = 0; i < 20; i++) R((i * 37 - k * 1.4 % 37 + 37 * 20) % W, 50 + (i % 4) * 3, 2, 1, '#E3BF7E');
       [20, 70, 130].forEach((x, i) => palmier(((x - k * (1 + combo * .15)) % (W + 30) + W + 30) % (W + 30) - 10, 50, k + i * 9));
       const saut = ev.find(e => e.t === 'ok') ? Math.sin(Math.min(1, (k - ev.find(e => e.t === 'ok').k) / 14) * Math.PI) * 10 : 0, chute = ev.find(e => e.t === 'ko');
       const pas = Math.floor(k / 4) % 2, x = 36, y = 41 - saut;
-      if (chute) { R(x - 2, 51, 10, 3, '#1C49A5'); R(x + 6, 50, 3, 3, '#F4C7A1'); }
-      else { R(x + 2, y, 4, 4, '#F4C7A1'); R(x + 2, y, 4, 1, '#3A2412'); R(x + 1, y + 4, 6, 5, '#F0766F'); R(x + 1 + (pas ? 0 : 3), y + 9, 2, 4, '#1C49A5'); R(x + 4 - (pas ? 0 : 3), y + 9, 2, 4, '#1C49A5'); }
+      if (chute) { R(x - 2, 51, 10, 3, '#254485'); R(x + 6, 50, 3, 3, '#F4C7A1'); }
+      else { R(x + 2, y, 4, 4, '#F4C7A1'); R(x + 2, y, 4, 1, '#3A2412'); R(x + 1, y + 4, 6, 5, '#F0766F'); R(x + 1 + (pas ? 0 : 3), y + 9, 2, 4, '#254485'); R(x + 4 - (pas ? 0 : 3), y + 9, 2, 4, '#254485'); }
       ev.filter(e => e.t === 'ok').forEach(e => { const d = k - e.k; R(x + 3, y - 6 - d * .6, 3, 3, '#FFD25A'); R(x + 4, y - 5 - d * .6, 1, 1, '#B8862A'); });
     },
     dictee(k){ /* Key West : la bouée du point le plus au sud, une radio qui émet */
@@ -49,7 +49,7 @@
       for (let y = 34; y < 48; y += 2) R(0, y, W, 2, y % 4 ? '#1E88C9' : '#2A9BDB'); sprite(LAMANTIN, W - ((k * .3) % (W + 40)), 40, PAL_LAM);
       R(0, 48, W, H - 48, '#E9D2A1');
       const bx = 22; R(bx, 18, 16, 30, '#111'); R(bx + 1, 18, 14, 9, '#E3191F'); R(bx + 1, 33, 14, 7, '#FFD25A'); R(bx - 2, 46, 20, 3, '#555'); R(bx + 2, 28, 12, 4, '#fff');
-      const rx = 92; R(rx, 36, 34, 14, '#2A3F73'); R(rx + 2, 38, 10, 10, '#0A1330'); R(rx + 22, 38, 10, 10, '#0A1330'); R(rx + 5, 41, 4, 4, '#4D7BE0'); R(rx + 25, 41, 4, 4, '#4D7BE0'); R(rx + 14, 39, 6, 3, '#FFD25A'); R(rx + 16, 30, 1, 6, '#9AA8CC');
+      const rx = 92; R(rx, 36, 34, 14, '#2B3A5F'); R(rx + 2, 38, 10, 10, '#0C1227'); R(rx + 22, 38, 10, 10, '#0C1227'); R(rx + 5, 41, 4, 4, '#4D7BE0'); R(rx + 25, 41, 4, 4, '#4D7BE0'); R(rx + 14, 39, 6, 3, '#FFD25A'); R(rx + 16, 30, 1, 6, '#9AA8CC');
       const parle = ev.find(e => e.t === 'ok'); for (let i = 0; i < 3; i++) { const r = ((k / 3 + i * 6) % 18) + (parle ? 6 : 0); if (r < 16 || parle) { R(rx + 17 - r, 30 - r / 2, 1, 1, '#fff'); R(rx + 17 + r, 30 - r / 2, 1, 1, '#fff'); } }
       if (parle) for (let i = 0; i < 4; i++) sprite(['.nn', '.n.', 'nn.'], rx + 10 + i * 8, 22 - ((k - parle.k) * .4) - i * 2, { n: '#FFD25A' });
       if (ev.find(e => e.t === 'ko')) for (let i = 0; i < 40; i++) R(rx + 2 + Math.random() * 30, 37 + Math.random() * 12, 1, 1, Math.random() > .5 ? '#fff' : '#888');
@@ -66,7 +66,7 @@
       sprite(LAMANTIN, W - ((k * .2) % (W + 40)), 56, PAL_LAM);
     },
     chantier(k){ /* Cap Canaveral : pas de tir ; un étage de plus à chaque bonne réponse, décollage à la fin */
-      R(0, 0, W, H, '#1B2A55'); for (let i = 0; i < 30; i++) R((i * 53) % W, (i * 29) % 40, 1, 1, i % 5 ? '#9AA8CC' : '#fff');
+      R(0, 0, W, H, '#1D2746'); for (let i = 0; i < 30; i++) R((i * 53) % W, (i * 29) % 40, 1, 1, i % 5 ? '#9AA8CC' : '#fff');
       R(0, 52, W, H - 52, '#3E4A5C'); R(0, 52, W, 1, '#5A6880');
       for (let y = 54; y < H; y += 2) R(0, y, 44, 2, y % 4 ? '#1E88C9' : '#2A9BDB'); sprite(LAMANTIN, 6 + Math.sin(k / 30) * 4, 56, PAL_LAM);
       R(66, 14, 4, 38, '#C0C6D0'); for (let y = 16; y < 52; y += 4) R(68, y, 10, 1, '#C0C6D0');
@@ -132,7 +132,7 @@
       <path d="${FL}" fill="#3DAE6B" stroke="#1F6F43" stroke-width="2"/><path d="M128 168 H134 V176 H142 V182 H150 V186 H160 V190 H104 V186 H116 V180 H124 Z" fill="#E9D2A1" opacity=".9"/>
       <rect x="116" y="118" width="22" height="22" fill="#2E8B57" opacity=".8"/><rect x="106" y="34" width="6" height="4" fill="#E9D2A1"/>
       <g class="a-lam"><rect x="40" y="120" width="12" height="5" fill="#9DB0BD"/><rect x="38" y="121" width="2" height="3" fill="#9DB0BD"/><rect x="50" y="119" width="2" height="2" fill="#111"/></g>
-      ${Object.entries(pts).map(([k, [x, y]]) => `<g class="a-pt"><rect x="${x - 5}" y="${y - 5}" width="10" height="10" fill="${stats[k] ? '#FFD25A' : '#F4EEDC'}" stroke="#0A1330" stroke-width="2"/><rect x="${x - 2}" y="${y - 2}" width="4" height="4" fill="#E3191F"/></g>`).join('')}
+      ${Object.entries(pts).map(([k, [x, y]]) => `<g class="a-pt"><rect x="${x - 5}" y="${y - 5}" width="10" height="10" fill="${stats[k] ? '#FFD25A' : '#F4EEDC'}" stroke="#0C1227" stroke-width="2"/><rect x="${x - 2}" y="${y - 2}" width="4" height="4" fill="#E3191F"/></g>`).join('')}
     </svg><p class="a-titre">FLORIDA · 5 MONDES</p></div>`;
   }
 
@@ -145,7 +145,7 @@
     fusee:  ['....rr....', '...rrrr...', '...wwww...', '...wbbw...', '...wwww...', '...wwww...', '..rwwwwr..', '..r.yy.r..', '....oo....', '....y.....'],
     feu:    ['.y...p..g.', '..y.p..g..', 'y..ypg.g..', '.yy.p.gg..', '...ypg....', '..g.p.y...', '.g..p..y..', '....p.....', '....p.....', '....p.....']
   };
-  const PICO = { y: '#FFD25A', o: '#FF8A65', b: '#2F7FBF', s: '#F2D7A0', w: '#F4EEDC', n: '#2A3F73', k: '#0A1330', g: '#2F5D2A', G: '#4F8A4B', v: '#4E7344', r: '#E3191F', p: '#F0766F' };
+  const PICO = { y: '#FFD25A', o: '#FF8A65', b: '#366E9B', s: '#F2D7A0', w: '#F4EEDC', n: '#2B3A5F', k: '#0C1227', g: '#2F5D2A', G: '#4F8A4B', v: '#4E7344', r: '#E3191F', p: '#F0766F' };
   const icone = nom => `<svg class="a-ico" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">${ICO[nom].map((l, j) => [...l].map((c, i) => c !== '.' && PICO[c] ? `<rect x="${i}" y="${j}" width="1" height="1" fill="${PICO[c]}"/>` : '').join('')).join('')}</svg>`;
   window.FRGArcade = { entrer, finir, carte, MONDES, evenement, icone };
   document.addEventListener('DOMContentLoaded', () => { const e = document.getElementById('ecran'); if (e) obs.observe(e, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true }); });

@@ -1,7 +1,7 @@
 /* Habillage « pixel » des jeux, dans l'esprit de la Courbe du jour */
 @font-face{font-family:"Press Start 2P";src:url("fonts/press-start-2p.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"VT323";src:url("fonts/vt323.woff2") format("woff2");font-display:swap}
-body.pixel{--pix:"Press Start 2P",ui-monospace,monospace;--vt:"VT323",ui-monospace,monospace;--nuit:#0E1B3D;--ecr:#0A1330;--creme:#F4EEDC;--px-doux:#9AA8CC;--px-bleu:#4D7BE0;--px-corail:#F0766F;--px-jaune:#FFD25A;--px-vert:#5FD39A;--cadre:#2A3F73;
+body.pixel{--pix:"Press Start 2P",ui-monospace,monospace;--vt:"VT323",ui-monospace,monospace;--nuit:#101A32;--ecr:#0C1227;--creme:#F4EEDC;--px-doux:#9AA8CC;--px-bleu:#4D7BE0;--px-corail:#F0766F;--px-jaune:#FFD25A;--px-vert:#5FD39A;--cadre:#2B3A5F;
   background:var(--ecr);color:var(--creme);font-family:var(--vt);font-size:22px;line-height:1.25;image-rendering:pixelated}
 body.pixel .bandeau{background:var(--nuit);border-bottom:4px solid var(--cadre)}
 body.pixel .bandeau .mod{font:10px var(--pix);color:var(--px-jaune);letter-spacing:0}
@@ -42,8 +42,8 @@ body.pixel label{font:20px var(--vt)}
 body.pixel :focus-visible{outline:3px solid var(--px-jaune);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){body.pixel .btn,body.pixel .puce,body.pixel .en-carte,body.pixel .qz-op{transition:none}}
 body.pixel .ecran{border:0;border-radius:0;box-shadow:0 -4px 0 0 var(--cadre),0 4px 0 0 var(--cadre),-4px 0 0 0 var(--cadre),4px 0 0 0 var(--cadre);background:var(--nuit)}
-body.pixel .vol-cadre .ecran{box-shadow:none;background:rgba(10,19,48,.86)}
-body.pixel .dire,.dire{display:inline-grid;place-items:center;min-width:34px;height:34px;margin-left:6px;font-size:18px;cursor:pointer;vertical-align:middle;background:var(--cadre,#2A3F73);border-radius:0;flex:none;user-select:none}
+body.pixel .vol-cadre .ecran{box-shadow:none;background:rgba(12,18,39,.86)}
+body.pixel .dire,.dire{display:inline-grid;place-items:center;min-width:34px;height:34px;margin-left:6px;font-size:18px;cursor:pointer;vertical-align:middle;background:var(--cadre,#2B3A5F);border-radius:0;flex:none;user-select:none}
 body.pixel .dire:hover,.dire:hover{background:var(--px-bleu,#4D7BE0)}.dire.dit{background:var(--px-vert,#5FD39A)}
 body.pixel .qz-op{justify-content:flex-start}body.pixel .qz-op .qz-t{flex:1}
 .vl-son{display:flex;gap:10px;align-items:center;font:20px var(--vt)}

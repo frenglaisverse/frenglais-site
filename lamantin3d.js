@@ -292,10 +292,10 @@ function lancer(){
     }
     if (v === 'florida') casquette('#F4F1EA', '#E0662B', (x, l, h) => {
       ecrire(x, 'FLORIDA', '#0F7C8C', 58, l * .29, h * .62); x.fillStyle = '#E0662B'; x.fillRect(l * .1, h * .78, l * .3, 10); });
-    if (v === 'usa') casquette('#1F2A55', '#B22234', (x, l, h) => {
+    if (v === 'usa') casquette('#202846', '#B22234', (x, l, h) => {
       ecrire(x, 'USA', '#fff', 92, l * .25, h * .62);
       x.fillStyle = '#fff'; for (let i = 0; i < 5; i++) { x.beginPath(); x.arc(l * .25 - 60 + i * 30, h * .3, 4, 0, 7); x.fill(); } });
-    if (v === 'courbe') casquette('#1C49A5', '#F0766F', (x, l, h) => {   // la Courbe des Temps brodée
+    if (v === 'courbe') casquette('#254485', '#F0766F', (x, l, h) => {   // la Courbe des Temps brodée
       x.strokeStyle = '#fff'; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath();
       x.moveTo(l * .25 - 90, h * .6); x.bezierCurveTo(l * .25 - 40, h * .55, l * .25 + 20, h * .66, l * .25 + 85, h * .6); x.stroke();
       x.beginPath(); x.moveTo(l * .25 + 72, h * .5); x.lineTo(l * .25 + 88, h * .6); x.lineTo(l * .25 + 72, h * .7); x.stroke();
@@ -304,7 +304,7 @@ function lancer(){
     if (v === 'tshirt') {             // t-shirt orange et bleu, « GO MANATEES »
       const pts = [], n = 10; for (let i = 0; i <= n; i++) pts.push(dos.getPointAt(.6 + .3 * i / n));
       const tissu = etiquette(512, 256, (x, l, h) => {
-        x.fillStyle = '#F07A28'; x.fillRect(0, 0, l, h); x.fillStyle = '#1B3F8F'; x.fillRect(0, 0, l, 16); x.fillRect(0, h - 16, l, 16);
+        x.fillStyle = '#F07A28'; x.fillRect(0, 0, l, h); x.fillStyle = '#223B74'; x.fillRect(0, 0, l, 16); x.fillRect(0, h - 16, l, 16);
         x.save(); x.translate(l * .25, h / 2); x.rotate(Math.PI / 2); x.scale(1, -1); ecrire(x, 'GO MANATEES', '#fff', 44, 0, 0); x.restore(); });
       const geo = fuseau(pts, [[0, rayonCorps(.6) * 1.1 + .01], [.5, rayonCorps(.75) * 1.1 + .01], [1, rayonCorps(.9) * 1.1 + .008]], 48, 30);
       corps.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map:tissu, roughness:.9, side:THREE.DoubleSide })));
@@ -356,7 +356,7 @@ function lancer(){
       x.fillStyle = '#C8102E'; x.fillRect(l / 2 - 20, 0, 40, h); x.fillRect(0, h / 2 - 18, l, 36); });
     if (v === 'australie') casquette('#00843D', '#FFCD00', (x, l, h) => { ecrire(x, 'AUSSIE', '#FFCD00', 64, l * .29, h * .6); });
     if (v === 'canada') casquette('#F4F1EA', '#D52B1E', (x, l, h) => { ecrire(x, 'CANADA', '#D52B1E', 62, l * .29, h * .6); });
-    if (v === 'france') casquette('#1F2A55', '#fff', (x, l, h) => {
+    if (v === 'france') casquette('#202846', '#fff', (x, l, h) => {
       ecrire(x, 'FRANCE', '#fff', 60, l * .29, h * .55); [['#0055A4', 0], ['#fff', 1], ['#EF4135', 2]].forEach(([c, i]) => { x.fillStyle = c; x.fillRect(l * .12 + i * 60, h * .74, 60, 14); }); });
     if (v === 'parasol') {                                                     // parasol de plage planté derrière lui
       const p = new THREE.Group(); p.position.set(-.86, solLocal, -.12); p.rotation.z = -.08; corps.add(p);
@@ -562,7 +562,7 @@ function lancer(){
 
   // ombre de contact, puis on pose le lamantin exactement au sol
   { const oc = document.createElement('canvas'); oc.width = oc.height = 128; const o = oc.getContext('2d');
-    const gr = o.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(5,15,45,.55)'); gr.addColorStop(1, 'rgba(5,15,45,0)');
+    const gr = o.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(8,15,36,.55)'); gr.addColorStop(1, 'rgba(8,15,36,0)');
     o.fillStyle = gr; o.fillRect(0, 0, 128, 128);
     const ombre = new THREE.Mesh(new THREE.PlaneGeometry(2.1, .7), new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(oc), transparent:true, depthWrite:false }));
     ombre.rotation.x = -Math.PI / 2; ombre.position.set(.45 * Math.cos(ORIENT), .002, -.45 * Math.sin(ORIENT)); ombre.rotation.z = ORIENT; scene.add(ombre); }
@@ -584,12 +584,12 @@ function lancer(){
     au: '<svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><g transform="scale(.5)"><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g>' + [[15, 23, 2.6], [45, 6, 1.4], [38, 14, 1.4], [52, 12, 1.4], [45, 25, 1.4], [49, 17, .8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('') + '</svg>'
   };
   // tous les 10 codes touchés : la Courbe des Temps à la place du drapeau
-  DRAPEAUX.courbe = '<svg viewBox="0 0 38 20"><path d="M2 12 C9 10.5 14 13 20 11.6 S30 10.6 35 11.6" fill="none" stroke="#1C49A5" stroke-width="1.8" stroke-linecap="round"/><path d="M32.6 8.8 L35.6 11.6 L32.6 14.4" fill="none" stroke="#1C49A5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 8.4 V14.6" stroke="#F0766F" stroke-width="2" stroke-linecap="round"/><path d="M23 8.2 V14.4" stroke="#1C49A5" stroke-width="2" stroke-linecap="round"/></svg>';
+  DRAPEAUX.courbe = '<svg viewBox="0 0 38 20"><path d="M2 12 C9 10.5 14 13 20 11.6 S30 10.6 35 11.6" fill="none" stroke="#254485" stroke-width="1.8" stroke-linecap="round"/><path d="M32.6 8.8 L35.6 11.6 L32.6 14.4" fill="none" stroke="#254485" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 8.4 V14.6" stroke="#F0766F" stroke-width="2" stroke-linecap="round"/><path d="M23 8.2 V14.4" stroke="#254485" stroke-width="2" stroke-linecap="round"/></svg>';
   let codesTouches = 0;
   // émotes de l'alligator : les pièces difficiles de la Courbe, et un jacaranda très rare
   const ic = (txt, fond, coul, bord) => `<svg viewBox="0 0 38 20"><rect x="1" y="1" width="36" height="18" rx="5" fill="${fond}"${bord ? ` stroke="${bord}" stroke-width="1.6"` : ''}/><text x="19" y="14.5" text-anchor="middle" font-family="Geist,Helvetica,Arial,sans-serif" font-weight="800" font-size="12" fill="${coul}">${txt}</text></svg>`;
   Object.assign(DRAPEAUX, {
-    crochets: ic('[ &#160; ]', '#EAF0FF', '#1C49A5'),
+    crochets: ic('[ &#160; ]', '#EAF0FF', '#254485'),
     en: ic('-en', '#FFD27A', '#6B4E00'),
     ing: '<svg viewBox="0 0 38 20"><rect x="1" y="1" width="36" height="18" rx="5" fill="#E2F5EA"/><path d="M8 5 h-3 v10 h3 M5 10 H30 M25 6 L30 10 L25 14" fill="none" stroke="#2F8A64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     t2: ic('T-2', '#F0766F', '#fff', '#8E2A23'),

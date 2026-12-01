@@ -16,7 +16,7 @@
   const locaux = () => Array.from({ length: 32 }, (_, i) => i + 1).filter(n => { const l = lire('frg-m' + n, null); return l && l.valide; });
   const essai = /[?&]apercu\b/.test(location.search) || !!window.FRG_APERCU;
   let valides = locaux().length;
-  const verrou = (n, msg) => { ec.innerHTML = `<svg class="fg-cadenas" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="6" height="1" fill="#FFD25A"/><rect x="2" y="2" width="1" height="4" fill="#FFD25A"/><rect x="9" y="2" width="1" height="4" fill="#FFD25A"/><rect x="1" y="5" width="10" height="6" fill="#FFD25A"/><rect x="5" y="7" width="2" height="2" fill="#0A1330"/></svg>
+  const verrou = (n, msg) => { ec.innerHTML = `<svg class="fg-cadenas" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="6" height="1" fill="#FFD25A"/><rect x="2" y="2" width="1" height="4" fill="#FFD25A"/><rect x="9" y="2" width="1" height="4" fill="#FFD25A"/><rect x="1" y="5" width="10" height="6" fill="#FFD25A"/><rect x="5" y="7" width="2" height="2" fill="#0C1227"/></svg>
       <h1>FRENGLAIS</h1><p>${msg || 'Le niveau final se débloque quand vous avez validé les 32 modules.'}</p><p class="fg-gros">${n} / 32</p><a class="btn plein" href="entrainement.html">Retour à l'entraînement</a>`; };
   async function verifier(){
     if (valides >= 32 || essai) return true;

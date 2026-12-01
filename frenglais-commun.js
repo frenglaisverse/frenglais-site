@@ -153,23 +153,23 @@
       engagement: vol.moyenne, tenu: vol.tenu, seuil: vol.seuil, numero: 'FRG-' + new Date(sortie ? sortie.date : d.genere).getFullYear() + '-' + (d.id || '') };
   };
   FRG.manquesCertificat = c => { const m = []; if (c.valides < 24) m.push(`valider les 24 modules (${c.valides} / 24)`); if (!c.ecrit) m.push('passer le test de sortie'); return m; };
-  FRG.CSS_CERTIF = `.certif{position:relative;max-width:900px;margin:0 auto;aspect-ratio:297/210;background:#FBFAF6;color:#0E1B3D;border-radius:6px;padding:4.2% 5.4%;box-shadow:0 20px 60px rgba(14,27,61,.14);display:flex;flex-direction:column;gap:2.2%;font-family:var(--f-txt,system-ui);overflow:hidden;container-type:inline-size}
-.certif::before{content:"";position:absolute;inset:1.6%;border:1.5px solid #1C49A5;border-radius:3px;pointer-events:none}
-.certif::after{content:"";position:absolute;inset:2.4%;border:.5px solid rgba(28,73,165,.35);border-radius:2px;pointer-events:none}
+  FRG.CSS_CERTIF = `.certif{position:relative;max-width:900px;margin:0 auto;aspect-ratio:297/210;background:#FBFAF6;color:#101A32;border-radius:6px;padding:4.2% 5.4%;box-shadow:0 20px 60px rgba(16,26,50,.14);display:flex;flex-direction:column;gap:2.2%;font-family:var(--f-txt,system-ui);overflow:hidden;container-type:inline-size}
+.certif::before{content:"";position:absolute;inset:1.6%;border:1.5px solid #254485;border-radius:3px;pointer-events:none}
+.certif::after{content:"";position:absolute;inset:2.4%;border:.5px solid rgba(37,68,133,.35);border-radius:2px;pointer-events:none}
 .certif .c-tete{display:flex;justify-content:space-between;align-items:flex-start}
 .certif .c-tete img{width:16cqw;height:auto}
 .certif .c-num{font:500 1.35cqw var(--f-mono,monospace);color:#4A5578;text-align:right;line-height:1.5}
-.certif .c-sur{white-space:nowrap;font:600 1.5cqw var(--f-mono,monospace);letter-spacing:.24em;text-transform:uppercase;color:#1C49A5;margin:0}
+.certif .c-sur{white-space:nowrap;font:600 1.5cqw var(--f-mono,monospace);letter-spacing:.24em;text-transform:uppercase;color:#254485;margin:0}
 .certif h2{font:600 4.6cqw/1.05 var(--f-txt,system-ui);letter-spacing:-.02em;margin:.4cqw 0 0}
-.certif .c-nom{font:600 3.6cqw/1.1 var(--f-txt,system-ui);margin:0;border-bottom:1px solid rgba(14,27,61,.18);padding-bottom:.8cqw}
-.certif .c-txt{font-size:1.65cqw;line-height:1.5;margin:0;color:#24304F;max-width:60%}
+.certif .c-nom{font:600 3.6cqw/1.1 var(--f-txt,system-ui);margin:0;border-bottom:1px solid rgba(16,26,50,.18);padding-bottom:.8cqw}
+.certif .c-txt{font-size:1.65cqw;line-height:1.5;margin:0;color:#232C42;max-width:60%}
 .certif .c-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin-top:auto}
-.certif .c-grille div{border-top:2px solid #1C49A5;padding-top:.8cqw}
-.certif .c-grille b{display:block;font:700 3.4cqw/1 var(--f-txt,system-ui);color:#1C49A5}
+.certif .c-grille div{border-top:2px solid #254485;padding-top:.8cqw}
+.certif .c-grille b{display:block;font:700 3.4cqw/1 var(--f-txt,system-ui);color:#254485}
 .certif .c-grille span{font-size:1.3cqw;color:#4A5578;line-height:1.35;display:block;margin-top:.4cqw}
 .certif .c-courbe{position:absolute;right:6%;top:47%;width:30%;opacity:.9}
 .certif .c-pied{display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw}
-.certif .c-sign{font:italic 500 2.2cqw var(--f-txt,system-ui);border-top:1px solid rgba(14,27,61,.3);padding-top:.5cqw;min-width:28%}
+.certif .c-sign{font:italic 500 2.2cqw var(--f-txt,system-ui);border-top:1px solid rgba(16,26,50,.3);padding-top:.5cqw;min-width:28%}
 .certif .c-sign small{display:block;font:normal 1.2cqw var(--f-txt,system-ui);color:#4A5578}
 .certif .c-mention{font-size:1.05cqw;color:#4A5578;max-width:58%;line-height:1.45;margin:0}
 .certif .c-filigrane{position:absolute;inset:0;display:grid;place-items:center;font:800 13cqw var(--f-txt,system-ui);color:rgba(240,118,111,.13);transform:rotate(-14deg);pointer-events:none;letter-spacing:.05em}
@@ -183,7 +183,7 @@
       <div><p class="c-sur">Certificat de fin de parcours · Courbe des Temps</p><h2>Anglais, en partant de la base.</h2></div>
       <p class="c-nom">${e([c.prenom, c.nom].filter(Boolean).join(' ')) || '—'}</p>
       <p class="c-txt">a suivi le parcours complet Frenglais${c.secteur ? `, version ${e(c.secteur)},` : ''} du ${dt(c.debut)} au ${dt(c.fin)}, a validé ${c.valides} modules sur 24 avec un seuil de ${FRG.config.seuilModule} % de réussite au premier essai${progression ? `, et atteste d'une ${progression}` : ''}.</p>
-      <svg class="c-courbe" viewBox="0 0 300 90" aria-hidden="true"><path d="M8 50 C70 44 110 56 160 48 S240 42 286 48" fill="none" stroke="#0E1B3D" stroke-width="3" stroke-linecap="round"/><path d="M276 40 l11 8 l-11 8" fill="none" stroke="#0E1B3D" stroke-width="3" stroke-linecap="round"/><g font-family="monospace" font-size="12" fill="#0E1B3D" text-anchor="middle"><text x="40" y="30">T-2</text><text x="110" y="30">T-1</text><text x="185" y="30">T0</text><text x="255" y="30">T+1</text></g><rect x="92" y="60" width="36" height="20" rx="5" fill="#F0766F"/><text x="110" y="74" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">-ed</text><rect x="169" y="60" width="32" height="20" rx="5" fill="#1C49A5"/><text x="185" y="74" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">-s</text></svg>
+      <svg class="c-courbe" viewBox="0 0 300 90" aria-hidden="true"><path d="M8 50 C70 44 110 56 160 48 S240 42 286 48" fill="none" stroke="#101A32" stroke-width="3" stroke-linecap="round"/><path d="M276 40 l11 8 l-11 8" fill="none" stroke="#101A32" stroke-width="3" stroke-linecap="round"/><g font-family="monospace" font-size="12" fill="#101A32" text-anchor="middle"><text x="40" y="30">T-2</text><text x="110" y="30">T-1</text><text x="185" y="30">T0</text><text x="255" y="30">T+1</text></g><rect x="92" y="60" width="36" height="20" rx="5" fill="#F0766F"/><text x="110" y="74" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">-ed</text><rect x="169" y="60" width="32" height="20" rx="5" fill="#254485"/><text x="185" y="74" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">-s</text></svg>
       <div class="c-grille">
         <div><b>${e(c.global || '—')}</b><span>Niveau global (CECRL)${c.entree ? `<br>à l'entrée : ${e(c.entree)}` : ''}</span></div>
         <div><b>${e(c.ecrit || '—')}</b><span>Compréhension et structure<br>test de sortie</span></div>
@@ -228,7 +228,7 @@
   let pastille = null;
   const majPastille = () => { const a = Object.values(PISTES).find(x => !x.paused && !x.ended); const visible = a && !document.querySelector('.note-v.joue'); 
     if (!visible){ if (pastille) pastille.hidden = true; return; }
-    if (!pastille){ pastille = document.createElement('button'); pastille.type = 'button'; pastille.className = 'nv-pastille'; pastille.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:99px;border:0;background:#1C49A5;color:#fff;font:600 13px Geist,system-ui,sans-serif;box-shadow:0 10px 30px -10px rgba(10,25,80,.6);cursor:pointer';
+    if (!pastille){ pastille = document.createElement('button'); pastille.type = 'button'; pastille.className = 'nv-pastille'; pastille.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:99px;border:0;background:#254485;color:#fff;font:600 13px Geist,system-ui,sans-serif;box-shadow:0 10px 30px -10px rgba(15,26,64,.6);cursor:pointer';
       pastille.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg><span>Audio en cours · pause</span>';
       pastille.addEventListener('click', () => { Object.values(PISTES).forEach(x => x.pause()); majPastille(); }); document.body.append(pastille); }
     pastille.hidden = false; };

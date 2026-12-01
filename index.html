@@ -7,7 +7,7 @@
 <meta name="description" content="Formations d'anglais en ligne pour particuliers et entreprises, construites sur la Courbe des Temps : deux temps, deux codes, un anglais que l'on déduit au lieu de l'apprendre par cœur.">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://frenglais.co/">
-<meta name="theme-color" content="#1C49A5">
+<meta name="theme-color" content="#254485">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Frenglais">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202612011540">
+<link rel="stylesheet" href="style.css?v=202612011700">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -151,7 +151,7 @@ else if(h.indexOf('paiement.html')===0)n='vers-paiement';else if(h.indexOf('test
       <h2 id="t-formations" class="t-form">Les formations <img src="logo-ouverture.webp" alt="Frenglais" class="t-form-logo" width="720" height="256"></h2>
     </div>
     <div class="garantie">
-      <span class="g-ico" aria-hidden="true"><svg class="g-vec" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.5 20 5.5V11c0 5-3.4 9.1-8 10.5C7.4 20.1 4 16 4 11V5.5Z" fill="#1C49A5"/><path d="M8.3 12.2 11 14.8 16 9.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="g-ico" aria-hidden="true"><svg class="g-vec" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.5 20 5.5V11c0 5-3.4 9.1-8 10.5C7.4 20.1 4 16 4 11V5.5Z" fill="#254485"/><path d="M8.3 12.2 11 14.8 16 9.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <div class="g-txt"><p class="g-titre">Un niveau gagné, au minimum.</p>
       <p class="g-sous">Rythme prévu : au moins un niveau de plus (de A2 à B1, par exemple), mesuré par un test d'entrée et un test de sortie.</p></div>
       <a class="g-lien" href="cgv.html#engagements">Détails</a>
@@ -500,7 +500,7 @@ function membre(g,pts,w0,w1,s){
   function pt(u,v){var k=Math.max(0,Math.min(P.length-1,Math.round(u/2))),p=P[k];return [p.x+p.nx*v*p.w/2,p.y+p.ny*v*p.w/2,p];}
   // silhouette + ombre portée douce
   function contour(){g.beginPath();for(var k=0;k<P.length;k++){var q=pt(P[k].u,1);k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);}for(k=P.length-1;k>=0;k--){var q2=pt(P[k].u,-1);g.lineTo(q2[0],q2[1]);}g.closePath();}
-  g.save();g.shadowColor='rgba(2,6,25,.55)';g.shadowBlur=22*s;g.shadowOffsetY=10*s;contour();g.fillStyle='#1E140E';g.fill();g.restore();
+  g.save();g.shadowColor='rgba(4,7,20,.55)';g.shadowBlur=22*s;g.shadowOffsetY=10*s;contour();g.fillStyle='#1E140E';g.fill();g.restore();
   g.save();contour();g.clip();
   // plaques d'écorce allongées, fissures qui serpentent et ne s'alignent jamais
   var ncol=Math.max(6,Math.round(w0*s/13));
@@ -620,7 +620,7 @@ var band=document.getElementById('fondateurs');if(!fd){band.hidden=true;}else{
 })();</script>
 <script src="mousse.js?v=202611201500"></script>
 <script>/* lamantin 3D chargé après la page, pour un affichage plus rapide */
-addEventListener("load",function(){var fait=0,go=function(){if(fait)return;fait=1;import("./lamantin3d.js?v=202611201500")},el=document.getElementById("lamantin");
+addEventListener("load",function(){var fait=0,go=function(){if(fait)return;fait=1;import("./lamantin3d.js?v=202612011700")},el=document.getElementById("lamantin");
 /* le moteur 3D (700 Ko) ne se charge que quand Manatee IA approche de l'écran */
 if(el&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(x){if(x.some(function(e){return e.isIntersecting})){io.disconnect();"requestIdleCallback" in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300)}},{rootMargin:"600px 0px"});io.observe(el)}else{setTimeout(go,800)}});</script>
 <script>
@@ -662,10 +662,10 @@ function caler(){var y=sc.getBoundingClientRect().bottom-c.getBoundingClientRect
 <style>/* le grand banian : fond continu du menu jusqu'au bas de la Courbe des Temps */
 .banian{display:none!important}.hero .hero-texte::before{content:none!important}
 body{position:relative}
-.fond-banian{position:absolute;left:0;right:0;top:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#173E96,#112E73)}
+.fond-banian{position:absolute;left:0;right:0;top:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#1F3B79,#182C5D)}
 .fond-banian i{position:absolute;inset:0;background:url(banian-arriere.webp?v=14) 50% 100%/cover no-repeat;opacity:.85;filter:saturate(1.05) contrast(1.06) hue-rotate(-6deg);
   -webkit-mask:linear-gradient(180deg,transparent 0,#000 14%,#000 88%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 14%,#000 88%,transparent 100%)}
-.fond-banian b{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,16,48,.3),rgba(7,16,48,.36) 40%,rgba(7,16,48,.5) 75%,rgba(7,16,48,.62))}
+.fond-banian b{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,39,.3),rgba(10,16,39,.36) 40%,rgba(10,16,39,.5) 75%,rgba(10,16,39,.62))}
 .bandeau{background:transparent!important;position:relative;z-index:1}body{background:var(--bleu)}.bandeau>*{position:relative;z-index:1}.fond-banian{z-index:0}
 #scene>*:not(.fond-scene){position:relative;z-index:1}.fond-scene{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}.fond-scene .fond-banian{position:absolute;left:0;right:0}
 </style>
@@ -676,7 +676,7 @@ function m(){if(!sc)return;   /* position naturelle de la Courbe (offsetTop d'un
   if(H===m.H&&T===m.T)return;m.H=H;m.T=T;f.style.height=H+'px';var g=fs.firstChild;g.style.height=H+'px';g.style.top=(-T)+'px';}addEventListener('load',m);addEventListener('resize',m);m();setTimeout(m,1500);})();</script>
 <style>
 /* la forêt continue derrière le banian : plus de trous bleus entre les troncs, dans des tons volontairement éteints */
-.fond-banian{background:linear-gradient(180deg,#173E96 0,#173E96 12%,#22305a 30%,#262a45 55%,#1f2236 100%)}
+.fond-banian{background:linear-gradient(180deg,#1F3B79 0,#1F3B79 12%,#232D4A 30%,#262a45 55%,#1f2236 100%)}
 .fond-banian::before{content:"";position:absolute;inset:0;background:url(banian-arriere.webp?v=14) 22% 100%/cover no-repeat,url(banian-arriere.webp?v=14) 70% 100%/auto 115% no-repeat;transform:scaleX(-1);opacity:.55;filter:brightness(.62) saturate(.6);
   -webkit-mask:linear-gradient(180deg,transparent 0,#000 14%,#000 88%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 14%,#000 88%,transparent 100%)}
 .fond-banian i{z-index:1}.fond-banian b{z-index:2}
@@ -702,7 +702,7 @@ function maj(){var passe=of.getBoundingClientRect().bottom<0;var on=passe&&!vis.
 addEventListener('scroll',maj,{passive:true});addEventListener('resize',maj);maj();})();
 </script>
 <script>(function(){try{var c=new URLSearchParams(location.search).get('parrain');if(c&&/^[A-Za-z0-9]{4,12}$/.test(c))localStorage.setItem('frg-parrain',c.toUpperCase());}catch(e){}})();</script>
-<script src="lamantin-aide.js?v=16" defer></script>
+<script src="lamantin-aide.js?v=202612011700" defer></script>
 <script>/* « Laquelle est faite pour vous ? » : un clic, la bonne carte s'éclaire */
 (function(){var z=document.getElementById('choix-offre');if(!z)return;z.addEventListener('click',function(e){var b=e.target.closest('button[data-vers]');if(!b)return;
   z.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('co-rep').textContent=b.dataset.pourquoi;

@@ -1928,5 +1928,11 @@ document.getElementById('ie-juste').addEventListener('click',async function(){if
 document.getElementById('ie-lancer').addEventListener('click',async function(){var b=this;b.disabled=true;msg.textContent='Entraînement en cours (environ deux minutes, laissez la page ouverte)…';var j=await appel({action:'entrainer'});b.disabled=false;if(j&&j.rapport){msg.textContent='Terminé : '+j.rapport.bons+' / '+j.rapport.total+'.';rendre(await appel({}));}else if(j)msg.textContent=j.erreur||'Pas de réponse.';});
 if(FRG.lire('frg-cle-tableau',''))appel({}).then(rendre);})();
 </script>
+<script>
+/* passage à un nouveau jour (ou mois) : la page se recharge d'elle-même, sauf si une saisie est en cours */
+(function(){var j=function(){return new Date().toLocaleDateString('fr-CA',{timeZone:'Europe/Paris'})},d0=j();
+function verif(){if(document.hidden||j()===d0)return;var a=document.activeElement;if(document.querySelector('.pf-in.sale')||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return;location.reload();}
+setInterval(verif,60000);document.addEventListener('visibilitychange',verif);addEventListener('focus',verif);})();
+</script>
 </body>
 </html>

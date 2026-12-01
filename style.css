@@ -1929,3 +1929,6 @@ html,body{overflow-x:clip}
 .demo .video-plus:hover,.demo .video-plus:focus-visible{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 /* Boardroom : liste complète, sans vide sous les avantages */
 .o-prive .o-liste{flex:0 0 auto}.o-prive .o-note{margin-top:auto;padding-top:14px}
+/* page Noël : étiquettes des formules en casse normale */
+.nl-o-pour,.nl-sur,.nl-bon-sur{text-transform:none!important;letter-spacing:0!important;font-family:var(--f-txt)!important}
+.nl-o-pour{font-size:14px!important;font-weight:600!important}

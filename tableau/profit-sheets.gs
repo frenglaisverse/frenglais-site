@@ -60,6 +60,7 @@ function montantLigne(V, r, c) { const N = []; for (let k = c + 1; k < V[r].leng
   const argent = k => { for (let h = 0; h < r; h++) { const t = String(V[h][k] || ''); if (/€|\$|amount|montant|pay|earn|due|eur|usd|total/i.test(t) && !/hour|heure|hrs|min/i.test(t)) return true; } return false; };
   const k = N.find(argent) ?? N[N.length - 1]; return { v: nombre(V[r][k]), r, c: k }; }
 function moisOnglet(nom) { const k = moisDe(nom); if (k) return k; const t = norm(nom); let m;
+  if ((m = t.match(/^([a-z]+) ?(\d{2}|\d{4})$/)) && MOIS[m[1]]) return cleMois(MOIS[m[1]], m[2].length === 2 ? 2000 + +m[2] : +m[2]);
   if ((m = t.match(/^(\d{1,2}) (\d{2}|\d{4})$/)) && +m[1] >= 1 && +m[1] <= 12) return cleMois(+m[1], m[2].length === 2 ? 2000 + +m[2] : +m[2]);
   if ((m = t.match(/^(\d{4}) (\d{1,2})$/)) && +m[2] >= 1 && +m[2] <= 12) return cleMois(+m[2], +m[1]);
   const w = t.split(' ').find(x => MOIS[x]); if (w) { const y = t.split(' ').find(x => /^(20)?\d{2}$/.test(x)); return cleMois(MOIS[w], y ? (y.length === 2 ? 2000 + +y : +y) : 0); } return null; }
@@ -69,9 +70,22 @@ function A1(f, r, c) { let L = ''; c++; while (c > 0) { const m = (c - 1) % 26; 
 function feuilles(ss, gid) { const L = ss.getSheets(), f = L.find(s => s.getSheetId() === gid); return f ? [f].concat(L.filter(s => s !== f)) : L; }
 
 /* ---------- cours particuliers : TOTAL × « owed <mois> », TOTAL × « PAID », TOTAL × « TOTAL OWED » ---------- */
+/* un onglet par mois (« Nov26 », « Dec26 »…) : on les lit tous, le plus récent sert pour le mois en cours,
+   et chaque onglet daté donne les chiffres de SON mois (dû du mois, total dû, total payé). Sans onglet daté : l'onglet fixé plus haut. */
 function lireCours() {
-  const ss = SpreadsheetApp.getActive();
-  for (const f of feuilles(ss, COURS_ONGLET)) {
+  const ss = SpreadsheetApp.getActive(), datees = ss.getSheets().map(f => ({ f, k: moisOnglet(f.getName()) })).filter(x => x.k).sort((a, b) => a.k < b.k ? 1 : -1);
+  const ordre = datees.map(x => x.f).concat(feuilles(ss, COURS_ONGLET).filter(f => !datees.some(x => x.f === f)));
+  let res = null; const parMois = {}, owed = {}, ou = {};
+  for (const f of ordre) { const o = lireOngletCours(f); if (!o) continue; const k = moisOnglet(f.getName());
+    if (k) { parMois[k] = { owed: o.owed[k] != null ? o.owed[k] : null, totalOwed: o.totalOwed, totalPaid: o.totalPaid, feuille: o.feuille };
+      if (o.owed[k] != null) { owed[k] = o.owed[k]; ou['owed ' + k] = o.ou['owed ' + k]; } }
+    Object.keys(o.owed).forEach(m => { if (!(m in owed)) { owed[m] = o.owed[m]; ou['owed ' + m] = o.ou['owed ' + m]; } });
+    if (!res) res = o; }
+  if (!res) return { feuille: '', owed: {}, ou: {}, noms: [], ligneNom: {}, parMois: {}, erreur: 'intitulés « TOTAL / owed » introuvables' };
+  res.owed = owed; res.ou = Object.assign({}, res.ou, ou); res.parMois = parMois; return res;
+}
+function lireOngletCours(f) {
+  {
     const V = f.getDataRange().getValues(), nom = f.getName(), out = { feuille: nom, owed: {}, ou: {}, noms: [], ligneNom: {} };
     // 1) intitulés réunis dans une seule cellule (« TOTAL -- owed nov »)
     V.forEach((L, r) => L.forEach((x, c) => { if (typeof x !== 'string' || !x.trim()) return; const t = norm(x), v = voisin(V, r, c); if (!v) return;
@@ -91,11 +105,11 @@ function lireCours() {
       if (nc >= 0) for (let r = hr + 1; r < fin; r++) { const n = String(V[r][nc] || '').trim(); if (n && nombre(n) === null && !/^(total|owed|paid|sum|somme)/i.test(n)) { out.noms.push(n); out.ligneNom[r + 1] = n; } } }
     if (Object.keys(out.owed).length || out.totalOwed != null) return out;
   }
-  return { feuille: '', owed: {}, ou: {}, noms: [], ligneNom: {}, erreur: 'intitulés « TOTAL / owed » introuvables' };
+  return null;
 }
 function donneesCours(c) { c = c || lireCours(); const E = JSON.parse(PropertiesService.getScriptProperties().getProperty('eleves') || '{}'), eleves = {};
   c.noms.forEach(n => eleves[n] = E[n] || Date.now());
-  return { owed: c.owed, totalOwed: c.totalOwed, totalPaid: c.totalPaid, ou: c.ou, eleves, feuille: c.feuille, erreur: c.erreur || '' }; }
+  return { owed: c.owed, totalOwed: c.totalOwed, totalPaid: c.totalPaid, parMois: c.parMois || {}, ou: c.ou, eleves, feuille: c.feuille, erreur: c.erreur || '' }; }
 
 /* ---------- TalkWithBarb : montant du mois (intitulé de mois + nombre à côté, ou journal daté) ---------- */
 function lireBarb() {

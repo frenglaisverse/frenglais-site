@@ -1413,9 +1413,9 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
       const taux = R.tauxNet ?? 25.8, fx = (mois === auj ? D.fx && D.fx.taux : D.fxMois[mois]) || (D.fx && D.fx.taux) || null;
       const enEur = usd => fx ? usd / fx : null;
       /* cours particuliers */
-      const H = D.archive || {}, C = D.cours || {}, cv = C.owed && C.owed[mois] != null ? C.owed[mois] : (H.cours || {})[mois] ?? null, du = C.totalOwed, pa = C.totalPaid;
+      const H = D.archive || {}, C = D.cours || {}, PM = (C.parMois || {})[mois], cv = PM && PM.owed != null ? PM.owed : C.owed && C.owed[mois] != null ? C.owed[mois] : (H.cours || {})[mois] ?? null, du = PM ? PM.totalOwed : mois === auj ? C.totalOwed : null, pa = PM ? PM.totalPaid : mois === auj ? C.totalPaid : null;
       $('pf-cours-v').textContent = eur(cv); $('pf-cours-paye').textContent = eur(pa); $('pf-cours-du').textContent = eur(du); $('pf-cours-reste').textContent = du != null && pa != null ? eur(Math.max(0, du - pa)) : '–';
-      $('pf-cours-maj').textContent = D.cours ? ilya(D.cours.recu) : 'Sheet non branché';
+      $('pf-cours-maj').textContent = D.cours ? ilya(D.cours.recu) + ((PM && PM.feuille) || C.feuille ? ' · onglet ' + ((PM && PM.feuille) || C.feuille) : '') : 'Sheet non branché';
       const muets = R.muets || [], E = Object.entries(C.eleves || {}).map(([n, t]) => [n, Math.floor((Date.now() - t) / 864e5)]).filter(([, j]) => j >= 4).sort((a, b) => b[1] - a[1]);
       $('pf-absents').innerHTML = mois === auj && E.length ? '<span class="doux">Sans cours depuis :</span>' + E.map(([n, j]) => `<span class="${muets.includes(n) ? 'muet' : ''}">${esc(n)} · ${j} j<button type="button" data-muet="${esc(n)}" title="${muets.includes(n) ? 'Réactiver le rappel Telegram' : 'Couper le rappel Telegram (pause, vacances…)'}">${muets.includes(n) ? '🔕' : '🔔'}</button></span>`).join('') : '';
       /* TalkWithBarb */

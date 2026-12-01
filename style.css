@@ -518,7 +518,7 @@ a.badge-tp:focus-visible{outline:2px solid #F0766F;outline-offset:3px;border-rad
 @media (max-width:640px){.lamantin{transform:scale(.9);transform-origin:right var(--sol,140px)}}
 /* en-tête : rien ne déborde entre 641 et 820 px ni sous 360 px */
 @media (max-width:820px){.badge-tp.haut .tp-suite{display:none}}
-@media (max-width:360px){.nav-liens{gap:4px}.nav-liens .nav-eleve span,.nav-liens .nav-devis span{font-size:11.5px;padding-inline:9px}.badge-tp.haut .tp-etoiles{width:48px}}
+@media (max-width:400px){.nav-liens{gap:4px}.nav-liens .nav-eleve span,.nav-liens .nav-devis span{font-size:11.5px;padding-inline:9px}.badge-tp.haut .tp-etoiles{width:48px}}
 @media (max-width:760px){.bandeau .nav-liens .lien-sec,.bandeau .nav-liens .sep{display:none}}
 @media (max-width:360px){.bandeau .nav-liens a{padding:0 7px;font-size:11.5px}.bandeau .nav img{height:30px}}
 /* polaroid du formateur, suspendu à la mousse, en haut à droite du hero */
@@ -1831,42 +1831,3 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.sx-b,.sx-b-moi i{animation:none}}
 .co-metier{margin:12px 0 0;font-size:14px;color:var(--doux);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.co-metier a{color:#1C49A5;font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(28,73,165,.3)}.co-metier a:hover{border-bottom-color:#1C49A5}
 @media (max-width:760px){.sx .in{padding-left:20px;padding-right:20px;box-sizing:border-box}}
-
-/* ===== sobriété : on retire les tics visuels qui font « site généré » ===== */
-/* plus d'apparition au défilement : tout est là, tout de suite */
-.rv,.rv.vu{opacity:1!important;translate:none!important;transition:none!important}
-/* surtitres : plus de capitales espacées en police machine */
-.surtitre,.o-pour,.nl-o-pour,.nl-sur,.sx-sur,.fd-lab,.nl-bon-sur,.sx-feuille-t,.o-limite,.tb-sur,.cmp-titre,.solo-eti,.pour small,.o-ruban{text-transform:none!important;letter-spacing:0!important;font-family:var(--f-txt)!important}
-.o-pour,.nl-o-pour{font-size:14px!important;font-weight:600}
-.surtitre{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;font-size:15px!important}
-.surtitre::before,.surtitre::after{display:none!important}
-.sx-sur{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;font-size:15.5px;font-weight:600;color:#F7B7AE}
-.onglet-jeu,.onglet-jeu *{font-family:var(--f-txt)!important;letter-spacing:0!important;text-shadow:none!important}
-.onglet-jeu{font-size:12.5px!important;font-weight:700}
-/* halos flous */
-.livre-halo,.flou-droite{display:none!important}
-.offres::before{content:none!important}
-.hero .hero-texte h1,.hero .hero-texte h1 *,.vg-hero strong,.sx-hero h1{text-shadow:none!important}
-/* ronds verts, petits points, pastilles décoratives */
-.hero-preuves span::before{display:none!important}
-.hero-preuves{gap:4px 22px!important}
-.fd-pastille,.o-limite>span:first-child,.sx-pt{display:none!important}
-.o-limite{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;font-weight:600}
-.o-tout-b,.o-phare .o-tout-b{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;color:inherit!important;font-size:inherit!important;border-bottom:2px solid currentColor!important}
-.noel-bandeau .cadeau-ico{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important}
-.cadeau-vec{display:inline-block;vertical-align:-6px}
-.o-etoile{margin-left:8px!important;opacity:.85!important;text-decoration:underline!important;text-underline-offset:2px;font-size:12px!important;transform:none!important}
-/* bordures à gauche */
-.pol-grand .v-cit{border-left:0!important;padding-left:0!important}
-/* fonds crème : blanc franc, filet discret */
-.sx-papier{background:#fff!important;box-shadow:0 0 0 1px #E3E7F1,0 24px 60px -34px rgba(14,27,61,.45)!important}
-.sx-fr,.sx-piege{color:#5B6785!important}
-@media (prefers-color-scheme:light){.o-prive:not(.o-phare){--fond:linear-gradient(160deg,rgba(255,255,255,.95),rgba(244,246,251,.92))!important}}
-/* trois blocs : une seule conversation, sans boîte autour du choix */
-.objections{grid-template-columns:1fr!important;max-width:680px;margin-left:auto;margin-right:auto}
-.choix-offre{border:0!important;background:none!important;padding:0!important}
-.nl-comment p{max-width:760px;margin:8px 0 34px;font-size:18px;line-height:1.6;color:var(--encre)}
-.sx-mots-t{max-width:860px;margin:0;font-size:18px;line-height:1.7;color:var(--doux)}
-/* coches : plus de vert « validé », la couleur du texte suffit */
-.rassure li::before{border-color:currentColor!important;opacity:.55}
-.rassure{gap:6px 18px}

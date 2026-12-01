@@ -1848,13 +1848,6 @@ html,body{overflow-x:clip}
 /* 15 + 2 · « Places limitées » : plus de pastille ni de point clignotant */
 .o-limite{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-size:13.5px!important}
 .o-limite>span:first-child,.fd-pastille{display:none!important}
-/* 20 · « Courbe du jour » : texte net à la place de la police pixel */
-.marque .onglet-jeu{font:700 13px/1.15 var(--f-txt)!important;letter-spacing:0!important;gap:1px!important;padding:2px 4px!important;text-shadow:0 1px 8px rgba(0,0,0,.6)!important}
-@media (max-width:1100px){.marque .onglet-jeu{font-size:12px!important}}
-@media (max-width:520px){.marque .onglet-jeu{font-size:11.5px!important;top:52px!important}}
-.marque .onglet-jeu:hover,.marque .onglet-jeu:focus-visible{transform:none!important}
-.marque .onglet-jeu .oj-jouer{display:none!important}
-.marque .onglet-jeu:hover span,.marque .onglet-jeu:focus-visible span{text-decoration:underline;text-underline-offset:3px}
 /* 10 · coches : plus de vert « validé », la couleur du texte suffit */
 .hero-preuves span::before{color:inherit!important;opacity:.7}
 .rassure li::before{border-color:currentColor!important;opacity:.6}
@@ -1883,7 +1876,6 @@ html,body{overflow-x:clip}
 /* 3 + 20 · rythme de la semaine : casse normale */
 .sem-freq{font-family:var(--f-txt)!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
 .o-etoile{transform:none!important;margin-left:8px!important;font-size:12.5px!important;text-decoration:underline!important;text-underline-offset:2px;opacity:.85!important}
-@media (max-width:520px){.marque .onglet-jeu{font-size:12.5px!important}}
 /* hero : « Formations d'anglais » ressort (demande du 1er déc.) */
 .hero .surtitre{display:block!important;overflow:visible!important;white-space:normal!important;width:auto!important;max-width:100%!important;font-size:22px!important;font-weight:700!important;letter-spacing:-.01em!important;line-height:1.3!important}
 .hero .surtitre .st-doux{font-size:.8em;font-weight:500!important;color:rgba(255,255,255,.8)!important}

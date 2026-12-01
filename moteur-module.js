@@ -122,7 +122,10 @@
 
   /* ---------- étapes ---------- */
   /* expériences intégrées (Stroop à mi-parcours et en fin de parcours, contexte, lire en blocs, mémoire en paquets, McGurk) */
-  const expEtape = (src, sur) => ecran => ecran.append(el(`<div><p class="eyebrow">${sur}</p><iframe src="${src}" title="${sur}" style="width:100%;height:620px;margin-top:6px;border:0;border-radius:18px;background:transparent" loading="lazy"></iframe></div>`));
+  /* expérience intégrée : même thème que le module, hauteur ajustée à son contenu */
+  const themeModule = () => (matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light') || document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  if (!window.__frgExpH) { window.__frgExpH = true; addEventListener('message', e => { const h = e.data && e.data.frgExpH; if (!h) return; document.querySelectorAll('iframe.exp-cadre').forEach(f => { if (f.contentWindow === e.source) f.style.height = Math.max(240, Math.min(h, 2400)) + 'px'; }); }); }
+  const expEtape = (src, sur) => ecran => ecran.append(el(`<div><p class="eyebrow">${sur}</p><iframe class="exp-cadre" src="${src}&theme=${themeModule()}" title="${sur}" style="width:100%;height:520px;margin-top:6px;border:0;background:transparent" loading="lazy"></iframe></div>`));
   const NOMS_EXP = { contexte: 'Le contexte', blocs: 'Lire en blocs', paquets: 'La mémoire en paquets', mcgurk: 'L’effet McGurk', effort: 'L’effort qui fait retenir', effort2: 'L’effort, la suite' };
   const EXP = ou => (D.exp || []).filter(x => x.ou === ou).map(x => ({ nom: 'Expérience · ' + (NOMS_EXP[x.x] || x.x), f: expEtape('experience.html?x=' + x.x + '&embed=1', 'Expérience · ' + (NOMS_EXP[x.x] || x.x)) }));
   const STROOP = D.stroop ? [{ nom: (D.stroop === 'fin' ? 'Fin de parcours' : 'Mi-parcours') + ' · Stroop', f: expEtape('stroop.html?' + (D.stroop === 'fin' ? 'fin' : 'mi') + '=1&embed=1', (D.stroop === 'fin' ? 'Fin de parcours' : 'Mi-parcours') + ' · L’expérience de Stroop') }] : [];

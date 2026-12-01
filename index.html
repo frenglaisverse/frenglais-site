@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202612011700">
+<link rel="stylesheet" href="style.css?v=202612011630">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -598,9 +598,9 @@ function x3(v){return v/3}
 function remplir(profil,formule,msg){var x=document.getElementById(profil);if(x){x.checked=true;x.dispatchEvent(new Event('change',{bubbles:true}));}
   var f=document.getElementById('f-duree');if(f){for(var o of f.options)if(o.value===formule)f.value=formule;}
   var m=document.getElementById('f-msg');if(m&&!m.value)m.value=msg;}
-var sc=document.querySelector('[data-offre="solo"]');if(sc){var nc='1',ts=sc.querySelector('.o-tarif-solo');var majs=function(){ts.innerHTML='<p class="o-prix-grand"><b>Sur devis</b><span>selon votre objectif et votre rythme</span></p>';};majs();sc.addEventListener('click',function(ev){var k=ev.target.closest('[data-k]');if(k){nc=k.dataset.k;sc.querySelectorAll('[data-k]').forEach(function(x){x.setAttribute('aria-checked',x===k)});majs();}});sc.querySelector('.o-cta').addEventListener('click',function(){var fm=document.getElementById('f-msg');if(fm&&/^Cours (particuliers|d’essai)/.test(fm.value))fm.value='';remplir('p-part','Cours particuliers','Cours d’essai de 20 min, puis cours particuliers ('+nc+' h par semaine). Mon objectif : ');var fd=document.getElementById('f-duree');if(fd)fd.dispatchEvent(new Event('change',{bubbles:true}));var fh=document.getElementById('f-heures');if(fh){fh.value=nc+' h';fh.dispatchEvent(new Event('change',{bubbles:true}));}});}
+var sc=document.querySelector('[data-offre="solo"]');if(sc){var nc='1',ts=sc.querySelector('.o-tarif-solo');var majs=function(){ts.innerHTML='<p class="o-prix-grand"><b>Sur devis</b><span>pour '+nc+' h par semaine · tarif dégressif</span></p>';};majs();sc.addEventListener('click',function(ev){var k=ev.target.closest('[data-k]');if(k){nc=k.dataset.k;sc.querySelectorAll('[data-k]').forEach(function(x){x.setAttribute('aria-checked',x===k)});majs();}});sc.querySelector('.o-cta').addEventListener('click',function(){var fm=document.getElementById('f-msg');if(fm&&/^Cours (particuliers|d’essai)/.test(fm.value))fm.value='';remplir('p-part','Cours particuliers','Cours d’essai de 20 min, puis cours particuliers ('+nc+' h par semaine). Mon objectif : ');var fd=document.getElementById('f-duree');if(fd)fd.dispatchEvent(new Event('change',{bubbles:true}));var fh=document.getElementById('f-heures');if(fh){fh.value=nc+' h';fh.dispatchEvent(new Event('change',{bubbles:true}));}});}
 /* listes repliables : 4 éléments visibles, le reste derrière le bouton + */
-function replier(c){var L=c.querySelector('.o-liste');if(!L||c.dataset.offre==='solo')return;var b=c.querySelector('.o-plus');
+function replier(c){var L=c.querySelector('.o-liste');if(!L||c.dataset.offre==='solo'||c.dataset.offre==='equipe')return;var b=c.querySelector('.o-plus');
   if(!b){b=document.createElement('button');b.type='button';b.className='o-plus';b.setAttribute('aria-expanded','false');L.after(b);
     b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');maj();});}
   function maj(){var it=[].slice.call(L.children),n=L.querySelector('.o-tout')?4:3,o=b.getAttribute('aria-expanded')==='true';

@@ -12,7 +12,7 @@
   const depart = () => minuit(Math.max(LANCEMENT, DEBUT || Date.now()));
   const sortie = n => depart() + (n <= 4 ? 0 : Math.ceil((n - 4) / 2) * 7 * JOUR);
   const MODULES_EN_LIGNE = true;   /* pages des modules publiées */
-  const PUBLIES = AP ? 32 : 4;      /* modules validés par Paul et en ligne ; les suivants affichent « Bientôt » */
+  const PUBLIES = AP ? 32 : 8;      /* modules validés par Paul et en ligne ; les suivants affichent « Bientôt » */
   const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const lire = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };

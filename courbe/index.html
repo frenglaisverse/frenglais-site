@@ -793,7 +793,7 @@ body.vice .choix button:hover:not(:disabled),body.vice .choix button:focus-visib
     if (!g || !g.fini || !g.pseudo) return;
     if (!g.moi) { el.innerHTML = `<div class="boite px gagne"><h3>SAISON ${S} TERMINEE</h3><p>Gagnant : <b>${esc(g.pseudo)}</b>. La saison ${S + 1} est lancée.</p></div>`; return; }
     if (g.reclame) { el.innerHTML = `<div class="boite px gagne"><h3>VOUS AVEZ GAGNE LA SAISON ${S}</h3><p>Demande bien reçue : votre code de réduction arrive par mail.</p></div>`; return; }
-    el.innerHTML = `<div class="boite px gagne"><h3>VOUS AVEZ GAGNE LA SAISON ${S} !</h3><p>N°1 de la saison : <b>-${C.reduction} %</b> sur une formation Frenglais. Laissez votre mail pour recevoir votre code.</p>
+    el.innerHTML = `<div class="boite px gagne"><h3>VOUS AVEZ GAGNE LA SAISON ${S} !</h3><p>N°1 de la saison : <b>-${C.reductionDe(S)} %</b> sur une formation Frenglais. Laissez votre mail pour recevoir votre code.</p>
       <form class="pseudo" id="f-mail"><input id="i-mail" type="email" required autocomplete="email" aria-label="Votre adresse mail" placeholder="vous@exemple.com" style="text-transform:none"><button class="btn" type="submit">ENVOYER</button></form><p class="note" id="n-mail"></p></div>`;
     $('f-mail').addEventListener('submit', async ev => { ev.preventDefault(); const m = $('i-mail').value.trim(), note = $('n-mail');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { note.textContent = 'Adresse invalide.'; note.className = 'note err'; return; }
@@ -809,8 +809,8 @@ body.vice .choix button:hover:not(:disabled),body.vice .choix button:focus-visib
     const el = $('gagnant'), S = C.saison(num);
     if (!el || el.dataset.pre || !C.dernierJour(num) || (num !== AUJ && !TEST) || !saison[0] || !saison[0].moi || !classement || !classement.prereclamer) return;
     el.dataset.pre = '1';
-    if (lire('courbe-pre-' + S, false)) { el.innerHTML = `<div class="boite px gagne"><h3>VOUS ETES N°1 !</h3><p>Votre mail est noté. Si personne ne vous dépasse avant minuit, votre code <b>-${C.reduction} %</b> vous sera envoyé.</p></div>`; return; }
-    el.innerHTML = `<div class="boite px gagne"><h3>VOUS ETES N°1 !</h3><p>Dernier jour de la saison ${S}. Si personne ne vous dépasse avant minuit, vous gagnez <b>-${C.reduction} %</b> sur une formation Frenglais. Laissez votre mail maintenant pour recevoir votre code.</p>
+    if (lire('courbe-pre-' + S, false)) { el.innerHTML = `<div class="boite px gagne"><h3>VOUS ETES N°1 !</h3><p>Votre mail est noté. Si personne ne vous dépasse avant minuit, votre code <b>-${C.reductionDe(S)} %</b> vous sera envoyé.</p></div>`; return; }
+    el.innerHTML = `<div class="boite px gagne"><h3>VOUS ETES N°1 !</h3><p>Dernier jour de la saison ${S}. Si personne ne vous dépasse avant minuit, vous gagnez <b>-${C.reductionDe(S)} %</b> sur une formation Frenglais. Laissez votre mail maintenant pour recevoir votre code.</p>
       <form class="pseudo" id="f-pre"><input id="i-pre" type="email" required autocomplete="email" aria-label="Votre adresse mail" placeholder="vous@exemple.com" style="text-transform:none"><button class="btn" type="submit">ENVOYER</button></form><p class="note" id="n-pre">Votre adresse ne sert qu'à cela. Si vous ne gagnez pas, elle est supprimée.</p></div>`;
     SON.fin(3); el.scrollIntoView({ block: 'nearest', behavior: calme ? 'auto' : 'smooth' });
     $('f-pre').addEventListener('submit', async ev => { ev.preventDefault(); const m = $('i-pre').value.trim(), note = $('n-pre');

@@ -29,7 +29,7 @@ for pg in pages:
     s = open(os.path.join(RACINE, pg), encoding='utf-8').read()
     for u in re.findall(r'(?:href|src)="([^"#?:]+\.(?:html|css|js|webp|png|jpg|svg|mp3|mp4|pdf|woff2))', s):
         if u.startswith('//'): continue
-        if not os.path.exists(os.path.join(RACINE, u.lstrip('/'))): problemes.append(f'{pg} : lien cassé vers {u}')
+        if not os.path.exists(os.path.join(RACINE, u.lstrip('/')) if u.startswith('/') else os.path.normpath(os.path.join(RACINE, os.path.dirname(pg), u))): problemes.append(f'{pg} : lien cassé vers {u}')
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     for nom, kw in (('téléphone', dict(viewport={'width': 375, 'height': 812}, is_mobile=True, has_touch=True)), ('ordinateur', dict(viewport={'width': 1280, 'height': 860}))):

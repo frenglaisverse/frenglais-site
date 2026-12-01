@@ -192,10 +192,10 @@ window.COURBE = {
   C.multi = function (n) { return C.viceCity(n) ? 2 : 1; };
 })(window.COURBE);
 
-/* Une saison = un mois du calendrier (saison 1 : du 11 au 30 novembre 2026). Le n°1 de la saison gagne -20 % sur une formation.
+/* Une saison = un mois du calendrier (saison 1 : du 11 au 30 novembre 2026). Le n°1 de la saison gagne -10 % sur une formation (-20 % pour la saison 1, promis à l'époque).
    Égalité : celui qui a terminé le dernier jour de la saison en premier. */
 (function (C) {
-  C.reduction = 20;
+  C.reduction = 10; C.reductionDe = function (S) { return S <= 1 ? 20 : C.reduction; };
   C.fidele = 10;   /* lot Fidèle : pour tout joueur qui atteint le seuil de jours joués dans la saison */
   C.seuilFidele = function (s) { return s === 1 ? 15 : 20; };   /* saison 1 plus courte (20 jours) */ var l = C.lancement;
   C.web3forms = '9c80d821-b9dd-4ced-b68f-da52bf63e6ad';

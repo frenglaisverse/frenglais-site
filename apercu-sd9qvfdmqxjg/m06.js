@@ -1,6 +1,6 @@
 window.MOD = {
   n: 6, arc: 1, titre: 'T-2, le passé dans le passé', exp: [{ x: 'effort2', ou: 'courbe' }],
-  objectif: 'À la fin de ce module, vous racontez deux événements passés dans le bon ordre, sans vous perdre.',
+  objectif: 'À la fin de ce module, vous saurez raconter deux événements passés dans le bon ordre, sans perdre votre interlocuteur.',
   rappel: [
     ['<em>I ___ the report. Here it is.</em>', ['have finished', 'am finishing', 'finish'], 0, 'Module 5 : le résultat est là.'],
     ['<em>She ___ when I arrived.</em>', ['was cooking', 'is cooking', 'cooks'], 0, 'Module 4 : le décor à T-1.'],
@@ -9,15 +9,15 @@ window.MOD = {
   choc: {
     visuel: 'retro',
     titre: 'Le rétroviseur dans le rétroviseur.',
-    enigme: 'Vous êtes déjà dans le passé (T-1). Comment regarder encore plus loin derrière, sans tout mélanger ?',
-    reponse: 'On se place à T-1 et on regarde dans le rétroviseur : <b>had + -en</b>. <em>When I arrived, the client had left.</em> Le ciment du module 5 était déjà sec quand vous êtes arrivé.'
+    enigme: 'Vous racontez déjà quelque chose au passé (T-1). Comment parler de ce qui s\'était passé encore avant, sans tout mélanger ?',
+    reponse: 'On se place à T-1 et on jette un œil dans le rétroviseur : <b>had + -en</b>. <em>When I arrived, the client had left.</em> Pour reprendre l\'image du module 5, le ciment était déjà sec quand vous êtes arrivé.'
   },
   cartes: [
     ['T-2 = avant T-1', 'Quand on raconte au passé, had + -en marque ce qui s\'est passé encore avant.', '<em>When I arrived, the meeting <b>had started</b>.</em>'],
-    ['HAD = have + -ed', 'C\'est la même brique que le module 5, reculée d\'un cran : have devient had, pour tout le monde.', '<em>I had · she had · they had + finished</em>'],
-    ['Deux actions, un ordre', 'La plus ancienne prend had + -en, la plus récente prend -ed.', '<em>She <b>had sent</b> the email before I <b>called</b>.</em>'],
-    ['Les mots qui aident', 'When, before, after, already, by the time : ils montrent l\'ordre.', '<em>By the time we arrived, the shop had closed.</em>'],
-    ['Pas toujours obligatoire', 'Si before ou after rend l\'ordre évident, -ed suffit souvent. Had + -en sert quand il faut être clair.', '<em>After he left, I closed the office. (clair sans had)</em>']
+    ['HAD = have + -ed', 'C\'est la brique du module 5, reculée d\'un cran : have devient had, quel que soit le sujet.', '<em>I had · she had · they had + finished</em>'],
+    ['Deux actions, un ordre', 'Quand deux actions se suivent, la plus ancienne prend had + -en et la plus récente prend -ed.', '<em>She <b>had sent</b> the email before I <b>called</b>.</em>'],
+    ['Les mots qui aident', 'When, before, after, already et by the time aident à montrer l\'ordre.', '<em>By the time we arrived, the shop had closed.</em>'],
+    ['Pas toujours obligatoire', 'Quand before ou after rendent l\'ordre évident, -ed suffit souvent. Had + -en devient utile dès qu\'il faut lever le doute.', '<em>After he left, I closed the office. (clair sans had)</em>']
   ],
   controle: [
     ['<em>When I got to the station, the train ___.</em>', ['left', 'had left', 'has left'], 1, 'Carte 3 : le train est parti avant que j\'arrive.'],
@@ -25,7 +25,7 @@ window.MOD = {
     ['Dans <em>She had called before I arrived</em>, quelle action vient en premier ?', ['L\'appel', 'Mon arrivée', 'En même temps'], 0, 'Carte 3 : had + -en = la plus ancienne.']
   ],
   vitre: {
-    type: 'choix', titre: 'Laquelle vient en premier ?', consigne: 'Choisissez la forme juste : la plus ancienne action prend had + -en.',
+    type: 'choix', titre: 'Laquelle vient en premier ?', consigne: 'Choisissez la bonne forme. L\'action la plus ancienne prend had + -en.',
     items: [
       { avant: 'When the guest came down, the taxi', options: ['had already left', 'already leaves'], bon: 0, apres: '.', code: 'have + -ed + -en', note: 'Le taxi est parti avant.' },
       { avant: 'I', options: ['had never seen', 'never see'], bon: 0, apres: 'snow before I moved to Canada.', code: 'have + -ed + -en', note: 'Avant le déménagement.' },
@@ -35,7 +35,7 @@ window.MOD = {
     ]
   },
   ecoute: {
-    intro: 'Eric raconte à un collègue, par message vocal, une journée où tout s\'est enchaîné.',
+    intro: 'Eric raconte à un collègue, dans un message vocal, une journée où tout s\'est enchaîné.',
     lignes: [
       ['Eric', "Hey Jon, it's Eric. Monday {was|be + -ed} crazy. When I {arrived|-ed}, the boss {had already called|have + -ed + -en} twice."],
       ['Eric', "Why? A client {had cancelled|have + -ed + -en} his booking during the night, and nobody {had seen|have + -ed + -en} the message."],
@@ -49,10 +49,10 @@ window.MOD = {
       ['Comment l\'histoire se termine ?', ['Le client revient', 'Le client part', 'Le patron se fâche'], 0]
     ]
   },
-  mecanisme: ["Pourquoi le plus-que-parfait vous échappe", "À l'oral, le français l'évite : on raconte dans l'ordre, et tout passe. Dès qu'on raconte dans le désordre, l'anglais a besoin de had pour remettre les événements en place. Sans lui, l'auditeur ne sait plus ce qui est arrivé d'abord.", "<em>When I arrived, the client left. (il part à mon arrivée) · … had left. (il était déjà parti)</em>"],
-  franc: "Le plus-que-parfait a mauvaise réputation : un temps « compliqué », réservé aux bons élèves. C'est la même brique qu'au module 5, reculée d'un cran. Si vous avez compris have + -en, vous avez déjà compris had + -en.",
+  mecanisme: ["Pourquoi le plus-que-parfait vous échappe", "À l'oral, le français s'en passe volontiers : on raconte dans l'ordre et tout le monde suit. L'anglais, dès qu'on raconte dans le désordre, a besoin de had pour remettre les événements à leur place, sinon l'auditeur ne sait plus ce qui est arrivé en premier.", "<em>When I arrived, the client left. (il part à mon arrivée) · … had left. (il était déjà parti)</em>"],
+  franc: "Le plus-que-parfait traîne une réputation de temps « compliqué », réservé aux bons élèves. Il s'agit pourtant de la brique du module 5, simplement reculée d'un cran. Si vous avez compris have + -en, vous avez déjà compris had + -en.",
   placer: [["When I arrived, the meeting had started.", "T-2", "have + -ed + -en", "Had + -en : avant un autre passé."], ["He has lost his keys.", "T-1", "have + -s + -en", "Has + -en : T-1, tourné vers maintenant."], ["I work from home on Fridays.", "T0", "-s invisible", "Une habitude : T0."]],
-  catch: ["Pas de T-2 sans T-1", "Had + -en n'a de sens que s'il y a un autre passé pour repère. Seul, c'est -ed.", "<em><s>I had visited Rome.</s> (seul) → I visited Rome.</em>"],
+  catch: ["Pas de T-2 sans T-1", "Had + -en n'a de sens que s'il existe un autre moment passé pour lui servir de repère. Sans ce repère, on reste à -ed.", "<em><s>I had visited Rome.</s> (seul) → I visited Rome.</em>"],
   machine: {"sujets": ["I", "She", "They"], "verbe": ["call", "calls", "called", "called", "calling"], "comp": {"pro": "the client", "hotel": "the guest", "luxe": "the client", "tour": "the group", "immo": "the buyer"}, "frc": {"pro": "le client", "hotel": "le client", "luxe": "la cliente", "tour": "le groupe", "immo": "l'acheteur"}, "cibles": [{"fr": "Elle avait appelé {c}. (avant la réunion)", "etat": {"sujet": "She", "t": "ed", "have": true}, "ok": "Had + -en : un passé avant un autre passé."}, {"fr": "J'avais appelé {c}. (avant votre arrivée)", "etat": {"sujet": "I", "t": "ed", "have": true}, "ok": "Had : have + -ed."}, {"fr": "Ils n'avaient pas appelé {c}.", "etat": {"sujet": "They", "t": "ed", "have": true, "forme": "neg"}}, {"fr": "Elle a appelé {c}. (c'est fait)", "etat": {"sujet": "She", "have": true}, "ok": "On remonte d'un cran : has.", "indice": "Un résultat, maintenant."}, {"fr": "Elle a appelé {c} hier.", "etat": {"sujet": "She", "t": "ed"}, "ok": "Une date : -ed. Vous avez parcouru toute la ligne."}]},
   code: [
     {"t": "traduire", "fr": "Quand je suis arrivé, le client était déjà parti.", "bon": ["When I arrived, the client had already left", "When I arrived the client had already left", "When I arrived, the customer had already left", "When I arrived the customer had already left"], "code": "have + -ed + -en", "faux": ["have + -s + -en", "-ed"], "ok": "Il est parti avant que vous arriviez : T-2.", "indice": "Qu'est-ce qui s'est passé en premier ?"},
@@ -67,7 +67,7 @@ window.MOD = {
   ],
   version: {
     titre: 'Une journée où tout s\'est enchaîné.', min: 4,
-    consigne: 'En 4 à 6 phrases, racontez une journée de travail compliquée. Utilisez au moins deux fois had + -en pour ce qui s\'était passé avant.',
+    consigne: 'En 4 à 6 phrases, racontez une journée de travail compliquée, avec au moins deux had + -en pour ce qui s\'était passé avant.',
     exemple: 'Last Friday was difficult. When I arrived, my colleague had already left. The client had changed the date of the event. I called him and we found a solution.',
     relance: 'Tell me : une journée où tout s\'est enchaîné. Je check vos had + -en.'
   },
@@ -75,8 +75,8 @@ window.MOD = {
     role: 'un collègue qui veut tout savoir',
     questions: ['Hey {prenom}, I heard something happened last week. What happened?', 'What had happened before you arrived?', 'Had anyone warned you?', 'What did you do then?', 'How did it end?']
   },
-  fluidite: 'Racontez une anecdote de travail en commençant par la fin, puis remontez le temps : 90 secondes, puis 60, puis 45.',
-  retenir: '<b>had + -en</b> regarde depuis T-1 vers T-2 : c\'est la même brique que have + -en, reculée d\'un cran.',
+  fluidite: 'Racontez une anecdote de travail en commençant par la fin, puis remontez le fil. Une première fois en 90 secondes, puis en 60, puis en 45.',
+  retenir: '<b>had + -en</b> regarde depuis T-1 vers T-2. C\'est la brique have + -en, reculée d\'un cran.',
   suite: 'Module 7 · T+1, l\'éléphant dans la pièce'
 };
 
@@ -85,9 +85,9 @@ window.MOD = {
   [ 'Le taxi est parti avant ou après que le client descende ?', 'Jamais vu la neige… avant quel moment ?', 'Qu\'est-ce qui vient en premier : le travail ou la fatigue ?', 'D\'abord la signature, ensuite la fête.', 'By the time : à ce moment-là, c\'était déjà fait.' ].forEach((a, i) => { if (M.vitre.items[i]) M.vitre.items[i].aide = a; });
   [ 'Le train est parti avant que j\'arrive.', 'Have, reculé d\'un cran à T-1.', 'Had + -en marque l\'action la plus ancienne.' ].forEach((a, i) => { if (M.controle[i]) M.controle[i][4] = a; });
   M.nuances = [
-    ['Had had : pas une faute', 'Had had existe : had (T-2) + had (have + -en). Ça sonne étrange, mais c\'est juste.', '<em>She <b>had had</b> a long day before the meeting.</em>'],
+    ['Had had : pas une faute', 'Had had existe bel et bien : had pour T-2, puis had, la forme en -en de have. Ça sonne étrange, mais c\'est parfaitement correct.', '<em>She <b>had had</b> a long day before the meeting.</em>'],
     ['Had been + -ing : la durée avant un autre passé', 'Pour une activité qui durait jusqu\'à un moment du passé, on pose be + -ing sur had + -en.', '<em>I <b>had been waiting</b> for an hour when the bus arrived.</em>'],
-    ['When change le sens', 'When I arrived, she left : elle part à mon arrivée. When I arrived, she had left : elle était déjà partie. Un seul mot, deux films différents.', '<em>When I arrived, she <b>left</b>. ≠ When I arrived, she <b>had left</b>.</em>'],
+    ['When change le sens', 'When I arrived, she left : elle part au moment où j\'arrive. When I arrived, she had left : elle était déjà partie. Il suffit d\'un mot pour changer toute la scène.', '<em>When I arrived, she <b>left</b>. ≠ When I arrived, she <b>had left</b>.</em>'],
     ['Le regret en T-2', 'Pour dire ce qu\'on aurait aimé, l\'anglais recule d\'un cran : I wish + had + -en.', '<em>I wish I <b>had</b> known. (j\'aurais aimé savoir)</em>'],
     ['Au discours rapporté', 'Quand on rapporte ce que quelqu\'un a dit, son T-1 recule souvent en T-2.', '<em>« I lost my keys. » → She said she <b>had lost</b> her keys.</em>']
   ];

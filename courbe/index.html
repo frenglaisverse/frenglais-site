@@ -17,7 +17,7 @@
 <link rel="preload" href="../fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Press Start 2P";src:url("../fonts/press-start-2p.woff2") format("woff2");font-display:swap}@font-face{font-family:"VT323";src:url("../fonts/vt323.woff2") format("woff2");font-display:swap}</style>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="donnees.js?v=202612011430"></script>
+<script src="donnees.js?v=202612011710"></script>
 </head>
 <body>
 <style>
@@ -581,7 +581,7 @@ body.vice .choix button:hover:not(:disabled),body.vice .choix button:focus-visib
     if (fait) { $('fr').textContent = fr; poserZone(zone); poserCode(zone, code); $('hud-score').textContent = pad(fait.s, 4); if (!fait.bonus) { niveauBonus(fait); return; } fin(fait, true); return; }
     $('hud-score').textContent = '0000'; $('fr').textContent = '';
     $('jeu').innerHTML = `<div class="titre-ecran">
-      <p class="regle"><b>TRADUISEZ LA PHRASE EN ANGLAIS.</b><br>PLACEZ-LA SUR LA COURBE.<br>PUIS LE MOT MYSTERE.<br>CHAQUE MOIS : LE N°1 GAGNE -${C.reduction} %.<br>${C.saison(AUJ) === 1 ? 'JOUEZ ' + C.seuilFidele(1) + ' JOURS' : C.seuilFidele(C.saison(AUJ)) + ' JOURS D\'AFFILEE'} : UN CADEAU A OUVRIR.</p>
+      <p class="regle"><b>TRADUISEZ LA PHRASE EN ANGLAIS.</b><br>PLACEZ-LA SUR LA COURBE.<br>PUIS LE MOT MYSTERE.<br>${C.saison(AUJ) === 1 ? 'JOUEZ ' + C.seuilFidele(1) + ' JOURS' : C.seuilFidele(C.saison(AUJ)) + ' JOURS D\'AFFILEE'} : UN CADEAU A OUVRIR, -${C.fidele} % SUR UNE FORMATION.</p>
       <form class="pseudo nom-avant" id="f-nom"><label for="i-nom">VOTRE PSEUDO</label><input id="i-nom" maxlength="14" autocomplete="nickname" placeholder="3 A 14 LETTRES" value="${esc(lire('courbe-pseudo', ''))}"${lire('courbe-pseudo', '') ? ' readonly' : ''}></form>
       <p class="note" id="n-nom">${lire('courbe-pseudo', '') ? 'Votre pseudo est définitif : vous gardez le même nom à chaque partie.' : 'Choisissez bien : votre pseudo sera définitif.'}</p>
       <button type="button" class="start px" id="start"><span class="cl">▶</span> APPUYEZ SUR START</button><div id="gagnant-titre" style="width:100%;text-align:left"></div></div>`;
@@ -736,7 +736,7 @@ body.vice .choix button:hover:not(:disabled),body.vice .choix button:focus-visib
       <div class="verdict">${vc ? '<p class="vc">★ VICE CITY · POINTS ×2 ★</p>' : ''}<h2>${titres[n]}</h2><div class="score">SCORE<b id="score-fin">${deja ? pad(r.s, 4) : '0000'}</b></div></div>
       <div class="boite px explication enigme-fin"><span class="ico-q ${b.ok ? 'ok' : 'ko'}" aria-hidden="true">${b.ok ? '✔' : '✖'}</span><div><p class="reperes">MOT MYSTERE${b.ok ? ' · +' + b.pts : ''}<span class="sr">${b.ok ? ' : trouvé' : ' : non trouvé'}</span></p><p class="juste">${esc(M.a)}</p><p>${esc(M.f)}</p><p class="source">D'après le Courrier des Amériques : <a href="${C.S[M.s][1]}" target="_blank" rel="noopener">${esc(C.S[M.s][0])} ↗</a></p></div></div>
       <div id="gagnant"></div>
-      <div class="boite px" id="bloc-top"><h3>TOP 3</h3><p class="lot">SAISON ${C.saison(num)} · JOUR ${C.jourSaison(num)}/${C.longueur(C.saison(num))}<br>LE N°1 DE LA SAISON GAGNE <b>-${C.reduction} %</b> SUR UNE FORMATION.<br>${C.saison(num) === 1 ? C.seuilFidele(1) + ' JOURS JOUES' : C.seuilFidele(C.saison(num)) + ' JOURS D\'AFFILEE 🔥'} : <b>UN CADEAU</b>.</p><div id="zone-top"><p class="note">Chargement…</p></div></div>
+      <div class="boite px" id="bloc-top"><h3>TOP 3</h3><p class="lot">SAISON ${C.saison(num)} · JOUR ${C.jourSaison(num)}/${C.longueur(C.saison(num))}<br>${C.reductionDe(C.saison(num)) ? 'LE N°1 DE LA SAISON GAGNE <b>-' + C.reductionDe(C.saison(num)) + ' %</b> SUR UNE FORMATION.<br>' : ''}${C.saison(num) === 1 ? C.seuilFidele(1) + ' JOURS JOUES' : C.seuilFidele(C.saison(num)) + ' JOURS D\'AFFILEE 🔥'} : <b>UN CADEAU</b>.</p><div id="zone-top"><p class="note">Chargement…</p></div></div>
       ${(() => { const i = serieInfo(), sauve = i.jokers.includes(AUJ - 1);
         return `<div class="boite px flamme-fin"><p class="flamme-grande f${niveauFlamme(s)}" aria-hidden="true">🔥</p><h3>SERIE : ${s} JOUR${s > 1 ? 'S' : ''}</h3>
         <p>${sauve ? '🃏 VOTRE JOKER A SAUVÉ VOTRE SÉRIE HIER.' : i.jokerDispo ? '🃏 JOKER DE LA SEMAINE DISPONIBLE : UN JOUR MANQUÉ NE CASSERA PAS VOTRE SÉRIE.' : 'JOKER DÉJÀ UTILISÉ CETTE SEMAINE : NE MANQUEZ PAS DEMAIN.'}</p>
@@ -793,13 +793,14 @@ body.vice .choix button:hover:not(:disabled),body.vice .choix button:focus-visib
     if (!g || !g.fini || !g.pseudo) return;
     if (!g.moi) { el.innerHTML = `<div class="boite px gagne"><h3>SAISON ${S} TERMINEE</h3><p>Gagnant : <b>${esc(g.pseudo)}</b>. La saison ${S + 1} est lancée.</p></div>`; return; }
     if (g.reclame) { el.innerHTML = `<div class="boite px gagne"><h3>VOUS AVEZ GAGNE LA SAISON ${S}</h3><p>Demande bien reçue : votre code de réduction arrive par mail.</p></div>`; return; }
+    if (!C.reductionDe(S)) { el.innerHTML = `<div class="boite px gagne"><h3>N°1 DE LA SAISON ${S} !</h3><p>Bravo : vous terminez en tête du classement. La saison ${S + 1} est lancée.</p></div>`; return; }
     el.innerHTML = `<div class="boite px gagne"><h3>VOUS AVEZ GAGNE LA SAISON ${S} !</h3><p>N°1 de la saison : <b>-${C.reductionDe(S)} %</b> sur une formation Frenglais. Laissez votre mail pour recevoir votre code.</p>
       <form class="pseudo" id="f-mail"><input id="i-mail" type="email" required autocomplete="email" aria-label="Votre adresse mail" placeholder="vous@exemple.com" style="text-transform:none"><button class="btn" type="submit">ENVOYER</button></form><p class="note" id="n-mail"></p></div>`;
     $('f-mail').addEventListener('submit', async ev => { ev.preventDefault(); const m = $('i-mail').value.trim(), note = $('n-mail');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { note.textContent = 'Adresse invalide.'; note.className = 'note err'; return; }
       note.textContent = 'Envoi…'; note.className = 'note';
       try { await classement.reclamer(S, m);
-        try { await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ access_key: C.web3forms, subject: 'Courbe du jour · gagnant de la saison ' + S, from_name: 'Courbe du jour', email: m, message: 'Gagnant de la saison ' + S + ' : ' + g.pseudo + '\nMail : ' + m + '\nRéduction : -' + C.reduction + ' %' }) }); } catch (e) {}
+        try { await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ access_key: C.web3forms, subject: 'Courbe du jour · gagnant de la saison ' + S, from_name: 'Courbe du jour', email: m, message: 'Gagnant de la saison ' + S + ' : ' + g.pseudo + '\nMail : ' + m + '\nRéduction : -' + C.reductionDe(S) + ' %' }) }); } catch (e) {}
         $('f-mail').remove(); note.textContent = 'Reçu ! Votre code de réduction arrive par mail.'; SON.fin(3); compter('gagnant'); }
       catch (e) { note.textContent = 'Envoi impossible : ' + (e.message || 'réessayez plus tard') + '.'; note.className = 'note err'; } });
   }
@@ -807,7 +808,7 @@ body.vice .choix button:hover:not(:disabled),body.vice .choix button:focus-visib
   /* dernier jour de la saison : le joueur en tête est prévenu et peut laisser son mail tout de suite */
   function alerteDernierJour(saison){
     const el = $('gagnant'), S = C.saison(num);
-    if (!el || el.dataset.pre || !C.dernierJour(num) || (num !== AUJ && !TEST) || !saison[0] || !saison[0].moi || !classement || !classement.prereclamer) return;
+    if (!el || el.dataset.pre || !C.reductionDe(S) || !C.dernierJour(num) || (num !== AUJ && !TEST) || !saison[0] || !saison[0].moi || !classement || !classement.prereclamer) return;
     el.dataset.pre = '1';
     if (lire('courbe-pre-' + S, false)) { el.innerHTML = `<div class="boite px gagne"><h3>VOUS ETES N°1 !</h3><p>Votre mail est noté. Si personne ne vous dépasse avant minuit, votre code <b>-${C.reductionDe(S)} %</b> vous sera envoyé.</p></div>`; return; }
     el.innerHTML = `<div class="boite px gagne"><h3>VOUS ETES N°1 !</h3><p>Dernier jour de la saison ${S}. Si personne ne vous dépasse avant minuit, vous gagnez <b>-${C.reductionDe(S)} %</b> sur une formation Frenglais. Laissez votre mail maintenant pour recevoir votre code.</p>

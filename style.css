@@ -1932,3 +1932,6 @@ html,body{overflow-x:clip}
 /* page Noël : étiquettes des formules en casse normale */
 .nl-o-pour,.nl-sur,.nl-bon-sur{text-transform:none!important;letter-spacing:0!important;font-family:var(--f-txt)!important}
 .nl-o-pour{font-size:14px!important;font-weight:600!important}
+/* carte de Paul : « Frenglais » et « Fondateur » en casse normale */
+:is(.polaroid,.pol-grand) .pol-marque,:is(.polaroid,.pol-grand) .pol-role{text-transform:none!important;letter-spacing:0!important;font-family:var(--f-txt)!important;font-weight:500!important}
+:is(.polaroid,.pol-grand) .pol-marque{font-size:4.2cqi!important}

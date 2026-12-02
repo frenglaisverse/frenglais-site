@@ -1935,3 +1935,7 @@ html,body{overflow-x:clip}
 /* carte de Paul : « Frenglais » et « Fondateur » en casse normale */
 :is(.polaroid,.pol-grand) .pol-marque,:is(.polaroid,.pol-grand) .pol-role{text-transform:none!important;letter-spacing:0!important;font-family:var(--f-txt)!important;font-weight:500!important}
 :is(.polaroid,.pol-grand) .pol-marque{font-size:4.2cqi!important}
+/* bandeau Noël : « Offrez Frenglais », avec le logo en blanc */
+.noel-bandeau .nb-marque{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.noel-bandeau .nb-logo{height:34px;width:auto;filter:brightness(0) invert(1);margin:-6px 0 -4px}
+@media (max-width:520px){.noel-bandeau .nb-logo{height:30px}}

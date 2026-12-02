@@ -74,7 +74,7 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
 .tn-fac .mention{color:#6B7590;font-size:11.5px;margin-top:10px}
 .tn-vide{color:#9AA3BA;font-style:italic}
 .tn-sticky{position:sticky;top:90px;display:grid;gap:14px}
-.tn-securite{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--doux)}
+.tn-securite{display:block;font-size:13.5px;line-height:1.5;color:var(--doux);margin:14px 0 0}
 .tn-test{background:#FFF4D6;color:#6B4E00;border:1px solid #F0D58A;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:16px}
 .tn-ferme{text-align:center;padding:40px 22px}
 [hidden]{display:none!important}
@@ -172,7 +172,7 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
     <table><tr><td id="f-ligne"></td><td id="f-montant"></td></tr><tr class="tot"><td>Total</td><td id="f-total"></td></tr></table>
     <p class="mention" id="f-mention"></p>
   </div>
-  <p class="tn-securite">Une question avant de payer ? <a href="index.html#devis">Écrivez-nous</a> : contact@frenglais.co.</p>
+  <p class="tn-securite">Une question avant de payer ? Écrivez-nous à <a href="mailto:contact@frenglais.co">contact@frenglais.co</a>, Paul vous répond lui-même.</p>
 </aside>
 </div>
 </main>
@@ -220,7 +220,7 @@ function maj(){
   var lib=(K?'Bon cadeau · ':'')+F.nom+(T.edition==='fondateurs'?' · édition Fondateurs':'')+(K?' — bon valable 12 mois, accès à vie dès l’activation':' — formation en ligne, accès immédiat et à vie');
   $('f-ligne').textContent=lib+(m==='3x'?' (1re mensualité sur 3)':'');
   $('f-montant').textContent=euro(m==='3x'?F.echeances[0]:F.montant);$('f-total').textContent=euro(m==='3x'?F.echeances[0]:F.montant);
-  $('f-mention').textContent=T.tva+(m==='3x'?' Une facture est émise à chaque mensualité ('+F.echeances.map(euro).join(' + ')+').':'');
+  $('f-mention').textContent=(T.tva||'TVA non applicable, art. 293 B du CGI.')+(m==='3x'?' Une facture est émise à chaque mensualité ('+F.echeances.map(euro).join(' + ')+').':'');
   $('tn-recap').innerHTML=(K?'<tr><td>Bon cadeau pour</td><td>'+esc(val('kdo-pour')||'…')+(val('kdo-de')?' · de la part de '+esc(val('kdo-de')):'')+'</td></tr>':'')+'<tr><td>Formule</td><td>'+esc(F.nom)+(T.edition==='fondateurs'?' · édition Fondateurs':'')+'</td></tr>'+
     '<tr><td>Prix</td><td>'+euro(F.montant)+(F.montant<F.public?' (au lieu de '+euro(F.public)+')':'')+'</td></tr>'+
     '<tr><td>Règlement</td><td>'+(m==='3x'?F.echeances.map(function(x,i){return euro(x)+(i?' le '+dateDans(i):' aujourd’hui')}).join(', '):'en une fois, aujourd’hui')+'</td></tr>'+
@@ -288,5 +288,6 @@ charger();
 <nav aria-label="Liens légaux"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a><a href="espace-eleve.html">Espace élève</a><a href="index.html#devis">Contact</a><a href="cadeau.html">Bon cadeau</a></nav></div></footer>
 <script>if(/[?&]essai=1/.test(location.search)){var d=document.createElement('div');d.textContent='Achat test à 1 € (visible uniquement avec ta clé admin) : choisis le paiement en une fois.';d.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:#B22234;color:#fff;font:600 13px system-ui;padding:9px 14px;border-radius:10px';document.body.appendChild(d);}</script>
 <script src="lamantin-aide.js?v=202612011700" defer></script>
+<script src="typo.js?v=2" defer></script>
 </body>
 </html>

@@ -68,7 +68,7 @@ body{background:var(--brume);color:var(--encre);font-family:var(--f-txt);font-si
 .sortie.plein{background:var(--bleu);color:#fff}
 .sortie.lien{border:0;padding:0 6px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:520px){.nav-intro{width:100%}.nav-intro>*{flex:1;text-align:center;justify-content:center;padding-inline:8px;font-size:13px}}
-.bandeau .mod{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.bandeau .mod{font-family:var(--f-txt,inherit);font-size:14px;font-weight:600;letter-spacing:0;opacity:.85}
 main{max-width:880px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
 .rail{display:flex;flex-direction:column;gap:8px}
 .rail .meta{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:13px;color:var(--doux);gap:12px;flex-wrap:wrap}
@@ -1274,5 +1274,6 @@ if(!window.claude||!window.claude.use) installer('eleve');
 })();
 </script>
 
+<script src="typo.js?v=2" defer></script>
 </body>
 </html>

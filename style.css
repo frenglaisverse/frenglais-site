@@ -1939,3 +1939,56 @@ html,body{overflow-x:clip}
 .noel-bandeau .nb-marque{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .noel-bandeau .nb-logo{height:34px;width:auto;filter:brightness(0) invert(1);margin:-6px 0 -4px}
 @media (max-width:520px){.noel-bandeau .nb-logo{height:30px}}
+/* page « Comparer les formules » : les trois formules côte à côte, y compris sur téléphone */
+.cmp3-page{padding-top:clamp(28px,5vw,56px);padding-bottom:56px}
+.cmp3-page h1{margin:4px 0 10px;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em}
+.cmp3-sur{margin:0;font-weight:600;color:var(--corail,#F0766F)}
+.cmp3-intro{margin:0 0 26px;max-width:62ch;color:var(--doux);font-size:17px}
+.cmp3{border-radius:22px;background:var(--carte);border:1px solid var(--trait);overflow:clip}
+.cmp3 .c3-tete,.cmp3 .c3-ligne{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));align-items:stretch}
+.cmp3 .c3-tete{position:sticky;top:0;z-index:2;background:var(--carte);border-bottom:1px solid var(--trait)}
+.cmp3 .c3-col{padding:20px 14px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cmp3 .c3-col h2{margin:0;font-size:clamp(18px,2.2vw,24px);line-height:1.1}
+.cmp3 .c3-pour{margin:0;font-size:13px;font-weight:600;color:var(--doux)}
+.cmp3 .c3-prix{margin:2px 0 6px;display:flex;flex-direction:column;gap:2px}
+.cmp3 .c3-prix b{font-size:clamp(18px,2.4vw,26px);color:var(--encre)}
+.cmp3 .c3-prix s{font-size:.6em;font-weight:500;color:var(--doux);margin-left:4px}
+.cmp3 .c3-prix span{font-size:13px;color:var(--doux)}
+.cmp3 .c3-cta{margin-top:auto;padding:10px 18px;font-size:14.5px;min-height:44px}
+.cmp3 .c3-phare{background:color-mix(in srgb,var(--bleu,#1C49A5) 9%,transparent)}
+.cmp3 .c3-ligne{border-top:1px solid var(--trait)}
+.cmp3 .c3-ligne:first-of-type{border-top:0}
+.cmp3 .c3-lab{margin:0;padding:14px 18px;color:var(--encre);font-size:15px;align-self:center}
+.cmp3 .c3-ligne>span{padding:14px 10px;text-align:center;color:var(--doux);font-size:14.5px;display:flex;align-items:center;justify-content:center}
+.cmp3 .c3-plus{color:var(--encre)!important;font-weight:600}
+.cmp3 .c3-oui{color:#2E9E6A!important;font-weight:700;font-size:17px!important}
+.cmp3 .c3-non{opacity:.6}
+.cmp3-commun{margin-top:26px}
+.cmp3-commun h2{font-size:20px;margin:0 0 8px}
+.cmp3-commun ul{margin:0 0 16px;padding-left:20px;columns:2;column-gap:32px;color:var(--encre)}
+.cmp3-commun li{margin:0 0 6px;break-inside:avoid}
+.cmp3-commun p{color:var(--doux)}
+@media (max-width:720px){
+  .cmp3 .c3-tete,.cmp3 .c3-ligne{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cmp3 .c3-vide{display:none}
+  .cmp3 .c3-lab{grid-column:1/-1;padding:12px 14px 0;font-size:13.5px;font-weight:600;color:var(--doux);text-align:center}
+  .cmp3 .c3-ligne>span{padding:6px 6px 12px;font-size:13px}
+  .cmp3 .c3-col{padding:14px 6px 14px}
+  .cmp3 .c3-cta{padding:8px 10px;font-size:13px}
+  .cmp3-commun ul{columns:1}
+}
+/* hero : le paiement en 3 fois ressort, sur sa propre ligne, couleur chaude */
+.hero-preuves .hp-3x{flex-basis:100%;display:inline-flex;align-items:center;gap:8px;margin-top:4px;color:#FFD27A;text-decoration:none;font-size:17px}
+.hero-preuves .hp-3x::before{display:none!important}
+.hero-preuves .hp-3x b{font-weight:700}
+.hero-preuves .hp-3x .hp-3x-m{font-weight:500;color:rgba(255,236,190,.92)}
+.hero-preuves .hp-3x:hover b{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:520px){.hero-preuves .hp-3x{font-size:15px}}
+.cmp3 .c3-cta{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--bleu,#1C49A5);color:#fff!important;font-weight:600;text-decoration:none;border:0}
+.cmp3 .c3-phare .c3-cta{background:var(--corail,#E0685F)}
+.cmp3 .c3-cta:hover{filter:brightness(1.08)}
+.hero-preuves .hp-3x b{color:#FFD27A!important}
+.hero-preuves .hp-3x .hp-3x-m{font-style:normal}
+.hero-preuves .hp-3x{display:block!important;flex-basis:100%;line-height:1.4}
+.hero-preuves .hp-3x svg{display:inline-block;vertical-align:-4px;margin-right:7px}
+.hero-preuves .hp-3x b,.hero-preuves .hp-3x .hp-3x-m{display:inline!important}

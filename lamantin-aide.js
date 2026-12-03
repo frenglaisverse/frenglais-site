@@ -31,6 +31,7 @@
     '.la-m.p{opacity:.65}.la-m.p i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#fff;animation:laP 1s infinite}.la-m.p i:nth-child(2){animation-delay:.15s}.la-m.p i:nth-child(3){animation-delay:.3s}' +
     '@keyframes laP{0%,100%{opacity:.25}50%{opacity:1}}' +
     '.la-puces{display:flex;flex-wrap:wrap;gap:7px;padding:2px 16px 10px 26px}.la-puces button{font:13px inherit;font-family:inherit;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#DCE5FA;cursor:pointer}.la-puces button:hover{border-color:#9CB8FF}.la-puces button.la-sec{border-style:dashed;color:#9FB0D4}' +
+    '.la-packs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;align-self:flex-start;max-width:92%}.la-packs a{font:600 13px inherit;font-family:inherit;padding:8px 12px;border-radius:999px;background:#fff;color:#1C49A5;border:1.5px solid #1C49A5;text-decoration:none}.la-packs a.la-cmp{background:#1C49A5;color:#fff}.la-packs a:hover{filter:brightness(1.08)}' +
     '.la-paul{margin:2px 0 4px;align-self:flex-start;font:600 13.5px inherit;font-family:inherit;padding:9px 14px;border-radius:999px;border:0;background:#F0766F;color:#fff;cursor:pointer}' +
     '.la-pan form{margin:0}.la-pan textarea,.la-pan input{min-height:0!important;box-sizing:border-box;width:auto}.la-form{display:flex!important;flex-direction:row!important;align-items:flex-end;gap:8px;padding:12px 14px 14px 26px;border-top:1px solid rgba(255,255,255,.09)}.la-form textarea{flex:1;min-width:0;resize:none;height:44px!important;max-height:110px;padding:11px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:15px inherit;font-family:inherit}' +
     '.la-form button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#2E519A;color:#fff;cursor:pointer;font-size:18px}.la-form button:disabled{opacity:.4}' +
@@ -73,7 +74,14 @@
 
   var salut = function () { return 'Hello ! Moi, c’est Manatee. Choisissez un thème, je vous guide pas à pas. Vous pouvez aussi écrire votre question directement.'; };
   var garder = function () { try { sessionStorage.setItem('frg-aide', JSON.stringify(msgs.slice(-20))); } catch (e) {} };
-  var bulle = function (r, t, cls) { var d = document.createElement('div'); d.className = 'la-m ' + r + (cls ? ' ' + cls : ''); d.innerHTML = r === 'a' ? lien(t) : esc(t); fil.appendChild(d); fil.scrollTop = fil.scrollHeight;
+  /* quand Manatee parle d'une formule : bouton vers sa page dédiée, et vers la page qui compare les trois */
+  var PACKS = [[/int[ée]gral/i, 'Voir L’Intégral', 'paiement.html?formule=integral'], [/signature/i, 'Voir Signature', 'paiement.html?formule=signature'], [/boardroom|formation d.équipe|vos équipes|votre équipe/i, 'Boardroom : devis', 'index.html#devis']];
+  var boutonsPacks = function (t) { var l = PACKS.filter(function (x) { return x[0].test(t); }); if (!l.length && !/formule|pack|lequel choisir|laquelle choisir/i.test(t)) return;
+    var z = document.createElement('div'); z.className = 'la-packs';
+    z.innerHTML = l.map(function (x) { return '<a href="' + x[2] + '">' + esc(x[1]) + '</a>'; }).join('') + '<a class="la-cmp" href="comparer.html">Comparer les 3 formules</a>';
+    z.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) gc('pack-' + a.getAttribute('href').replace(/[^a-z]/g, '').slice(0, 20)); });
+    fil.appendChild(z); fil.scrollTop = fil.scrollHeight; };
+  var bulle = function (r, t, cls) { var d = document.createElement('div'); d.className = 'la-m ' + r + (cls ? ' ' + cls : ''); d.innerHTML = r === 'a' ? lien(t) : esc(t); fil.appendChild(d); if (r === 'a' && t && cls !== 'p') boutonsPacks(t); fil.scrollTop = fil.scrollHeight;
     if (r === 'a' && d.offsetHeight > fil.clientHeight - 60) fil.scrollTop += d.getBoundingClientRect().top - fil.getBoundingClientRect().top - 54; return d; };
   var boutonPaul = function () { var b = document.createElement('button'); b.type = 'button'; b.className = 'la-paul'; b.textContent = 'Transmettre à Paul'; b.onclick = ecrirePaul; fil.appendChild(b); fil.scrollTop = fil.scrollHeight; };
   /* le tunnel : du général au précis. Thèmes classés du plus probable au moins probable selon la page et la connexion.

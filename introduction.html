@@ -70,6 +70,17 @@ body{background:var(--brume);color:var(--encre);font-family:var(--f-txt);font-si
 @media (max-width:520px){.nav-intro{width:100%}.nav-intro>*{flex:1;text-align:center;justify-content:center;padding-inline:8px;font-size:13px}}
 .bandeau .mod{font-family:var(--f-txt,inherit);font-size:14px;font-weight:600;letter-spacing:0;opacity:.85}
 main{max-width:880px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.parcours2{display:flex;gap:10px;list-style:none;margin:0 0 14px;padding:0}
+.parcours2 li{flex:1;display:flex}
+.parcours2 li>*,.parcours2 li{align-items:center}
+.parcours2 li,.parcours2 li a{gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--ligne,#e3e3e3);color:var(--doux,#666);text-decoration:none;font-weight:600;font-size:15px;min-width:0}
+.parcours2 li:has(a){padding:0;border:0}.parcours2 li a{flex:1;display:flex}
+.parcours2 li.actif{border-color:var(--bleu,#16337F);color:var(--encre,#111);background:color-mix(in srgb,var(--bleu,#16337F) 6%,transparent)}
+.parcours2 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ligne,#e3e3e3);color:inherit;font-size:13px;flex:none}
+.parcours2 li.actif b{background:var(--bleu,#16337F);color:#fff}
+.parcours2 small{margin-left:auto;font-weight:400;font-size:12px;opacity:.75;white-space:nowrap}
+@media(max-width:420px){.parcours2 small{display:none}.parcours2 li,.parcours2 li a{font-size:14px;padding:9px 10px}}
+.oi-etape2{margin:0 0 18px}
 .rail{display:flex;flex-direction:column;gap:8px}
 .rail .meta{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:13px;color:var(--doux);gap:12px;flex-wrap:wrap}
 .chrono-aff{position:fixed;z-index:5;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border-radius:999px;background:var(--chrono-fond);border:1px solid var(--chrono-bord);color:var(--chrono-txt);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);font-family:var(--f-mono);font-weight:500;font-size:12px;font-variant-numeric:tabular-nums;opacity:.9;pointer-events:none}
@@ -409,6 +420,7 @@ details summary{cursor:pointer;font-weight:600}
 <section class="formateur" id="formateur" hidden aria-live="polite"></section>
 
 <main>
+  <ol class="parcours2" id="parcours2" hidden aria-label="Votre parcours découverte"><li class="actif" aria-current="step"><b>1</b>Introduction<small>10 min</small></li><li><a href="test-niveau.html?depuis=intro"><b>2</b>Test de niveau<small>2 à 5 min</small></a></li></ol>
   <div class="rail" aria-live="polite">
     <div class="meta"><span id="etape-nom">Le rituel</span></div>
     <div class="rail-courbe" role="progressbar" aria-label="Progression de l'introduction" aria-valuemin="0" aria-valuemax="100" id="barre-box"><svg viewBox="0 0 600 70" aria-hidden="true"><path class="c-fond" d="M14 58 C 90 58, 118 24, 196 24 S 292 62, 372 52 S 488 18, 586 22"/><path class="c-plein" id="barre" d="M14 58 C 90 58, 118 24, 196 24 S 292 62, 372 52 S 488 18, 586 22" pathLength="100"/><path class="c-fleche" d="M572 12 L590 22 L574 34"/><circle id="barre-pt" cx="14" cy="58" r="8"/></svg></div>
@@ -787,6 +799,8 @@ function phraseAnglaise(){
 }
 
 // ---------- étapes ----------
+const ELEVE=(()=>{try{return !!(JSON.parse(localStorage.getItem('frg-session')||'null')||{}).jeton}catch(e){return false}})();
+if(!ELEVE){const p=document.getElementById('parcours2'); if(p) p.hidden=false;}
 const etapes=[
  {nom:'Bienvenue', html:()=>`
    <div class="eyebrow">Introduction</div>
@@ -798,36 +812,36 @@ const etapes=[
        <rect x="96" y="50" width="28" height="15" rx="4" fill="var(--corail)"/><text x="110" y="61" text-anchor="middle" class="code">-ed</text>
        <rect x="178" y="50" width="24" height="15" rx="4" fill="var(--bleu)"/><text x="190" y="61" text-anchor="middle" class="code">-s</text>
      </svg>
-     <figcaption>Voici la Courbe des Temps, issue de recherches universitaires et présentée dans <em>Tu n'as rien compris à l'anglais</em>.</figcaption>
+     <figcaption>La Courbe des Temps, telle que je la dessine dans <em>Tu n'as rien compris à l'anglais</em>.</figcaption>
    </figure>
    <div class="duree-intro">
      <button type="button" class="pastille-temps" onclick="document.dispatchEvent(new CustomEvent('lamantin:emote',{detail:'courbe'}))" aria-label="10 minutes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 13 V8.5 M12 13 L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 2.8 h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>10</b> min</button>
    </div>
-   <p>Cette introduction vous montre où l'on va, et comment.</p>
-   <p class="choc">Comprendre d'abord. Répéter ensuite. Répéter encore.</p>`},
+   <p>En dix minutes, vous allez voir ce qu'on va faire ensemble, et comment.</p>
+   <p class="choc">On comprend d'abord. On répète ensuite, beaucoup.</p>`},
 
  {nom:'Le problème', html:()=>`
    <div class="eyebrow eyebrow-drapeaux">Ce qu'on vous a appris<span class="mini-drapeaux" aria-label="États-Unis, Australie, Royaume-Uni"><svg viewBox="0 0 38 20"><rect width="38" height="20" fill="#B22234"/><rect y="1.54" width="38" height="1.54" fill="#fff"/><rect y="4.62" width="38" height="1.54" fill="#fff"/><rect y="7.69" width="38" height="1.54" fill="#fff"/><rect y="10.77" width="38" height="1.54" fill="#fff"/><rect y="13.85" width="38" height="1.54" fill="#fff"/><rect y="16.92" width="38" height="1.54" fill="#fff"/><rect width="16" height="10.8" fill="#3C3B6E"/><circle cx="2" cy="2.0" r=".7" fill="#fff"/><circle cx="6" cy="2.0" r=".7" fill="#fff"/><circle cx="10" cy="2.0" r=".7" fill="#fff"/><circle cx="14" cy="2.0" r=".7" fill="#fff"/><circle cx="4" cy="5.4" r=".7" fill="#fff"/><circle cx="8" cy="5.4" r=".7" fill="#fff"/><circle cx="12" cy="5.4" r=".7" fill="#fff"/><circle cx="16" cy="5.4" r=".7" fill="#fff"/><circle cx="2" cy="8.8" r=".7" fill="#fff"/><circle cx="6" cy="8.8" r=".7" fill="#fff"/><circle cx="10" cy="8.8" r=".7" fill="#fff"/><circle cx="14" cy="8.8" r=".7" fill="#fff"/></svg><svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><g transform="scale(.5)"><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g><circle cx="15" cy="23" r="2.6" fill="#fff"/><circle cx="45" cy="6" r="1.4" fill="#fff"/><circle cx="38" cy="14" r="1.4" fill="#fff"/><circle cx="52" cy="12" r="1.4" fill="#fff"/><circle cx="45" cy="25" r="1.4" fill="#fff"/><circle cx="49" cy="17" r="0.8" fill="#fff"/></svg><svg viewBox="0 0 60 30"><clipPath id="ik"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ik)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></span></div>
    <h1>On vous l'a appris en pièces détachées.</h1>
    <div class="desordre" aria-hidden="true"><span style="left:4%;top:8%;transform:rotate(-6deg)">présent simple</span><span style="left:38%;top:4%;transform:rotate(3deg)">present perfect continuous</span><span style="left:74%;top:12%;transform:rotate(-4deg)">prétérit</span><span style="left:8%;top:34%;transform:rotate(5deg)">past perfect</span><span style="left:60%;top:30%;transform:rotate(-8deg)">futur antérieur</span><span style="left:30%;top:44%;transform:rotate(-3deg)">be + -ing</span><span style="left:70%;top:52%;transform:rotate(6deg)">verbes irréguliers</span><span style="left:4%;top:64%;transform:rotate(-4deg)">would have been</span><span style="left:44%;top:66%;transform:rotate(8deg)">used to</span><span style="left:22%;top:82%;transform:rotate(-7deg)">conditionnel</span><span style="left:84%;top:78%;transform:rotate(10deg)">-ed ?</span><span style="left:56%;top:84%;transform:rotate(-2deg)">have / has / had</span><span style="left:88%;top:30%;transform:rotate(-12deg)">shall</span><span style="left:36%;top:24%;transform:rotate(-10deg)">gérondif</span><span style="left:14%;top:52%;transform:rotate(7deg)">had been doing</span><span style="left:76%;top:70%;transform:rotate(-5deg)">since / for</span></div>
-   <p>Au collège, tout arrive séparément : présent simple, présent continu, prétérit, present perfect, past perfect… Chaque temps a sa règle, chaque règle ses exceptions. On récite, on oublie, on hésite au moment de parler.</p>
-   <p>Le problème n'est pas l'anglais. C'est la façon de le découper. Quand tout est séparé, rien ne tient ensemble.</p>
-   <p class="choc">Ici, on fait l'inverse : une seule structure, et tout vient s'y accrocher.</p>`},
+   <p>Au collège, on vous a tout donné en vrac : présent simple, présent continu, prétérit, present perfect, past perfect… Chaque temps avec sa règle, chaque règle avec ses exceptions. Résultat, on récite, on oublie, et au moment de parler, on bloque.</p>
+   <p>Vous n'êtes pas nul en anglais. On vous a donné les pièces détachées, sans le plan de montage.</p>
+   <p class="choc">Ici, on commence par le plan : une seule ligne, et chaque pièce y trouve sa place.</p>`},
 
  {nom:'La Courbe', gate:['i3'], html:()=>`
    <div class="eyebrow">La Courbe des Temps</div>
    <h1>Une ligne. Le temps qui avance.</h1>
    ${courbe({codes:false})}
-   <p>Le temps va de gauche à droite. Sur cette ligne, deux points seulement portent un temps grammatical : <strong>T-1</strong>, le passé, et <strong>T0</strong>, le présent.</p>
-   <p><span class="tout">C'est tout.</span> L'anglais n'a que deux temps. Tout ce que vous connaissez sous d'autres noms (le continu, le perfect, le futur) se construit sur ces deux points.</p>
+   <p>Le temps avance de gauche à droite. Sur cette ligne, seuls deux points portent un temps grammatical : <strong>T-1</strong>, le passé, et <strong>T0</strong>, le présent.</p>
+   <p><span class="tout">Deux, pas douze.</span> Le continu, le perfect, le futur, tout ce que vous connaissez sous d'autres noms se construit à partir de ces deux points.</p>
    ${qcm('i3','Sur la Courbe, quels points portent un temps grammatical ?',['T-1 et T0','T-2, T-1, T0 et T+1','T0 seulement'],0,'Deux points, deux temps : T-1, le passé, et T0, le présent.')}`},
 
  {nom:'Les repères', gate:['i4'], html:()=>`
    <div class="eyebrow">Les quatre repères</div>
    <h1>Deux temps, et deux repères autour.</h1>
    ${courbe({ext:true,codes:false})}
-   <p><strong>T-2</strong>, le passé dans le passé, et <strong>T+1</strong>, le futur. On s'y réfère, mais ce ne sont pas des temps : on les atteint avec des outils qui, eux, sont posés sur T-1 ou T0.</p>
-   <p>Vous verrez lesquels au fil des modules. Pour l'instant, retenez la forme : quatre repères, deux temps.</p>
+   <p><strong>T-2</strong>, le passé dans le passé, et <strong>T+1</strong>, le futur. On en parle tout le temps, mais ce ne sont pas des temps. Pour y aller, l'anglais se sert d'outils, et ces outils sont posés sur T-1 ou T0.</p>
+   <p>Lesquels ? Vous les découvrirez au fil des modules. Pour l'instant, gardez juste l'image : quatre repères, deux temps.</p>
    ${qcm('i4','T-2 et T+1, ce sont…',['deux temps de plus','des repères, pas des temps','des erreurs sur la Courbe'],1,'On s\'y réfère, mais on les atteint avec des outils posés sur T-1 ou T0.')}`},
 
  {nom:'Les codes', gate:['i5'], html:()=>`
@@ -839,7 +853,7 @@ const etapes=[
      <div class="svc-b svc-v"><small>V</small><b class="en">leave<span class="c-s">s</span></b><span>porte le temps</span></div>
      <div class="svc-b"><small>Cplt</small><b class="en">at noon</b><span>le reste</span></div>
    </div>
-   <p>Toute phrase anglaise suit le même moule : <strong>S + V + Cplt</strong>. Le V, c'est le verbe conjugué, parfois un petit groupe de mots : c'est lui, et lui seul, qui porte le code.</p>
+   <p>Une phrase anglaise, c'est toujours <strong>S + V + Cplt</strong>. Le V est le verbe conjugué (parfois un petit groupe de mots), et c'est lui qui porte le code. Personne d'autre.</p>
    <div class="codes-duo"><span class="code-pill ed">${ICO_ED}<b>-ed</b> T-1, le passé</span><span class="code-pill s">${ICO_S}<b>-s</b> T0, le présent</span></div>
    <div class="vitre-demo">
      <div class="vd-ligne vd-fixe"><span class="vd-verbe">she leave<span class="vd-s">s<span class="vd-et">-s</span></span></span><span class="vd-legende">3<sup>e</sup> personne : le code se voit, sans vitre.</span></div>
@@ -851,8 +865,8 @@ const etapes=[
      </div>
      <p class="vd-aide">Touchez un verbe, ou faites glisser la vitre dessus.</p>
    </div>
-   <p>Le code -s, c'est comme une vitre : il est toujours là, mais on ne le voit qu'à la 3<sup>e</sup> personne. Partout ailleurs, il faut poser la vitre dessus pour le voir. <strong>On ne l'écrit pas, on ne le dit pas : il est là.</strong></p>
-   <p>C'est la clé de tout le parcours : <span class="tout">sentir le code d'un verbe</span>, c'est pouvoir déduire où il se trouve sur la Courbe. Le module 1 vous apprend à le faire.</p>
+   <p>Le -s fonctionne comme une vitre. Il est toujours là, mais on ne le voit qu'à la 3<sup>e</sup> personne. Avec I, you, we, they, il faut poser la vitre dessus pour le voir. <strong>On ne l'écrit pas, on ne le prononce pas, et pourtant il est là.</strong></p>
+   <p>Retenez bien ça, tout le parcours repose dessus : si vous <span class="tout">sentez le code d'un verbe</span>, vous savez où il se trouve sur la Courbe. Le module 1 vous y entraîne.</p>
    ${qcm('i5','Dans « they leave », le code -s est…',['absent','là, mais invisible'],1,'Comme une vitre : toujours là, visible seulement avec he, she, it.')}`,
   apres:()=>{
     const zone=ecran.querySelector('.vd-zone'); if(!zone) return;
@@ -874,7 +888,7 @@ const etapes=[
  {nom:'Écoutez', gate:['i6'], html:()=>`
    <div class="eyebrow">Écoutez</div>
    <h1>Le code s'entend aussi.</h1>
-   <p>Un client a laissé ce message à la réception d'un hôtel. Écoutez-le une fois, sans lire : vous comprendrez plus que vous ne le pensez.</p>
+   <p>Un client a laissé ce message à la réception d'un hôtel. Écoutez-le une fois sans lire la transcription. Vous allez comprendre plus que vous ne croyez.</p>
    <div class="tel"><div class="tel-tete"><span class="tel-av">M</span><b>Mr Martin</b><small>Messagerie vocale · hier, 18:42</small></div>
      <div class="nv-slot" data-src="audio/intro-message.mp3"></div>
      <div class="tr-repli"><div class="tr-barre"><button type="button" class="tr-tog" aria-expanded="false"><span>Transcription</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="tr-codes" aria-pressed="false">codes</button></div><div class="tr-corps" hidden><div class="trans"><p class="t-l">Hi, good evening! My name <span class="k k-s">is<i>-s</i></span> Martin. I <span class="k k-ed">booked<i>-ed</i></span> a room for two nights, from Friday.</p><p class="t-l">I <span class="k k-ed">called<i>-ed</i></span> last week and <span class="k k-ed">asked<i>-ed</i></span> for a sea view.</p><p class="t-l"><span class="k k-s">Is<i>-s</i></span> that still possible? My wife <span class="k k-s">loves<i>-s</i></span> waking up to the sea.</p><p class="t-l">Our train <span class="k k-s">gets<i>-s</i></span> in at nine, so we <span class="k k-s k-inv">need<i>(-s)</i></span> a late check-in.</p><p class="t-l">Thanks so much, and see you on Friday!</p></div></div></div>
@@ -888,28 +902,30 @@ const etapes=[
    <h1>La Courbe complète : votre boîte de vitesses.</h1>
    ${courbeComplete(5)}
    <div class="meca-box"><svg class="meca" viewBox="0 0 320 156" aria-hidden="true"><rect class="m-plaque" x="70" y="14" width="180" height="78" rx="18"/><path class="m-fente" d="M108 38 v30 h104 v-30"/><path class="m-fente2" d="M108 38 v30 h104 v-30"/><text class="m-s m-gros" x="38" y="48">-s</text><text class="m-s" x="38" y="66">T0</text><text class="m-ed m-gros" x="284" y="48">-ed</text><text class="m-ed" x="284" y="66">T-1</text><line class="m-tige" x1="160" y1="132" x2="108" y2="38"><animate attributeName="x2" values="108;108;108;212;212;212;212;108;108" keyTimes="0;.3;.38;.46;.54;.8;.88;.96;1" dur="5s" repeatCount="indefinite"/><animate attributeName="y2" values="38;38;68;68;38;38;68;68;38" keyTimes="0;.3;.38;.46;.54;.8;.88;.96;1" dur="5s" repeatCount="indefinite"/></line><g class="m-pommeau"><circle r="14"/><circle class="m-reflet" cx="-4" cy="-5" r="4"/><animateTransform attributeName="transform" type="translate" values="108 38;108 38;108 68;212 68;212 38;212 38;212 68;108 68;108 38" keyTimes="0;.3;.38;.46;.54;.8;.88;.96;1" dur="5s" repeatCount="indefinite"/></g><rect class="m-socle" x="104" y="124" width="112" height="28" rx="9"/><text class="m-verbe" x="160" y="143">VERBE</text></svg><p>Le verbe, c'est le moteur. Il n'a que <b>deux vitesses</b> : <b class="c-s">-s</b> pour T0, <b class="c-ed">-ed</b> pour T-1. Pas de point mort : visible ou invisible, une vitesse est toujours enclenchée.</p></div>
-   <p>Comme une boîte de vitesses : au début, on cale, on cherche la bonne vitesse, on regarde le levier. Puis un jour, on passe les vitesses sans y penser. La Courbe fonctionne pareil : vous la consultez, puis vous ne la voyez plus, elle travaille pour vous.</p>
-   <p>Voici votre future boîte de vitesses mentale. Tout part des deux mêmes points et des deux mêmes codes ; chaque module ajoute un étage. Au module 7, la Courbe est complète ; les vingt-cinq suivants la font parler, jusqu'au réflexe.</p>
+   <p>Souvenez-vous de vos premières leçons de conduite : on cale, on cherche la vitesse, on regarde le levier. Et un jour, on passe les vitesses sans y penser. Avec la Courbe, c'est pareil. Au début vous la regardez, ensuite vous l'oubliez, et elle continue de travailler pour vous.</p>
+   <p>Chaque module ajoute un étage, toujours sur les deux mêmes points et les deux mêmes codes. Au module 7, la Courbe est complète. La suite sert à la faire parler, jusqu'à ce que ça devienne un réflexe.</p>
    ${etagesIntro}
-   <p class="aide">Une fois la Courbe en tête, vous savez construire n'importe quelle phrase sur le papier. L'oral suit, avec la répétition.</p>`},
+   <p class="aide">Avec la Courbe en tête, vous savez construire n'importe quelle phrase par écrit. L'oral vient ensuite, à force de répéter.</p>`},
 
  {nom:'Comment ça marche', gate:['i7'], html:()=>`
    <div class="eyebrow">Comment ça marche</div>
    <h1>Quatre gestes, à chaque module.</h1>
    <div class="gestes">
-     <div class="geste"><div class="geste-tete"><span class="geste-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="geste-num">01</span></div><strong>Dessinez</strong><span>Chaque module s'ouvre sur la Courbe, redessinée de mémoire sur une feuille. Deux minutes qui vous en font gagner des heures.</span></div>
-     <div class="geste"><div class="geste-tete"><span class="geste-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg></span><span class="geste-num">02</span></div><strong>Comprenez, puis pratiquez</strong><span>Une idée par écran, aussitôt mise à l'épreuve : à l'écrit, à l'oral, dans des phrases de votre métier.</span></div>
-     <div class="geste"><div class="geste-tete"><span class="geste-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="geste-num">03</span></div><strong>Validez</strong><span>Assez de bonnes réponses et l'écran s'ouvre : <span class="en">Well done</span>. Sinon, <span class="en">Try again</span> : on reprend l'écran à zéro, c'est comme ça qu'on retient.</span></div>
-     <div class="geste"><div class="geste-tete"><span class="geste-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="geste-num">04</span></div><strong>Répétez</strong><span>Chaque notion revient, module après module, dans d'autres phrases et d'autres situations. Entre deux modules, l'entraînement en jeux d'arcade et Manatee IA, qui corrige vos phrases, font tourner la Courbe.</span></div>
+     <div class="geste"><div class="geste-tete"><span class="geste-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="geste-num">01</span></div><strong>Dessinez</strong><span>Chaque module commence pareil : vous redessinez la Courbe de mémoire, sur une feuille. Ça prend deux minutes.</span></div>
+     <div class="geste"><div class="geste-tete"><span class="geste-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg></span><span class="geste-num">02</span></div><strong>Comprenez, puis pratiquez</strong><span>Une idée par écran, et tout de suite un exercice pour la tester, à l'écrit ou à l'oral, avec des phrases de votre métier.</span></div>
+     <div class="geste"><div class="geste-tete"><span class="geste-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="geste-num">03</span></div><strong>Validez</strong><span>Assez de bonnes réponses, et c'est <span class="en">Well done</span> : l'écran suivant s'ouvre. Sinon, <span class="en">Try again</span>, et on refait l'écran depuis le début. C'est comme ça que ça rentre.</span></div>
+     <div class="geste"><div class="geste-tete"><span class="geste-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="geste-num">04</span></div><strong>Répétez</strong><span>Chaque notion revient plus tard, dans d'autres phrases et d'autres situations. Entre deux modules, il y a les jeux d'arcade de l'entraînement, et Manatee IA pour corriger vos phrases.</span></div>
    </div>
-   <p class="choc">Une expertise universitaire, concentrée : vous déduisez, vous essayez, vous répétez.</p>
-   <p class="aide">Un repère visuel, partout : <b class="c-ed">corail</b> pour le -ed, <b class="c-s">bleu</b> pour le -s. Une erreur s'affiche en gris. Le petit chronomètre, en bas à gauche, ne compte que quand la page est ouverte devant vous.</p>
+   <p class="choc">Rien à réciter par cœur. Vous déduisez, et vous pratiquez jusqu'à ce que ça tienne.</p>
+   <p class="aide">Partout, le <b class="c-ed">corail</b> signale le -ed et le <b class="c-s">bleu</b> le -s. Une erreur s'affiche en gris. Le chronomètre en bas à gauche ne tourne que quand la page est ouverte devant vous.</p>
    ${qcm('i7','Un écran n\'est pas validé. Que se passe-t-il ?',['On passe quand même à la suite','On le reprend à zéro avec Try again'],1,'Try again remet l\'écran à zéro : c\'est en répétant qu\'on retient.')}`},
 
  {nom:'C\'est parti', html:()=>`
-   <div class="eyebrow">Avant le module 1</div>
+   ${ELEVE?`<div class="eyebrow">Avant le module 1</div>
    <h1>Prenez une feuille et un stylo.</h1>
-   <p>Le module 1 commence par dessiner la Courbe : une ligne, une flèche, quatre repères. Le reste viendra.</p>
+   <p>Le module 1 commence par dessiner la Courbe : une ligne, une flèche, quatre repères. Le reste viendra.</p>`:`<div class="eyebrow">Étape 1 terminée</div>
+   <h1>Maintenant, voyons d'où vous partez.</h1>
+   <p>Vous avez vu la Courbe. Le test de niveau vous dit où vous en êtes : jusqu'à 24 phrases, de A1 à C2, entre 2 et 5 minutes. Votre niveau vous est envoyé par e-mail.</p>`}
    <div class="carte-fin">
      <div class="retenir uni"><span class="aide">À retenir</span>
        <p class="retenir-titre">Deux temps. Deux codes.</p>
@@ -917,17 +933,18 @@ const etapes=[
          <div><span class="pastille ed">${ICO_ED}-ed</span><strong>T-1</strong><span>Le passé.</span></div>
          <div><span class="pastille s">${ICO_S}-s</span><strong>T0</strong><span>Le présent.</span></div>
        </div></div>
-     <div class="next petit"><span class="aide en">Next</span><span class="next-titre">Module 1 · Repères et codes</span></div>
+     ${ELEVE?`<div class="next petit"><span class="aide en">Next</span><span class="next-titre">Module 1 · Repères et codes</span></div>`:''}
    </div>
    ${(()=>{ let co=false; try{ co=!!(JSON.parse(localStorage.getItem('frg-session')||'null')||{}).jeton; }catch(e){}
      if(co) return `<div class="sortie-intro"><a class="sortie plein" href="espace-eleve.html">Aller à l’espace élève</a><a class="sortie lien" href="index.html">Retour à l’accueil</a></div>`;
      setTimeout(offreIntro,0);
      return `<div class="offre-intro" id="offre-intro">
-       <p class="oi-sur">Vous venez de faire 10 minutes de la méthode</p>
+       <div class="sortie-intro oi-etape2"><a class="sortie plein" href="test-niveau.html?depuis=intro">Étape 2 : tester mon niveau</a></div>
+       <p class="oi-sur">Déjà convaincu ?</p>
        <p class="oi-titre">La suite : 24 modules, Manatee IA et votre certificat de niveau.</p>
        <p class="oi-prix" id="oi-prix">L’Intégral, accès à vie.</p>
        <p class="oi-garantie">14 jours pour décider : remboursé sur demande par e-mail, tant que vous n’avez pas validé plus d’un module.</p>
-       <div class="sortie-intro"><a class="sortie plein" href="paiement.html?formule=integral" id="oi-cta">Continuer avec L’Intégral</a><a class="sortie" href="index.html#formations">Comparer les formations</a><a class="sortie lien" href="test-niveau.html">Tester mon niveau</a></div>
+       <div class="sortie-intro"><a class="sortie" href="paiement.html?formule=integral" id="oi-cta">Continuer avec L’Intégral</a><a class="sortie lien" href="comparer.html">Comparer les formules</a></div>
      </div>`; })()}`}
 ];
 
@@ -947,7 +964,7 @@ function verifierVerrou(){
   else if(e.gate==='courbe'){ complet='__courbe' in tentative; ratio=tentative.__courbe||0; nFaux=tentative.__courbeFaux||0; }
   else if(e.gate==='situ'){ complet=('__situA' in tentative)&&('__situB' in tentative); ratio=Math.min(tentative.__situA||0,tentative.__situB||0); nFaux=(tentative.__situAFaux||0)+(tentative.__situBFaux||0); }
   const ecrits=[...ecran.querySelectorAll('.q[data-bonnes]')];
-  suiv.textContent=etat.step===etapes.length-1?'Terminer':'Suivant'; delete suiv.dataset.retry;
+  suiv.textContent=etat.step===etapes.length-1?(ELEVE?'Terminer':'Étape 2'):'Suivant'; delete suiv.dataset.retry;
   if(!etat.valide[etat.step]&&ecrits.length){
     if(tentative.__retry){
       if(ecrits.every(q=>q.dataset.retryOk==='1')){ etat.valide[etat.step]=true; }
@@ -982,7 +999,7 @@ function aller(i){
   { const pl=document.getElementById('barre'), pt=document.getElementById('barre-pt'), g=Math.max(pct,2); pl.style.strokeDashoffset=100-g; try{ const L=pl.getTotalLength(), q=pl.getPointAtLength(L*g/100); pt.setAttribute('cx',q.x); pt.setAttribute('cy',q.y); }catch(err){} }
   document.getElementById('barre-box').setAttribute('aria-valuenow',pct);
   document.getElementById('prec').disabled=etat.step===0;
-  document.getElementById('suiv').textContent=etat.step===etapes.length-1?'Terminer':'Suivant';
+  document.getElementById('suiv').textContent=etat.step===etapes.length-1?(ELEVE?'Terminer':'Étape 2'):'Suivant';
   try{ speechSynthesis.cancel(); }catch(err){}
   ecran.focus({preventScroll:true}); window.scrollTo({top:0});
   verifierVerrou();
@@ -992,7 +1009,7 @@ document.getElementById('suiv').onclick=()=>{ const sv=document.getElementById('
   if(sv.dataset.retry==='1'){ tentative.__retry=true;
     ecran.querySelectorAll('.q[data-bonnes]').forEach(q=>{ const inp=q.querySelector('input'); inp.value=''; inp.disabled=false; inp.classList.remove('ok','ko','grise'); q.querySelector('[data-valider]').disabled=false; q.dataset.grise=''; q.dataset.retryOk=''; q.dataset.essais='0'; const r=q.querySelector('.retour'); r.className='retour'; r.innerHTML=''; });
     verifierVerrou(); const f=ecran.querySelector('.q[data-bonnes] input'); if(f) f.focus(); return; }
-  if(etat.step===etapes.length-1){ sauver(); try{localStorage.setItem('frg-intro','fini');}catch(e){} location.href='espace-eleve.html'; } else aller(etat.step+1); };
+  if(etat.step===etapes.length-1){ sauver(); try{localStorage.setItem('frg-intro','fini');}catch(e){} location.href=ELEVE?'espace-eleve.html':'test-niveau.html?depuis=intro'; } else aller(etat.step+1); };
 
 ecran.addEventListener('click',e=>{
   const t=e.target.closest('button'); if(!t) return;

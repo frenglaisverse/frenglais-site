@@ -16,10 +16,10 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:#254485;color:#fff;min-height:100dvh;display:grid;grid-template-rows:auto 1fr;position:relative;isolation:isolate;overflow-x:hidden}
+body{background:#254485;color:#fff;min-height:100dvh;display:grid;grid-template-rows:max-content 1fr;grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate;overflow-x:hidden}
 /* le bleu du site, et par-dessus la photo de Miami à 50 % */
 body::before{content:"";position:fixed;inset:-60px;z-index:-2;background:url("livre-fond.jpg") center/cover no-repeat;opacity:.5;filter:blur(20px) saturate(1.15)}
-.bandeau.bandeau-livre{background:transparent!important}
+.bandeau.bandeau-livre{background:transparent!important;overflow:visible!important;position:relative;z-index:10}
 main{display:grid;place-items:center;padding:8px 16px 40px}
 .livre-zone{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px;padding:clamp(40px,7vw,80px) clamp(40px,9vw,120px)}
 /* derrière le livre, le fond est flouté ; le flou s'estompe vers les bords */

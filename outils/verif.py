@@ -23,6 +23,7 @@ def faux(r):
 DEBORDE = """()=>{const W=innerWidth;return [...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);
  if(!r.width||r.right<=W+1||s.position==='fixed'||s.visibility==='hidden')return false;
  for(let p=e.parentElement;p;p=p.parentElement){const o=getComputedStyle(p);if(o.position==='fixed')return false;if(/(auto|scroll|hidden|clip)/.test(o.overflowX)&&p!==document.body&&p!==document.documentElement)return false}return true}).slice(0,4).map(e=>e.tagName+'.'+e.className)}"""
+NAV = """()=>{const l=document.querySelector('header .marque a, header .nav a');if(!l)return '';const r=l.getBoundingClientRect();if(!r.width||!r.height)return 'logo sans taille';const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return (e&&(l===e||l.contains(e)))?'':'logo recouvert par '+(e?e.tagName+'.'+e.className:'rien')}"""
 problemes = []
 # liens internes cassés (href/src vers un fichier local absent)
 for pg in pages:
@@ -32,7 +33,7 @@ for pg in pages:
         if not os.path.exists(os.path.join(RACINE, u.lstrip('/')) if u.startswith('/') else os.path.normpath(os.path.join(RACINE, os.path.dirname(pg), u))): problemes.append(f'{pg} : lien cassé vers {u}')
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-    for nom, kw in (('téléphone', dict(viewport={'width': 375, 'height': 812}, is_mobile=True, has_touch=True)), ('ordinateur', dict(viewport={'width': 1280, 'height': 860}))):
+    for nom, kw in (('téléphone', dict(viewport={'width': 375, 'height': 812}, is_mobile=True, has_touch=True)), ('tablette', dict(viewport={'width': 1024, 'height': 768})), ('ordinateur', dict(viewport={'width': 1280, 'height': 860}))):
         ctx = br.new_context(**kw)
         for pg in pages:
             t = ctx.new_page(); errs = []; manq = []
@@ -42,14 +43,16 @@ with sync_playwright() as p:
             try: t.goto(f'http://127.0.0.1:{P}/{pg}?utm=verif', timeout=20000); t.wait_for_timeout(1800)
             except Exception as e: problemes.append(f'{pg} ({nom}) : ne charge pas · {e}'); t.close(); continue
             d = t.evaluate(DEBORDE)
+            t.evaluate("document.documentElement.style.scrollBehavior='auto';scrollTo(0,0)"); t.wait_for_timeout(150); nv = t.evaluate(NAV)
+            if nv: problemes.append(f'{pg} ({nom}) : menu du haut invisible · {nv}')
             for e in errs: problemes.append(f'{pg} ({nom}) : erreur JS · {e}')
             for u in manq: problemes.append(f'{pg} ({nom}) : fichier introuvable · {u.split(str(P))[-1]}')
             if d: problemes.append(f'{pg} ({nom}) : dépasse de l\'écran · {d}')
-            os.makedirs('/tmp/verif', exist_ok=True); t.screenshot(path=f'/tmp/verif/{pg[:-5]}_{"m" if nom=="téléphone" else "d"}.png')
+            os.makedirs('/tmp/verif', exist_ok=True); suf = {"téléphone": "m", "tablette": "t"}.get(nom, "d"); t.screenshot(path=f'/tmp/verif/{pg[:-5]}_{suf}.png')
             t.close()
         ctx.close()
     br.close()
-print(f'{len(pages)} pages × 2 formats contrôlées')
+print(f'{len(pages)} pages × 3 formats contrôlées')
 for x in sorted(set(problemes)): print(' ✗', x)
 print('OK : rien à signaler' if not problemes else f'{len(set(problemes))} problème(s)')
 sys.exit(1 if problemes else 0)

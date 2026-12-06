@@ -67,6 +67,7 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
 .tt-offre-prix b{font-size:30px;letter-spacing:-.02em}.tt-offre-prix s{color:var(--doux)}
 .tt-offre-ed{width:100%;font-size:13px;font-weight:600;color:var(--corail)}.tt-offre-x3{color:var(--doux);font-size:14px}
 .tt-offre-cta{justify-self:start;font-size:17px;padding:14px 26px}
+.tt-offre-preuve{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 0;font-size:13px;color:var(--doux)}.tt-offre-preuve a{color:inherit;text-decoration:none}.tt-offre-preuve b{color:#00B67A}
 .tt-offre-liens{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-size:14px;color:var(--doux)}.tt-offre-liens a{color:inherit}
 @media(max-width:520px){.tt-offre{padding:18px}.tt-offre-cta{justify-self:stretch;text-align:center}}
 </style>
@@ -116,6 +117,7 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
     </ul>
     <div class="tt-offre-prix"><span class="tt-offre-ed" id="tt-o-ed">Édition Fondateurs · jusqu'au 31 décembre</span><span><s id="tt-o-pub">490 €</s> <b id="tt-o-px">290 €</b></span><span class="tt-offre-x3" id="tt-o-x3">ou 3 × 96,67 € sans frais</span></div>
     <a class="btn btn-bleu tt-offre-cta" id="tt-o-cta" href="paiement.html?formule=integral">Commencer L'Intégral</a>
+    <p class="tt-offre-preuve"><a href="https://fr.trustpilot.com/review/frenglais.co" target="_blank" rel="noopener"><b>4,8/5</b> sur Trustpilot</a><span aria-hidden="true">·</span><span id="tt-o-places">Édition Fondateurs limitée à 50 places</span><span aria-hidden="true">·</span><span>Paiement sécurisé Stripe</span></p>
     <p class="tt-offre-liens"><a href="comparer.html">Comparer les 3 formules</a><span aria-hidden="true">·</span><a href="paiement.html?formule=integral&amp;cadeau=1">L'offrir pour Noël</a><span aria-hidden="true">·</span><a href="introduction.html">Voir la démo de 10 min</a></p>
   </div>
 </section>
@@ -156,7 +158,7 @@ document.getElementById('tt-form').addEventListener('submit',async function(ev){
   if(j.ok){m.textContent='';var fo=this;fo.hidden=true;document.getElementById('tt-suite-cta').hidden=true;var of=document.getElementById('tt-offre');of.hidden=false;of.scrollIntoView({behavior:'smooth',block:'start'});gc('email');gt('offre-vue');offrePrix();}else{m.textContent=j.erreur||'Envoi impossible, réessayez.';btn.disabled=false;}}catch(e){m.textContent='Connexion impossible, réessayez.';btn.disabled=false;}});
 function gt(n){try{window.goatcounter&&window.goatcounter.count({path:'tunnel-test-'+n,title:n,event:true});}catch(e){}}
 function offrePrix(){fetch(API+'/paiement/tarif').then(function(r){return r.json();}).then(function(t){var f=t&&t.formules&&t.formules.integral;if(!f)return;var eu=function(c){return (c/100).toLocaleString('fr-FR',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})+'\u00a0€';};
- var fd=t.edition==='fondateurs'&&f.public>f.montant;document.getElementById('tt-o-px').textContent=eu(f.montant);document.getElementById('tt-o-pub').hidden=!fd;document.getElementById('tt-o-pub').textContent=eu(f.public);
+ var fd=t.edition==='fondateurs'&&f.public>f.montant;document.getElementById('tt-o-places').hidden=!fd;document.getElementById('tt-o-px').textContent=eu(f.montant);document.getElementById('tt-o-pub').hidden=!fd;document.getElementById('tt-o-pub').textContent=eu(f.public);
  var j=t.finFondateurs?Math.ceil((t.finFondateurs-Date.now())/864e5):0;document.getElementById('tt-o-ed').textContent=fd?('Édition Fondateurs · '+(j>1?'encore '+j+' jours':'dernier jour')+', jusqu’au 31 décembre'):'Prix public';
  if(f.echeances&&f.echeances[0])document.getElementById('tt-o-x3').textContent='ou 3 × '+eu(f.echeances[0])+' sans frais';}).catch(function(){});}
 document.getElementById('tt-offre').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';gt('offre-'+(h.indexOf('cadeau')>-1?'cadeau':h.indexOf('paiement')>-1?'integral':h.indexOf('comparer')>-1?'comparer':'demo'));});

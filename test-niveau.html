@@ -70,9 +70,15 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
 .tt-offre-preuve{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 0;font-size:13px;color:var(--doux)}.tt-offre-preuve a{color:inherit;text-decoration:none}.tt-offre-preuve b{color:#00B67A}
 .tt-offre-liens{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-size:14px;color:var(--doux)}.tt-offre-liens a{color:inherit}
 @media(max-width:520px){.tt-offre{padding:18px}.tt-offre-cta{justify-self:stretch;text-align:center}}
+.tt-fond{position:fixed;left:0;right:0;bottom:0;height:72vh;z-index:-1;pointer-events:none;background:url(banian-arriere-1640.webp?v=14) center bottom/cover no-repeat;opacity:.16;-webkit-mask:linear-gradient(180deg,transparent 0,#000 45%);mask:linear-gradient(180deg,transparent 0,#000 45%)}
+:root[data-theme="dark"] .tt-fond{opacity:.12}
+.tt-carte,.tt-offre,#tt-res{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:20px}
+:root[data-theme="dark"] .tt-carte,:root[data-theme="dark"] .tt-offre,:root[data-theme="dark"] #tt-res{background:rgba(14,22,48,.84)}
+@media(max-width:700px){.tt-fond{height:55vh;background-size:auto 100%}}
 </style>
 </head>
 <body>
+<div class="tt-fond" aria-hidden="true"></div>
 <header class="bandeau"><div class="in"><nav class="nav" aria-label="Navigation principale">
   <a href="index.html" aria-label="Frenglais, accueil"><img src="logo-nav.webp" alt="Frenglais" width="158" height="56"></a>
   <div class="nav-liens"><a class="lien-sec" href="index.html#methode">La méthode</a><a class="lien-sec" href="index.html#devis">Devis</a><span class="sep" aria-hidden="true"></span><a class="nav-eleve" href="espace-eleve.html"><span>Espace élève</span></a><a class="nav-devis" href="index.html#formations"><span>Voir les formations</span></a></div>

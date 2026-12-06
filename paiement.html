@@ -16,6 +16,11 @@ else if(h.indexOf('fulbright')>-1)n='carte-fulbright';else if(h.indexOf('wlu.edu
 else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,title:n,event:true});},true);</script>
 <script>/* bug remonté à Paul (sans données personnelles) */(function(){var n=0;function e(m,o){if(n++>2)return;try{fetch('https://courbe-classement.paulodubmx84.workers.dev/liste/erreur',{method:'POST',keepalive:true,body:JSON.stringify({page:location.pathname.split('/').pop()||'index.html',msg:String(m||'').slice(0,300),ou:o||'',nav:navigator.userAgent.slice(0,80)})});}catch(x){}}
 addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.host)<0&&v.filename.indexOf('frenglais')<0)return;e(v.message,(v.filename||'').split('/').pop()+':'+v.lineno);});addEventListener('unhandledrejection',function(v){var r=v.reason;if(r&&/fetch|network|Load failed/i.test(String(r.message||r)))return;e(r&&(r.message||r),'promesse');});})();</script>
+<style>.tn-barre{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid rgba(14,27,61,.12);box-shadow:0 -10px 30px -18px rgba(14,27,61,.4)}
+.tn-barre span{display:grid;line-height:1.15}.tn-barre small{font-size:12px;color:#5B6683}.tn-barre b{font-size:18px;color:#0E1B3D}.tn-barre .tn-btn{margin:0}
+:root[data-theme="dark"] .tn-barre{background:rgba(14,22,48,.96);border-color:rgba(255,255,255,.12)}:root[data-theme="dark"] .tn-barre b{color:#fff}
+.tn-plus{display:none;margin:6px 0 0;padding:0;border:0;background:none;color:var(--bleu,#254485);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+@media(max-width:700px){#tn-contenu:not(.ouvert) li:nth-child(n+5){display:none}.tn-plus{display:block}}</style>
 </head>
 <body>
 <header class="bandeau"><div class="in"><nav class="nav" aria-label="Navigation principale">
@@ -289,5 +294,15 @@ charger();
 <script>if(/[?&]essai=1/.test(location.search)){var d=document.createElement('div');d.textContent='Achat test à 1 € (visible uniquement avec ta clé admin) : choisis le paiement en une fois.';d.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:#B22234;color:#fff;font:600 13px system-ui;padding:9px 14px;border-radius:10px';document.body.appendChild(d);}</script>
 <script src="lamantin-aide.js?v=202612030800" defer></script>
 <script src="typo.js?v=2" defer></script>
+<div class="tn-barre" id="tn-barre" hidden><span><small>Aujourd’hui</small><b id="tn-barre-px"></b></span><button class="tn-btn" type="button" data-suivant="2">Continuer</button></div>
+<script>
+(function(){var bar=document.getElementById('tn-barre'),px=document.getElementById('tn-barre-px'),btn=document.querySelector('[data-etape="1"] [data-suivant="2"]'),ul=document.getElementById('tn-contenu');if(!bar||!btn)return;
+ var mq=matchMedia('(max-width:700px)'),vu=false;
+ function maj(){var c=document.querySelector('[data-etape="1"]'),td=document.querySelector('#tn-ech tr:first-child td:last-child');if(td)px.textContent=td.textContent;bar.hidden=!(mq.matches&&c&&!c.hidden&&!vu);}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vu=e[0].isIntersecting;maj();}).observe(btn);
+ addEventListener('scroll',maj,{passive:true});addEventListener('click',function(){setTimeout(maj,50)});mq.addEventListener&&mq.addEventListener('change',maj);setTimeout(maj,600);
+ if(ul){var plus=document.createElement('button');plus.type='button';plus.className='tn-plus';plus.textContent='Voir tout ce qui est inclus';ul.after(plus);plus.addEventListener('click',function(){ul.classList.add('ouvert');plus.remove();});}
+})();
+</script>
 </body>
 </html>

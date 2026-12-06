@@ -20,7 +20,9 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
 .tn-barre span{display:grid;line-height:1.15}.tn-barre small{font-size:12px;color:#5B6683}.tn-barre b{font-size:18px;color:#0E1B3D}.tn-barre .tn-btn{margin:0}
 :root[data-theme="dark"] .tn-barre{background:rgba(14,22,48,.96);border-color:rgba(255,255,255,.12)}:root[data-theme="dark"] .tn-barre b{color:#fff}
 .tn-plus{display:none;margin:6px 0 0;padding:0;border:0;background:none;color:var(--bleu,#254485);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
-@media(max-width:700px){#tn-contenu:not(.ouvert) li:nth-child(n+5){display:none}.tn-plus{display:block}}</style>
+@media(max-width:700px){#tn-contenu:not(.ouvert) li:nth-child(n+5){display:none}.tn-plus{display:block}}.tn-bonus{border-color:#F0766F!important;background:#FFF5E8!important}.tn-bonus input{accent-color:#F0766F}
+:root[data-theme="dark"] .tn-bonus{background:rgba(240,118,111,.12)!important}
+</style>
 </head>
 <body>
 <header class="bandeau"><div class="in"><nav class="nav" aria-label="Navigation principale">
@@ -191,7 +193,7 @@ var v=function(n){var x=document.querySelector('input[name="'+n+'"]:checked');re
 var val=function(i){return ($(i).value||'').trim()};
 function client(){return {type:v('type'),prenom:val('c-prenom'),nom:val('c-nom'),raison:val('c-raison'),siret:val('c-siret').replace(/\s/g,''),tva:val('c-tva').replace(/\s/g,''),email:val('c-email'),tel:val('c-tel'),adresse:{ligne1:val('c-ligne1'),ligne2:val('c-ligne2'),cp:val('c-cp'),ville:val('c-ville'),pays:$('c-pays').value}}}
 function ech3(t){var a=Math.floor(t/3),r=t-3*a;return [0,1,2].map(function(i){return a+(i<r?1:0)})}
-function eff(){var F=T&&T.formules[v('formule')];if(!F)return F;var o=T.option&&$('k-opt').checked?T.option:null;
+function eff(){var F=T&&T.formules[v('formule')];if(!F)return F;var o=T.option&&$('k-opt').checked&&!(T.bonus&&T.bonus.actif)?T.option:null;
   if(o)F={nom:F.nom+' + Suivi live',montant:F.montant+o.montant,public:F.public+o.montant,echeances:ech3(F.montant+o.montant),contenu:F.contenu.concat([o.nom+' : '+o.detail])};
   /* parrainage : remise du filleul (pas sur un bon cadeau) */
   var rm=PAR&&!kdo()?PAR.remise[v('formule')]||0:0;
@@ -212,6 +214,7 @@ function maj(){
   document.querySelectorAll('[data-px]').forEach(function(el){var X=T.formules[el.dataset.px];el.innerHTML=euro(X.montant)+(X.montant<X.public?'<s>'+euro(X.public)+'</s>':'');});
   if(!F)return;
   if(T.option){$('tn-option').hidden=false;$('opt-px').textContent='+ '+euro(T.option.montant);$('opt-detail').textContent=T.option.detail;}
+  if(T.option&&T.bonus&&T.bonus.actif){$('k-opt').checked=true;$('k-opt').disabled=true;$('tn-option').classList.add('tn-bonus');$('opt-px').innerHTML='<s>'+euro(T.option.montant)+'</s> offert';$('tn-option').querySelector('b').firstChild.textContent='Bonus : Suivi live · ';$('opt-detail').textContent=T.option.detail+' Offert aux 10 premiers inscrits jusqu’au dimanche 13 décembre à minuit (encore '+T.bonus.restants+' place'+(T.bonus.restants>1?'s':'')+').';}
   $('tn-contenu').innerHTML=F.contenu.map(function(x){return '<li>'+x+'</li>'}).join('');
   $('tn-1x').textContent=euro(F.montant)+' aujourd’hui';$('tn-3x').textContent='3 × '+euro(F.echeances[0])+' · total '+euro(F.montant);
   var ech=m==='3x'?F.echeances.map(function(x,i){return '<tr><td>'+(i?'Le '+dateDans(i):'Aujourd’hui')+'</td><td>'+euro(x)+'</td></tr>'}).join('')+'<tr><td><b>Total</b></td><td>'+euro(F.montant)+'</td></tr>':'<tr><td>Aujourd’hui</td><td>'+euro(F.montant)+'</td></tr>';

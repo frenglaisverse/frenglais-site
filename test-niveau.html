@@ -49,6 +49,9 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,t
 .tt-passer{margin-top:14px;background:none;border:0;color:var(--doux);font:14px var(--f-txt);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
 .tt-choix button{font-size:16px}
 .tt-suite-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:8px}.tt-lien{color:var(--doux)}
+
+/* auto-sombre : thème sombre du téléphone, sans bouton */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tt-offre-bonus{background:rgba(240,118,111,.12);color:inherit}:root:not([data-theme="light"]) .tt-fond{opacity:.12}:root:not([data-theme="light"]) .tt-carte,:root:not([data-theme="light"]) .tt-offre,:root:not([data-theme="light"]) #tt-res{background:rgba(14,22,48,.84)}}
 </style>
 <script>/* bug remonté à Paul (sans données personnelles) */(function(){var n=0;function e(m,o){if(n++>2)return;try{fetch('https://courbe-classement.paulodubmx84.workers.dev/liste/erreur',{method:'POST',keepalive:true,body:JSON.stringify({page:location.pathname.split('/').pop()||'index.html',msg:String(m||'').slice(0,300),ou:o||'',nav:navigator.userAgent.slice(0,80)})});}catch(x){}}
 addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.host)<0&&v.filename.indexOf('frenglais')<0)return;e(v.message,(v.filename||'').split('/').pop()+':'+v.lineno);});addEventListener('unhandledrejection',function(v){var r=v.reason;if(r&&/fetch|network|Load failed/i.test(String(r.message||r)))return;e(r&&(r.message||r),'promesse');});})();</script>

@@ -22,6 +22,9 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
 .tn-plus{display:none;margin:6px 0 0;padding:0;border:0;background:none;color:var(--bleu,#254485);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
 @media(max-width:700px){#tn-contenu:not(.ouvert) li:nth-child(n+5){display:none}.tn-plus{display:block}}.tn-bonus{border-color:#F0766F!important;background:#FFF5E8!important}.tn-bonus input{accent-color:#F0766F}
 :root[data-theme="dark"] .tn-bonus{background:rgba(240,118,111,.12)!important}
+
+/* auto-sombre : thème sombre du téléphone, sans bouton */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tn-barre{background:rgba(14,22,48,.96);border-color:rgba(255,255,255,.12)}:root:not([data-theme="light"]) .tn-barre b{color:#fff}:root:not([data-theme="light"]) .tn-bonus{background:rgba(240,118,111,.12)!important}}
 </style>
 </head>
 <body>

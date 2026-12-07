@@ -18,7 +18,14 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
 </head>
 <link rel="canonical" href="https://frenglais.co/introduction.html">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>@font-face{font-family:"Geist";src:url("fonts/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"Geist Mono";src:url("fonts/geist-mono-400.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Geist Mono";src:url("fonts/geist-mono-500.woff2") format("woff2");font-weight:500;font-display:swap}</style>
+<style>@font-face{font-family:"Geist";src:url("fonts/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"Geist Mono";src:url("fonts/geist-mono-400.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Geist Mono";src:url("fonts/geist-mono-500.woff2") format("woff2");font-weight:500;font-display:swap}
+/* auto-sombre : thème sombre du téléphone, sans bouton */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bleu:#6E95F0; --bleu-fonce:#0F1937; --corail:#F28A83; --corail-txt:#F5A39D;
+  --encre:#E8ECF7; --brume:#0E121F; --carte:#141A2A; --trait:#26304D; --doux:#A3AECB;
+  --verre:rgba(110,149,240,.12); --verre-bord:rgba(110,149,240,.45); --ok:#5BC48C; --ko:#C4A1A1;
+  --ok-fond:rgba(91,196,140,.12); --ko-fond:rgba(196,161,161,.12); --chrono-fond:rgba(240,118,111,.16); --chrono-bord:rgba(240,118,111,.35); --chrono-txt:#F5A39D; --irr-ed:#FFB3AE; --irr-s:#B9CCFF; --irr-s-exp:#9DB8FF; color-scheme:dark}:root:not([data-theme="light"]){--marin:#9DB8FF}:root:not([data-theme="light"]) .fusion .bi .fr.t1{background:rgba(240,118,111,.14);border-color:rgba(240,118,111,.5)}}
+</style>
 <title>La Courbe des Temps · Introduction</title>
 <meta name="description" content="Dix minutes offertes, sans inscription : la Courbe des Temps, deux temps et deux codes pour enfin comprendre l’anglais.">
 <meta property="og:type" content="website">

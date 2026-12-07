@@ -725,6 +725,12 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
 </div></header>
 <div class="wrap">
   <nav class="onglets-tb" role="tablist" aria-label="Sections du tableau de bord"><button type="button" role="tab" data-vers="pilotage">Pilotage</button><button type="button" role="tab" data-vers="ventes">Stats</button><button type="button" role="tab" data-vers="eleves">Mes élèves <b class="pastille-n" id="nb-eleves"></b></button><button type="button" role="tab" data-vers="offres">Offres</button></nav>
+  <section data-onglet="pilotage" class="carte" id="ess-mois">
+    <div class="ligne" style="justify-content:space-between"><h2>🗓 Contenu Essentiel</h2><span class="doux petit" id="em-res"></span></div>
+    <div class="pe-appels" id="em-alerte" hidden></div>
+    <p class="doux petit">Règle : toujours 3 mois d'avance, prêts et validés. Le rappel s'allume à partir du 20 de chaque mois s'il en manque.</p>
+    <div id="em-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px"></div>
+  </section>
   <section data-onglet="pilotage" class="carte" id="perso">
     <div class="pe-appels" id="pe-appels" hidden></div>
     <div class="ligne" style="justify-content:space-between"><h2>✉️ Mails perso</h2><span class="doux petit" id="pe-res"></span></div>
@@ -1984,6 +1990,18 @@ setInterval(verif,60000);document.addEventListener('visibilitychange',verif);add
       t.disabled = true; m.textContent = 'Envoi…'; const r = await post('/liste/perso-envoyer', { e: c.dataset.e, objet, txt });
       if (r.ok) { m.textContent = 'Envoyé ✓'; setTimeout(charger, 700); } else { m.textContent = r.erreur || 'Échec'; t.disabled = false; } } });
   charger(); setInterval(() => { if (!document.hidden) charger(); }, 120e3); })();
+</script>
+<script>/* contenu de l'Essentiel : 3 mois d'avance, rappel en fin de mois */
+(() => { const z = document.getElementById('em-liste'); if (!z) return;
+  fetch('/essentiel/mois.json?v=' + Date.now()).then(r => r.json()).then(d => { const M = d.mois || {}, now = new Date();
+    const cle = k => { const x = new Date(now.getFullYear(), now.getMonth() + k, 1); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0'); };
+    const nom = c => new Date(c + '-15').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+    const vise = [1, 2, 3].map(cle), manque = vise.filter(c => !(M[c] && M[c].pret));
+    z.innerHTML = [0, 1, 2, 3, 4, 5].map(k => { const c = cle(k), m = M[c] || {}; return '<div class="pe-c" style="margin:0;' + (m.pret ? 'border-color:#2E8B57' : vise.includes(c) ? 'border-color:#F0766F' : '') + '"><b>' + nom(c) + '</b><span class="doux petit">' + (m.theme || 'thème à choisir') + (m.code ? ' · ' + m.code : '') + '</span><span class="petit" style="color:' + (m.pret ? '#2E8B57' : vise.includes(c) ? '#E0635C' : 'inherit') + '">' + (m.pret ? '✓ prêt' : k === 0 ? 'en cours' : vise.includes(c) ? 'à préparer' : 'plus tard') + '</span></div>'; }).join('');
+    document.getElementById('em-res').textContent = (3 - manque.length) + ' / 3 mois d\'avance prêts';
+    if (manque.length && now.getDate() >= 20) { const a = document.getElementById('em-alerte'); a.hidden = false;
+      a.innerHTML = '<h3>Fin de mois : ' + manque.length + ' mois à préparer</h3><div class="pe-appel"><span>' + manque.map(nom).join(', ') + '. Demande à Claude de rédiger les missions, puis valide-les.</span></div>'; }
+  }).catch(() => {}); })();
 </script>
 </body>
 </html>

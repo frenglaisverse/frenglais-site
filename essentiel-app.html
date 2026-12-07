@@ -113,6 +113,15 @@ h2.grand{font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--cr
 .codes-b button i{position:absolute;inset:0 auto 0 0;width:0;background:rgba(77,123,224,.45);transition:width .7s steps(10)}
 .codes-b button span{position:relative}
 .codes-b.vu button.bon i{background:rgba(79,196,142,.5)}.codes-b.vu button.moi{border-color:var(--jaune)}
+.modes{display:flex;gap:6px;margin-bottom:10px}.modes button{font:600 13px "Geist",sans-serif;padding:7px 12px;border-radius:999px;border:2px solid var(--cadre);background:transparent;color:var(--doux);cursor:pointer}.modes button.on{background:var(--cadre);color:var(--creme)}
+.blocs{display:grid;gap:8px}.fam{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fam small{width:100%;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--doux)}
+.fam button{font:600 14px "Geist",sans-serif;padding:7px 11px;border-radius:6px;border:2px solid var(--cadre);background:var(--nuit3);color:var(--creme);cursor:pointer;box-shadow:0 3px 0 #0B1026}
+.fam:nth-child(2) button{border-color:#7a4a48;background:#3a2230}.fam:nth-child(2) button:hover{border-color:var(--corail)}
+.phrase-b{min-height:48px;margin-top:10px;padding:10px 12px;border-radius:8px;border:2px dashed var(--cadre);font-size:17px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.phrase-b .vide{color:var(--doux);font-weight:400;font-size:14px}.phrase-b span.m{padding:2px 8px;border-radius:4px;background:var(--cadre);cursor:pointer}
+.manatee{display:grid;grid-template-columns:54px 1fr;gap:10px;margin-top:10px;padding:12px;border-radius:8px;background:#F4F1E8;color:#151A3C}
+.manatee img{width:54px;image-rendering:pixelated}.manatee b{font-size:13px}.manatee p{margin:4px 0 8px;font-size:15px}.manatee p del{color:#C24F49}.manatee p ins{color:#2E8C61;text-decoration:none;font-weight:700}
+.man-act{display:flex;gap:6px;flex-wrap:wrap}.man-act button{font:700 12.5px "Geist",sans-serif;padding:8px 12px;border-radius:6px;border:0;background:#dcd6c4;color:#151A3C;cursor:pointer}.man-act button.ok{background:#2E8C61;color:#fff}
 </style>
 </head>
 <body>
@@ -175,10 +184,19 @@ h2.grand{font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--cr
       <div class="opts" id="opts"><button class="opt" data-p="38"><i class="pc"></i><span>call<b>s</b></span><em>38 %</em></button><button class="opt bon" data-p="62"><i class="pc"></i><span>call<b>ed</b></span><em>62 %</em></button></div>
       <p class="expl"><b style="color:var(--vert)">-ED.</b> « Yesterday » place l'action à gauche de T0 sur la Courbe : c'est fini, coupé de maintenant. Le -S, lui, ne vit qu'au T0. 38 % des élèves sont tombés dans le piège.</p>
     </div>
-    <div class="msg-du-jour carte"><small style="font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--jaune)">TON MESSAGE DU JOUR</small>
-      <p style="margin:6px 0 10px;color:var(--doux);font-size:14.5px">Une phrase en anglais avec le code du jour (-ed). Paul la lit avant qu'elle apparaisse.</p>
-      <textarea placeholder="Yesterday I watched…"></textarea>
-      <div class="info"><span>1 message par jour · revient demain</span><button type="button">Envoyer</button></div></div>
+    <div class="msg-du-jour carte" id="mdj"><small style="font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--jaune)">TON MESSAGE DU JOUR</small>
+      <p style="margin:6px 0 10px;color:var(--doux);font-size:14.5px">Une phrase en anglais avec le code du jour (-ed). Manatee la relit avant l'envoi.</p>
+      <div class="modes"><button type="button" class="on" data-m="blocs">Avec les blocs</button><button type="button" data-m="libre">J'écris seul</button></div>
+      <div class="blocs" id="blocs">
+        <div class="fam"><small>QUI ?</small><button>I</button><button>She</button><button>We</button><button>My friend</button></div>
+        <div class="fam"><small>ACTION AU PASSÉ</small><button>watched</button><button>called</button><button>visited</button><button>cooked</button></div>
+        <div class="fam"><small>QUOI, QUI ?</small><button>a film</button><button>my mum</button><button>the stars</button><button>pasta</button></div>
+        <div class="fam"><small>QUAND ?</small><button>yesterday</button><button>last night</button><button>on Sunday</button></div>
+      </div>
+      <div class="phrase-b" id="phrase-b"><span class="vide">Touche les blocs pour construire ta phrase</span></div>
+      <textarea id="libre" placeholder="Yesterday I watched…" hidden></textarea>
+      <div class="manatee" id="manatee" hidden><img src="lamantin-pixel.png" alt=""><div><b>Manatee a relu</b><p id="man-txt"></p><div class="man-act"><button type="button" class="ok" id="man-ok">Envoyer la version corrigée</button><button type="button" id="man-no">Modifier</button></div></div></div>
+      <div class="info"><span>1 message par jour · revient demain</span><button type="button" id="envoyer">Envoyer</button></div></div>
     <h2>Les messages d'hier</h2>
     <p class="sous" style="margin-top:-4px">Quel code porte chaque phrase ? Touche -S ou -ED en bas de la bulle.</p>
     <div class="fil">
@@ -254,6 +272,16 @@ mettre('m1','crayon');
 if(window.FRGcourbe)document.querySelectorAll('.cdt-app').forEach(function(g){g.innerHTML=FRGcourbe({xs:[70,140,210,280],x0:12,x1:330,y:48,k:.2,couleur:'#F4F1E8',couleurRouge:'#F0766F'}).svg;});
 document.querySelectorAll('#opts .opt').forEach(function(o){o.onclick=function(){var w=document.getElementById('opts');if(w.classList.contains('vu'))return;o.classList.add('moi');w.classList.add('vu');w.querySelectorAll('.opt').forEach(function(x){x.querySelector('.pc').style.width=x.dataset.p+'%';});};});
 document.querySelectorAll('.codes-b button').forEach(function(bt){bt.onclick=function(){var w=bt.parentNode;if(w.classList.contains('vu'))return;bt.classList.add('moi');w.classList.add('vu');w.querySelectorAll('button').forEach(function(x){if(x.dataset.c===w.dataset.bon)x.classList.add('bon');x.querySelector('i').style.width=x.dataset.p+'%';x.querySelector('span').textContent=(x.dataset.c==='s'?'-S ':'-ED ')+x.dataset.p+' %';});};});
+(function(){var ph=[],pb=document.getElementById('phrase-b'),lib=document.getElementById('libre'),bl=document.getElementById('blocs'),mode='blocs';
+ function rendu(){pb.innerHTML=ph.length?ph.map(function(w,i){return '<span class="m" data-i="'+i+'">'+w+'</span>'}).join(''):'<span class="vide">Touche les blocs pour construire ta phrase</span>';pb.querySelectorAll('.m').forEach(function(m){m.onclick=function(){ph.splice(+m.dataset.i,1);rendu();};});}
+ bl.querySelectorAll('.fam button').forEach(function(b){b.onclick=function(){ph.push(b.textContent);rendu();};});
+ document.querySelectorAll('.modes button').forEach(function(b){b.onclick=function(){mode=b.dataset.m;document.querySelectorAll('.modes button').forEach(function(x){x.classList.toggle('on',x===b)});bl.hidden=pb.hidden=mode!=='blocs';lib.hidden=mode==='blocs';};});
+ document.getElementById('envoyer').onclick=function(){var t=mode==='blocs'?ph.join(' '):lib.value.trim();if(!t)return;
+  var m=document.getElementById('manatee'),tx=document.getElementById('man-txt');m.hidden=false;
+  if(/yesterday|last night|on sunday/i.test(t)&&/\b(watch|call|visit|cook)\b/i.test(t)){tx.innerHTML='Presque ! Avec « yesterday », on est en T-1 : <del>'+t.match(/\b(watch|call|visit|cook)\b/i)[0]+'</del> → <ins>'+t.match(/\b(watch|call|visit|cook)\b/i)[0]+'ed</ins>.';}
+  else{var c=t.charAt(0).toUpperCase()+t.slice(1).replace(/\s*$/,'');if(!/[.!?]$/.test(c))c+='.';tx.innerHTML='Parfait, le code -ED est bien là. J\u2019ajoute juste la majuscule et le point : <ins>'+c+'</ins>';}};
+ document.getElementById('man-ok').onclick=function(){document.getElementById('mdj').innerHTML='<small style="font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--jaune)">TON MESSAGE DU JOUR</small><p style="margin:8px 0 0">✓ Envoyé ! Il apparaît dans le salon. Rendez-vous demain pour le suivant.</p>';};
+ document.getElementById('man-no').onclick=function(){document.getElementById('manatee').hidden=true;};})();
 document.querySelectorAll('.onglets button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.onglets button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.ecran').forEach(function(e){e.classList.toggle('on',e.dataset.e===b.dataset.v)});window.scrollTo(0,0);};});
 </script>
 </body>

@@ -1,0 +1,17 @@
+{
+  "note": "Contenu de l'Essentiel, mois par mois. « pret » passe à true quand les missions du mois sont écrites et validées par Paul. Règle : toujours 3 mois d'avance.",
+  "mois": {
+    "2027-01": { "theme": "L'espace", "code": "T-1, le passé", "pret": false },
+    "2027-02": { "theme": "Londres", "code": "T0, le présent", "pret": false },
+    "2027-03": { "theme": "Miami", "code": "BE + -ING", "pret": false },
+    "2027-04": { "theme": "L'océan", "code": "Repères et codes", "pret": false },
+    "2027-05": { "theme": "New York", "code": "T-1, le passé", "pret": false },
+    "2027-06": { "theme": "L'Australie", "code": "T0, le présent", "pret": false },
+    "2027-07": { "theme": "Les îles", "code": "BE + -ING", "pret": false },
+    "2027-08": { "theme": "Les Rocheuses", "code": "Révisions et défis", "pret": false },
+    "2027-09": { "theme": "Oxford", "code": "Repères et codes", "pret": false },
+    "2027-10": { "theme": "Halloween à Salem", "code": "T-1, le passé", "pret": false },
+    "2027-11": { "theme": "Thanksgiving", "code": "T0, le présent", "pret": false },
+    "2027-12": { "theme": "Noël en Laponie", "code": "Bilan de l'année", "pret": false }
+  }
+}

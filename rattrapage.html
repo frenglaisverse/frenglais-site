@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Rattraper ma série · Frenglais</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=202612030800">
+<style>
+.ra{max-width:620px;margin:0 auto;padding:28px 18px 60px}
+.ra-carte{border:1px solid var(--trait);border-radius:20px;background:var(--carte);padding:22px;display:grid;gap:14px}
+.ra-sur{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#E0635C;font-weight:700}
+.ra h1{margin:0;font-size:26px}.ra p{margin:0;line-height:1.55}
+.ra-barre{height:6px;border-radius:6px;background:var(--trait);overflow:hidden}.ra-barre i{display:block;height:100%;background:linear-gradient(90deg,#4C7BEA,#F0766F);transition:width .3s}
+.ra-q{font-size:20px;line-height:1.4}.ra-txt{font-size:15px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#4C7BEA 8%,transparent)}
+.ra-ch{display:grid;gap:8px}.ra-ch button{font:600 16px var(--f-txt);padding:14px;border-radius:14px;border:1.5px solid var(--trait);background:transparent;color:var(--encre);cursor:pointer;text-align:left}
+.ra-ch button.ok{border-color:#2E8B57;background:rgba(46,139,87,.12)}.ra-ch button.ko{border-color:#E0635C;background:rgba(224,99,92,.12)}
+.ra-go{font:700 16px var(--f-txt);padding:14px 20px;border:0;border-radius:999px;background:#254485;color:#fff;cursor:pointer;justify-self:start;text-decoration:none}
+.ra-exp{font-size:14px;color:var(--doux)}
+</style>
+</head>
+<body>
+<main class="ra"><div class="ra-carte" id="z"><p class="ra-sur">Série de jours</p><h1>Un instant…</h1></div></main>
+<script src="test-donnees.js?v=1"></script>
+<script>
+(function(){var API='https://courbe-classement.paulodubmx84.workers.dev',z=document.getElementById('z');
+ var S=null,F=null;try{S=JSON.parse(localStorage.getItem('frg-session')||'null');F=(JSON.parse(localStorage.getItem('frg-eleve')||'{}')||{}).formule;}catch(e){}
+ var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var page=function(h){z.innerHTML='<p class="ra-sur">Série de jours</p>'+h;};
+ if(!S||!S.jeton){page('<h1>Connecte-toi d’abord</h1><p>Le rattrapage se fait depuis ton espace élève.</p><a class="ra-go" href="espace-eleve.html">Mon espace</a>');return;}
+ var post=function(b){return fetch(API+'/eleve/serie',{method:'POST',body:JSON.stringify(Object.assign({jeton:S.jeton},b))}).then(function(r){return r.json()})};
+ var dfr=function(d){return new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})};
+ post({act:'lire'}).then(function(r){var v=r&&r.serie;
+  if(!v||!v.recup){page('<h1>Rien à rattraper</h1><p>'+(v&&v.n?'Ta série tient : '+v.n+' jour'+(v.n>1?'s':'')+'. ':'')+'Le rattrapage n’est possible que pour un seul jour manqué, dans les 48 h.</p><a class="ra-go" href="espace-eleve.html">Retour</a>');return;}
+  page('<h1>Rattrape le '+dfr(v.recup.manque)+'</h1><p>10 questions sur les codes de la Courbe. Il faut un <b>sans-faute</b> : une seule erreur et le rattrapage est perdu. Tu as jusqu’au '+dfr(v.recup.limite)+' au soir.</p><p>En jeu : <b>+'+v.recup.gagne+' jour'+(v.recup.gagne>1?'s</b> rendus':'</b> rendu')+' à ta série.</p><button class="ra-go" type="button" id="go">Je me lance</button>');
+  document.getElementById('go').onclick=lancer;});
+ function banque(){var T=window.TESTS||{},max=F==='essentiel'?4:8,out=[];
+  ['entree','sortie'].forEach(function(f){var x=T[f]||{};['A1','A2','B1'].forEach(function(n){(x[n]||[]).forEach(function(it){var m=+(String(it[6]||'').split('|')[1]||0);if(it[3]==='structure'&&m&&m<=max&&!/\.mp3$/.test(it[4]||''))out.push(it);});});});
+  for(var i=out.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=out[i];out[i]=out[j];out[j]=t;}return out.slice(0,10);}
+ function lancer(){var Q=banque(),k=0;if(Q.length<10){page('<h1>Indisponible</h1><p>Le rattrapage n’a pas pu se préparer. Écris à contact@frenglais.co.</p>');return;}
+  function une(){var it=Q[k],o=it[1].map(function(t,i){return {t:t,ok:i===it[2]}});for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=o[i];o[i]=o[j];o[j]=t;}
+   page('<div class="ra-barre"><i style="width:'+(k*10)+'%"></i></div><p class="ra-exp">Question '+(k+1)+' sur 10</p><div class="ra-q">'+it[0]+'</div>'+(it[4]?'<div class="ra-txt">'+esc(it[4])+'</div>':'')+'<div class="ra-ch">'+o.map(function(x,i){return '<button type="button" data-i="'+i+'">'+x.t+'</button>'}).join('')+'</div><div id="ex"></div>');
+   z.querySelectorAll('.ra-ch button').forEach(function(b){b.onclick=function(){var x=o[+b.dataset.i];z.querySelectorAll('.ra-ch button').forEach(function(c){c.disabled=true;if(o[+c.dataset.i].ok)c.classList.add('ok');});
+    if(!x.ok){b.classList.add('ko');document.getElementById('ex').innerHTML='<p class="ra-exp">'+it[5]+'</p>';setTimeout(function(){fin(k,10)},1600);return;}
+    k++;setTimeout(function(){k<10?une():fin(10,10)},500);};});}
+  une();}
+ function fin(sc,tot){if(sc<tot){page('<h1>Raté, de peu</h1><p>Une erreur à la question '+(sc+1)+'. Le rattrapage exige un sans-faute, et il est maintenant perdu : ta série repart de zéro. Bonne nouvelle, une nouvelle série commence dès aujourd’hui.</p><a class="ra-go" href="espace-eleve.html">Retour à mon espace</a>');
+   post({act:'rattrapage',score:sc,total:tot}).catch(function(){});return;}
+  post({act:'rattrapage',score:sc,total:tot}).then(function(r){if(r&&r.ok){try{localStorage.setItem('frg-serie',JSON.stringify(r.serie))}catch(e){}
+    page('<h1>Sans-faute ! 🔥</h1><p>Ta série est sauvée : <b>'+r.serie.n+' jour'+(r.serie.n>1?'s':'')+'</b>.'+(r.serie.auj?'':' Pense à valider aujourd’hui aussi.')+'</p><a class="ra-go" href="espace-eleve.html">Retour à mon espace</a>');}
+   else page('<h1>Oups</h1><p>'+esc((r&&r.erreur)||'Erreur inconnue.')+'</p><a class="ra-go" href="espace-eleve.html">Retour</a>');}).catch(function(){page('<h1>Connexion impossible</h1><p>Réessaie dans un instant : ton sans-faute n’a pas encore été enregistré.</p>');});}
+})();
+</script>
+</body>
+</html>

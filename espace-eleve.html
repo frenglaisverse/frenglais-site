@@ -217,7 +217,7 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
   <div class="ts-flamme" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="tsf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E0635C"/><stop offset="1" stop-color="#F9B27C"/></linearGradient></defs><path fill="url(#tsf)" d="M12 2.5c.6 3-1.6 4.6-2.9 6.4C7.6 10.9 7 12.4 7 14.2A5 5 0 0 0 12 19.5a5 5 0 0 0 5-5.3c0-2.2-1.1-3.6-2-4.7-.3 1.2-1 2-1.9 2.4.4-3.3-.4-6.6-1.1-9.4Z"/><path fill="#FFE3C4" opacity=".85" d="M12 12.6c-.9 1.1-1.8 2-1.8 3.3a1.8 1.8 0 0 0 3.6 0c0-1.2-.9-2-1.8-3.3Z"/></svg></div>
   <div class="ts-tete"><span class="ts-n" id="ts-n">0 jour</span><span class="ts-info" id="ts-info">Votre série</span></div>
   <div class="ts-jours" id="ts-jours"></div>
-  <p class="ts-msg" id="ts-msg">Un module, un entraînement, la Minute Courbe ou la Courbe du jour : votre journée compte.</p>
+  <p class="ts-msg" id="ts-msg">Un module, un entraînement, la Minute Courbe ou la Courbe du jour : ta journée compte.</p>
   <div class="ts-palier" id="ts-palier"></div>
 </div>
 <div class="tb-abo" id="abonnement" hidden>
@@ -382,10 +382,11 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
   const serieAff=v=>{ const z=document.getElementById('tb-serie'); if(!z||!v) return; z.hidden=false; try{ localStorage.setItem('frg-serie',JSON.stringify(v)); }catch(e){}
     const n=v.n||0, J=['D','L','M','M','J','V','S'], jour=v.jour||new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'}), H=new Set(v.h||[]), G=new Set(v.gu||[]);
     z.classList.toggle('eteinte', !n); document.getElementById('ts-n').textContent=n+' jour'+(n>1?'s':'');
-    document.getElementById('ts-info').textContent=(v.max>n?'record '+v.max+' · ':'')+(v.g?v.g+' gel'+(v.g>1?'s':'')+' en réserve':'gel : 1 tous les 7 jours');
+    document.getElementById('ts-info').textContent=v.max?'record : '+v.max+' jour'+(v.max>1?'s':''):'ta meilleure série s\'affichera ici';
     let h=''; for(let k=6;k>=0;k--){ const d=new Date(Date.parse(jour+'T12:00:00Z')-k*864e5), ds=d.toISOString().slice(0,10), c=H.has(ds)?'ok':G.has(ds)?'gel':(k===0?'auj':'');
       h+='<span><i class="'+c+'">'+(c==='ok'?'✓':c==='gel'?'❄':'')+'</i>'+J[d.getUTCDay()]+'</span>'; }
     document.getElementById('ts-jours').innerHTML=h;
+    if (v.recup) { const dj=d0=>new Date(d0+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long'}); document.getElementById('ts-msg').innerHTML='Tu as manqué '+dj(v.recup.manque)+'. <a href="rattrapage.html"><b>Rattrape-le</b></a> avec un sans-faute (10 questions), jusqu\'à '+dj(v.recup.limite)+' soir : +'+v.recup.gagne+' jour'+(v.recup.gagne>1?'s':'')+' en jeu.'; } else
     document.getElementById('ts-msg').textContent = v.auj ? 'Journée validée. À demain pour garder la flamme.' : n ? 'Validez aujourd\'hui pour passer à '+(n+1)+' jours : un module, un entraînement, la Minute Courbe ou la Courbe du jour.' : 'Lancez votre série : un module, un entraînement, la Minute Courbe ou la Courbe du jour suffit.';
     const P=[7,30,100,365], cible=P.find(p=>p>n)||n+100, avant=[0,...P].filter(p=>p<=n).pop()||0;
     document.getElementById('ts-palier').innerHTML='<span>Prochain palier : '+cible+' jours · encore '+(cible-n)+'</span><b><i style="width:'+Math.round((n-avant)/(cible-avant)*100)+'%"></i></b>'; };

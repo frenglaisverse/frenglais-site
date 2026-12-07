@@ -728,8 +728,8 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
   <section data-onglet="pilotage" class="carte" id="perso">
     <div class="pe-appels" id="pe-appels" hidden></div>
     <div class="ligne" style="justify-content:space-between"><h2>✉️ Mails perso</h2><span class="doux petit" id="pe-res"></span></div>
-    <p class="doux petit">Rédigés par Claude dans ton ton, à partir du test de chaque contact. Relis, modifie si besoin, envoie : ça part de contact@, en texte simple, signé Paul. Seulement les contacts qui ont accepté les mails.</p>
-    <div class="pe-filtres"><button type="button" class="btn btn-sec" data-pe="brouillon">À envoyer</button><button type="button" class="btn btn-sec" data-pe="envoye">Envoyés</button><button type="button" class="btn btn-sec" data-pe="sans">Sans brouillon</button></div>
+    <p class="doux petit">Partent automatiquement, dans ton ton, 2 jours après le test : 25 par jour au plus, entre 10 h et 19 h, jamais le même jour qu'un autre mail. Texte simple depuis contact@, signé Paul, seulement aux contacts qui ont accepté les mails. « Ignorer » bloque un envoi ; un brouillon en attente peut être modifié avant son départ.</p>
+    <div class="pe-filtres"><button type="button" class="btn btn-sec" data-pe="brouillon">À envoyer</button><button type="button" class="btn btn-sec" data-pe="envoye">Envoyés</button><button type="button" class="btn btn-sec" data-pe="sans">En attente</button></div>
     <div id="pe-liste"></div>
   </section>
   <section data-onglet="pilotage" class="carte">
@@ -1972,7 +1972,7 @@ setInterval(verif,60000);document.addEventListener('visibilitychange',verif);add
     Z.innerHTML = L.length ? L.map(c => '<div class="pe-c ' + (c.m ? c.m.etat : '') + '" data-e="' + esc(c.e) + '"><div class="pe-qui"><b>' + esc(c.p || '(sans prénom)') + '</b><span class="doux">' + esc(c.e) + '</span>' + (c.niveau ? '<span>' + esc(c.niveau) + '</span>' : '') + (c.err && c.err.length ? '<span class="doux">erreurs : ' + esc(c.err.join(', ')) + '</span>' : '') + '</div>'
       + (c.m ? '<input value="' + esc(c.m.objet) + '" aria-label="Objet"' + (c.m.etat === 'envoye' ? ' readonly' : '') + '><textarea aria-label="Texte"' + (c.m.etat === 'envoye' ? ' readonly' : '') + '>' + esc(c.m.txt) + '</textarea>'
         + (c.m.etat === 'brouillon' ? '<div class="pe-act"><button type="button" class="btn" data-env>Envoyer</button><button type="button" class="btn btn-sec" data-ign>Ignorer</button><span class="pe-msg doux">[APPEL] devient le lien « Oui, je veux mon appel de 15 min »</span></div>' : '<p class="doux petit">' + (c.m.etat === 'envoye' ? 'Envoyé le ' : 'Ignoré le ') + quand(c.m.t) + '</p>')
-        : '<p class="doux petit">Pas encore de brouillon : Claude les rédige par lots.</p>') + '</div>').join('') : '<p class="doux">Rien ici pour l\'instant.</p>'; }
+        : '<div class="pe-act"><span class="doux petit">Partira automatiquement, rédigé au moment de l\'envoi selon son niveau et ses erreurs.</span><button type="button" class="btn btn-sec" data-ign>Ne pas envoyer</button></div>') + '</div>').join('') : '<p class="doux">Rien ici pour l\'instant.</p>'; }
   async function charger(){ if (!cle()) return; const r = await post('/liste/perso', {}); if (!r.ok) { $('pe-res').textContent = r.erreur || ''; return; } D = r; appels(); liste(); }
   document.addEventListener('click', async ev => { const t = ev.target;
     if (t.dataset && t.dataset.pe) { vue = t.dataset.pe; if (D) liste(); return; }

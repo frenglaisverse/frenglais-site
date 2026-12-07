@@ -715,6 +715,11 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
 .pe-c input,.pe-c textarea{font:15px/1.5 inherit;font-family:inherit;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--trait);background:transparent;color:inherit}
 .pe-c textarea{min-height:220px;resize:vertical}.pe-c .pe-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pe-c .pe-msg{font-size:13px}
 .pe-c.envoye{opacity:.7}
+body[data-vue]:not([data-vue="mails"]) [data-onglet="mails"]{display:none!important}body[data-vue="mails"] [data-onglet]:not([data-onglet="mails"]){display:none!important}
+.ml-tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.ml-tuile{border:1px solid var(--trait);border-radius:14px;padding:12px 14px;display:grid;gap:2px}.ml-tuile b{font-size:26px;line-height:1.1}.ml-tuile span{font-size:13px;color:var(--doux)}
+.ml-l{display:grid;gap:6px}.ml-l details{border:1px solid var(--trait);border-radius:12px;padding:9px 12px}.ml-l summary{cursor:pointer;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:14px}
+.ml-l pre{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;margin:8px 0 0}
 .ab-compte{position:relative;display:inline-grid;place-items:center;min-width:44px;height:36px;padding:0 10px;border-radius:12px;background:#254485;color:#fff;font-size:20px;font-weight:800}
 .ab-compte i{position:absolute;top:-9px;right:-12px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#FF3B30;color:#fff;font:700 13px/24px -apple-system,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--carte,#fff);animation:ab-pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes ab-pop{0%{transform:scale(0)}100%{transform:scale(1)}}
@@ -727,25 +732,8 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
   <span class="actions-bandeau"><a class="btn btn-mail" href="https://github.com/frenglaisverse/frenglais-site" target="_blank" rel="noopener" aria-label="Le code du site sur GitHub, nouvel onglet"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:5px;fill:currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub ↗</a> <a class="btn btn-mail" href="https://mail.zoho.eu/zm/#mail/views/all" target="_blank" rel="noopener" aria-label="Mes mails (Zoho), nouvel onglet">✉︎ Mes mails <b class="pastille" id="mail-n" hidden></b> ↗</a></span>
 </div></header>
 <div class="wrap">
-  <nav class="onglets-tb" role="tablist" aria-label="Sections du tableau de bord"><button type="button" role="tab" data-vers="pilotage">Pilotage</button><button type="button" role="tab" data-vers="ventes">Stats</button><button type="button" role="tab" data-vers="eleves">Mes élèves <b class="pastille-n" id="nb-eleves"></b></button><button type="button" role="tab" data-vers="offres">Offres</button></nav>
-  <section data-onglet="pilotage" class="carte" id="abonnes">
-    <div class="ligne" style="justify-content:space-between;align-items:center"><h2 style="display:flex;align-items:center;gap:10px">🌱 Joueurs Essentiel <span class="ab-compte" id="ab-compte">0<i id="ab-pastille" hidden></i></span></h2><span class="doux petit" id="ab-res"></span></div>
-    <div id="ab-liste"></div>
-    <p style="margin-top:10px"><button type="button" class="btn btn-sec" id="ab-test">Tester : faux abonné + notification (5 min)</button> <span class="doux petit" id="ab-msg"></span></p>
-  </section>
-  <section data-onglet="pilotage" class="carte" id="ess-mois">
-    <div class="ligne" style="justify-content:space-between"><h2>🗓 Contenu Essentiel</h2><span class="doux petit" id="em-res"></span></div>
-    <div class="pe-appels" id="em-alerte" hidden></div>
-    <p class="doux petit">Chaque mois : une review d'1 h du mois suivant. Tous les 3 mois : on construit les 3 mois suivants. Règle : toujours 3 mois d'avance, prêts et validés ; le rappel s'allume dès le 20 du mois s'il en manque.</p>
-    <div id="em-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px"></div>
-  </section>
-  <section data-onglet="pilotage" class="carte" id="perso">
-    <div class="pe-appels" id="pe-appels" hidden></div>
-    <div class="ligne" style="justify-content:space-between"><h2>✉️ Mails perso</h2><span class="doux petit" id="pe-res"></span></div>
-    <p class="doux petit">Partent automatiquement, dans ton ton, 2 jours après le test : 25 par jour au plus, entre 10 h et 19 h, jamais le même jour qu'un autre mail. Texte simple depuis contact@, signé Paul, seulement aux contacts qui ont accepté les mails. « Ignorer » bloque un envoi ; un brouillon en attente peut être modifié avant son départ.</p>
-    <div class="pe-filtres"><button type="button" class="btn btn-sec" data-pe="brouillon">À envoyer</button><button type="button" class="btn btn-sec" data-pe="envoye">Envoyés</button><button type="button" class="btn btn-sec" data-pe="sans">En attente</button></div>
-    <div id="pe-liste"></div>
-  </section>
+  <nav class="onglets-tb" role="tablist" aria-label="Sections du tableau de bord"><button type="button" role="tab" data-vers="pilotage">Pilotage</button><button type="button" role="tab" data-vers="ventes">Stats</button><button type="button" role="tab" data-vers="eleves">Mes élèves <b class="pastille-n" id="nb-eleves"></b></button><button type="button" role="tab" data-vers="offres">Offres</button><button type="button" role="tab" data-vers="mails">Mails <b class="pastille-n" id="nb-appels"></b></button></nav>
+  <div data-onglet="pilotage" class="pe-appels" id="pe-appels" hidden></div>
   <section data-onglet="pilotage" class="carte">
     <div class="ligne" style="justify-content:space-between"><h2>Vue d'ensemble</h2><span class="doux petit" id="vue-date"></span></div>
     <div id="vue-rappel"></div>
@@ -766,6 +754,24 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
       <div class="acces-g"><p>Technique</p><div><a class="tuile" style="--c:#6B5BD2" data-stripe="" href="https://dashboard.stripe.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Stripe</span></a><a class="tuile" style="--c:#6B5BD2" href="https://dash.cloudflare.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></svg><span>Cloudflare</span></a><a class="tuile" style="--c:#6B5BD2" href="https://github.com/frenglaisverse/frenglais-site" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg><span>GitHub</span></a><a class="tuile" style="--c:#6B5BD2" href="https://manage.wix.com/account/domains" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span>Domaine (Wix)</span></a></div></div>
       <div class="acces-g"><p>Réseaux et livre</p><div><a class="tuile" style="--c:#E0685F" href="https://www.instagram.com/paulowfrenglais/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram</span></a><a class="tuile" style="--c:#E0685F" href="https://www.tiktok.com/@paulowfrenglais" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>TikTok</span></a><a class="tuile" style="--c:#E0685F" href="https://kdp.amazon.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg><span>Amazon KDP</span></a></div></div>
     </div>
+  </section>
+  <section data-onglet="pilotage" class="carte" id="ess-mois">
+    <div class="ligne" style="justify-content:space-between"><h2>🗓 Contenu Essentiel</h2><span class="doux petit" id="em-res"></span></div>
+    <div class="pe-appels" id="em-alerte" hidden></div>
+    <p class="doux petit">Chaque mois : une review d'1 h du mois suivant. Tous les 3 mois : on construit les 3 mois suivants. Règle : toujours 3 mois d'avance, prêts et validés ; le rappel s'allume dès le 20 du mois s'il en manque.</p>
+    <div id="em-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px"></div>
+  </section>
+  <section data-onglet="pilotage" class="carte" id="abonnes">
+    <div class="ligne" style="justify-content:space-between;align-items:center"><h2 style="display:flex;align-items:center;gap:10px">🌱 Joueurs Essentiel <span class="ab-compte" id="ab-compte">0<i id="ab-pastille" hidden></i></span></h2><span class="doux petit" id="ab-res"></span></div>
+    <div id="ab-liste"></div>
+    <p style="margin-top:10px"><button type="button" class="btn btn-sec" id="ab-test">Tester : faux abonné + notification (5 min)</button> <span class="doux petit" id="ab-msg"></span></p>
+  </section>
+  <section data-onglet="mails" class="carte" id="perso">
+    <div class="ligne" style="justify-content:space-between"><h2>✉️ Mails perso</h2><span class="doux petit" id="pe-res"></span></div>
+    <p class="doux petit">Tout part seul, dans ton ton, 2 jours après le test : 25 par jour au plus, entre 10 h et 19 h, jamais le même jour qu'un autre mail, seulement aux contacts qui ont accepté les mails. Rien à faire ici : c'est juste pour voir.</p>
+    <div class="ml-tuiles" id="ml-tuiles"></div>
+    <div class="pe-filtres"><button type="button" class="btn btn-sec" data-pe="envoye">Envoyés</button><button type="button" class="btn btn-sec" data-pe="sans">Programmés</button><button type="button" class="btn btn-sec" data-pe="ignore">Bloqués</button></div>
+    <div class="ml-l" id="pe-liste"></div>
   </section>
 
 
@@ -1851,7 +1857,7 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
     const montrer = v => { bts.forEach(b => b.setAttribute('aria-selected', b.dataset.vers === v)); document.body.dataset.vue = v;
       try { localStorage.setItem('frg-onglet-tb', v); } catch (e) {} history.replaceState(null, '', v === 'pilotage' ? location.pathname : '#' + v); };
     bts.forEach(b => b.addEventListener('click', () => montrer(b.dataset.vers)));
-    let v = ['#eleves', '#offres', '#ventes'].includes(location.hash) ? location.hash.slice(1) : 'pilotage'; try { if (!location.hash) v = localStorage.getItem('frg-onglet-tb') || 'pilotage'; } catch (e) {} if (!bts.some(b => b.dataset.vers === v)) v = 'pilotage';
+    let v = ['#eleves', '#offres', '#ventes', '#mails'].includes(location.hash) ? location.hash.slice(1) : 'pilotage'; try { if (!location.hash) v = localStorage.getItem('frg-onglet-tb') || 'pilotage'; } catch (e) {} if (!bts.some(b => b.dataset.vers === v)) v = 'pilotage';
     montrer(v); window.FRGOnglet = montrer; })();
 
   /* classements : flèche pour faire défiler, masquée quand tout est visible ou en bas */
@@ -1969,34 +1975,31 @@ if(FRG.lire('frg-cle-tableau',''))appel({}).then(rendre);})();
 function verif(){if(document.hidden||j()===d0)return;var a=document.activeElement;if(document.querySelector('.pf-in.sale')||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return;location.reload();}
 setInterval(verif,60000);document.addEventListener('visibilitychange',verif);addEventListener('focus',verif);})();
 </script>
-<script>/* mails perso : brouillons de Claude, relus et envoyés par Paul ; demandes d'appel en alerte */
+<script>/* mails perso : envoi automatique, onglet Mails en lecture seule ; demandes d'appel en alerte sur Pilotage */
 (() => { const API = 'https://courbe-classement.paulodubmx84.workers.dev', $ = id => document.getElementById(id), cle = () => FRG.lire('frg-cle-tableau', '');
-  let D = null, vue = 'brouillon';
+  let D = null, vue = 'envoye';
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const post = (r, b) => fetch(API + r, { method: 'POST', body: JSON.stringify(Object.assign({ cle: cle() }, b)) }).then(x => x.json()).catch(() => ({ erreur: 'serveur injoignable' }));
   const quand = t => new Date(t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const etat = c => !c.m || c.m.etat === 'brouillon' ? 'sans' : c.m.etat === 'envoye' ? 'envoye' : 'ignore';
   function appels(){ const z = $('pe-appels'), A = (D.appels || []).filter(a => !a.fait);
-    z.hidden = !A.length; if (!A.length) return;
+    $('nb-appels').textContent = A.length || ''; z.hidden = !A.length; if (!A.length) return;
     z.innerHTML = '<h3>' + A.length + ' demande' + (A.length > 1 ? 's' : '') + ' d\'appel à rappeler</h3>' + A.map(a => '<div class="pe-appel"><span><b>' + esc(a.p || a.e) + '</b>' + (a.niveau ? ' · ' + esc(a.niveau) : '') + ' · <a href="mailto:' + esc(a.e) + '">' + esc(a.e) + '</a> · ' + quand(a.t) + '</span><button type="button" class="btn btn-sec" data-fait="' + esc(a.e) + '">Rappelé ✓</button></div>').join(''); }
-  function liste(){ const C = D.contacts || [], Z = $('pe-liste');
-    const nb = k => C.filter(c => k === 'sans' ? !c.m : c.m && c.m.etat === k).length;
-    $('pe-res').textContent = nb('brouillon') + ' à envoyer · ' + nb('envoye') + ' envoyés · ' + C.length + ' contacts';
+  function liste(){ const C = D.contacts || [], nb = k => C.filter(c => etat(c) === k).length;
+    const auj = new Date().toDateString(), jour = C.filter(c => c.m && c.m.etat === 'envoye' && new Date(c.m.t).toDateString() === auj).length;
+    const A = D.appels || [];
+    $('ml-tuiles').innerHTML = [[nb('envoye'), 'ont reçu leur mail'], [jour, 'envoyés aujourd\'hui'], [nb('sans'), 'programmés (partiront seuls)'], [A.length, 'ont demandé un appel'], [nb('ignore'), 'bloqués'], [C.length, 'contacts au total']].map(([n, l]) => '<div class="ml-tuile"><b>' + n + '</b><span>' + l + '</span></div>').join('');
+    $('pe-res').textContent = 'mis à jour ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
     document.querySelectorAll('[data-pe]').forEach(b => { b.classList.toggle('on', b.dataset.pe === vue); b.textContent = b.textContent.replace(/ \(\d+\)$/, '') + ' (' + nb(b.dataset.pe) + ')'; });
-    const L = C.filter(c => vue === 'sans' ? !c.m : c.m && c.m.etat === vue);
-    Z.innerHTML = L.length ? L.map(c => '<div class="pe-c ' + (c.m ? c.m.etat : '') + '" data-e="' + esc(c.e) + '"><div class="pe-qui"><b>' + esc(c.p || '(sans prénom)') + '</b><span class="doux">' + esc(c.e) + '</span>' + (c.niveau ? '<span>' + esc(c.niveau) + '</span>' : '') + (c.err && c.err.length ? '<span class="doux">erreurs : ' + esc(c.err.join(', ')) + '</span>' : '') + '</div>'
-      + (c.m ? '<input value="' + esc(c.m.objet) + '" aria-label="Objet"' + (c.m.etat === 'envoye' ? ' readonly' : '') + '><textarea aria-label="Texte"' + (c.m.etat === 'envoye' ? ' readonly' : '') + '>' + esc(c.m.txt) + '</textarea>'
-        + (c.m.etat === 'brouillon' ? '<div class="pe-act"><button type="button" class="btn" data-env>Envoyer</button><button type="button" class="btn btn-sec" data-ign>Ignorer</button><span class="pe-msg doux">[APPEL] devient le lien « Oui, je veux mon appel de 15 min »</span></div>' : '<p class="doux petit">' + (c.m.etat === 'envoye' ? 'Envoyé le ' : 'Ignoré le ') + quand(c.m.t) + '</p>')
-        : '<div class="pe-act"><span class="doux petit">Partira automatiquement, rédigé au moment de l\'envoi selon son niveau et ses erreurs.</span><button type="button" class="btn btn-sec" data-ign>Ne pas envoyer</button></div>') + '</div>').join('') : '<p class="doux">Rien ici pour l\'instant.</p>'; }
+    const L = C.filter(c => etat(c) === vue).sort((x, y) => ((y.m && y.m.t) || 0) - ((x.m && x.m.t) || 0));
+    const qui = c => '<b>' + esc(c.p || '(sans prénom)') + '</b><span class="doux">' + esc(c.e) + '</span>' + (c.niveau ? '<span>' + esc(c.niveau) + '</span>' : '');
+    $('pe-liste').innerHTML = L.length ? L.map(c => c.m && vue !== 'sans'
+      ? '<details><summary>' + qui(c) + '<span class="doux petit">' + (vue === 'envoye' ? 'envoyé le ' : 'bloqué le ') + quand(c.m.t) + '</span></summary>' + (c.m.objet ? '<pre><b>' + esc(c.m.objet) + '</b>\n\n' + esc(c.m.txt || '') + '</pre>' : '') + '</details>'
+      : '<details><summary>' + qui(c) + '<span class="doux petit">partira seul, rédigé selon son niveau et ses erreurs</span></summary></details>').join('') : '<p class="doux">Rien ici pour l\'instant.</p>'; }
   async function charger(){ if (!cle()) return; const r = await post('/liste/perso', {}); if (!r.ok) { $('pe-res').textContent = r.erreur || ''; return; } D = r; appels(); liste(); }
   document.addEventListener('click', async ev => { const t = ev.target;
     if (t.dataset && t.dataset.pe) { vue = t.dataset.pe; if (D) liste(); return; }
-    if (t.dataset && t.dataset.fait) { t.disabled = true; await post('/liste/appel-fait', { e: t.dataset.fait }); charger(); return; }
-    const c = t.closest && t.closest('.pe-c'); if (!c) return;
-    if (t.hasAttribute('data-ign')) { await post('/liste/perso-envoyer', { e: c.dataset.e, ignorer: true }); charger(); return; }
-    if (t.hasAttribute('data-env')) { const m = c.querySelector('.pe-msg'), objet = c.querySelector('input').value, txt = c.querySelector('textarea').value;
-      if (!confirm('Envoyer ce mail à ' + c.dataset.e + ' ?')) return;
-      t.disabled = true; m.textContent = 'Envoi…'; const r = await post('/liste/perso-envoyer', { e: c.dataset.e, objet, txt });
-      if (r.ok) { m.textContent = 'Envoyé ✓'; setTimeout(charger, 700); } else { m.textContent = r.erreur || 'Échec'; t.disabled = false; } } });
+    if (t.dataset && t.dataset.fait) { t.disabled = true; await post('/liste/appel-fait', { e: t.dataset.fait }); charger(); } });
   charger(); setInterval(() => { if (!document.hidden) charger(); }, 120e3); })();
 </script>
 <script>/* contenu de l'Essentiel : 3 mois d'avance, rappel en fin de mois */

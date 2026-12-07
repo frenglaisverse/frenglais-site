@@ -201,7 +201,13 @@ function eff(){var F=T&&T.formules[v('formule')];if(!F)return F;var o=T.option&&
   /* parrainage : remise du filleul (pas sur un bon cadeau) */
   var rm=PAR&&!kdo()?PAR.remise[v('formule')]||0:0;
   if(rm)F={nom:F.nom+' · parrainage',montant:F.montant-rm,public:F.public,echeances:ech3(F.montant-rm),contenu:F.contenu,remise:rm};
+  /* abonné Essentiel : ce qu'il a déjà payé est déduit (jusqu'à 100 €) */
+  if(CRED&&!kdo()&&(v('formule')==='integral'||v('formule')==='signature'))F={nom:F.nom+' · Essentiel déduit',montant:F.montant-CRED,public:F.public,echeances:ech3(F.montant-CRED),contenu:F.contenu,remise:(F.remise||0)+CRED};
   return F;}
+var CRED=0;
+(function(){var s=null,fe=null;try{s=JSON.parse(localStorage.getItem('frg-session')||'null');fe=(JSON.parse(localStorage.getItem('frg-eleve')||'{}')||{}).formule;}catch(e){}
+ if(!s||!s.jeton||fe!=='essentiel')return;
+ fetch(API+'/eleve/session',{method:'POST',body:JSON.stringify({jeton:s.jeton})}).then(function(r){return r.json()}).then(function(r){if(r&&r.essentiel&&r.essentiel.credit>0){CRED=r.essentiel.credit;try{maj();}catch(e){}}}).catch(function(){});})();
 var PAR=null;
 async function appliquerParrain(code,silencieux){code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');var m=$('m-parrain');if(!code){PAR=null;m.textContent='';maj();return;}
   try{var j=await (await fetch(API+'/paiement/parrain?code='+encodeURIComponent(code))).json();
@@ -263,7 +269,7 @@ document.addEventListener('input',maj);document.addEventListener('change',maj);
 ['k-cgv','k-retract','k-3x'].forEach(function(i){$(i).addEventListener('change',verifCases)});
 $('payer').addEventListener('click',async function(){var e2=erreurs2();$('err-2').textContent=e2;if(e2){var x=document.querySelector('.tn-champ.err input,.tn-champ.err select');if(x){x.scrollIntoView({block:'center',behavior:'smooth'});x.focus({preventScroll:true});}return;}tunnel('stripe');var b=this;b.disabled=true;b.textContent='Connexion à Stripe…';$('err-3').textContent='';
   var F=eff();
-  try{var r=await fetch(API+'/paiement/session',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({essai1:/[?&]essai=1/.test(location.search)&&!!cle,formule:v('formule'),mode:v('mode'),client:client(),cgv:$('k-cgv').checked,renonciation:$('k-retract').checked,cadeau:kdo(),pour:val('kdo-pour'),de:val('kdo-de')||val('c-prenom'),message:val('kdo-msg'),echeancier:$('k-3x').checked,rappel:$('k-rappel').checked,parrain:PAR&&!kdo()?PAR.code:'',option:$('k-opt').checked,montantVu:F.montant,cle:cle})});
+  try{var r=await fetch(API+'/paiement/session',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({essai1:/[?&]essai=1/.test(location.search)&&!!cle,formule:v('formule'),mode:v('mode'),client:client(),cgv:$('k-cgv').checked,renonciation:$('k-retract').checked,cadeau:kdo(),pour:val('kdo-pour'),de:val('kdo-de')||val('c-prenom'),message:val('kdo-msg'),echeancier:$('k-3x').checked,rappel:$('k-rappel').checked,parrain:PAR&&!kdo()?PAR.code:'',credit:!!CRED&&!kdo(),jeton:CRED?(function(){try{return JSON.parse(localStorage.getItem('frg-session')||'null').jeton}catch(e){return ''}})():'',option:$('k-opt').checked,montantVu:F.montant,cle:cle})});
     var j=await r.json();if(j.url){$('tn-etapes').lastElementChild.className='on';location.href=j.url;return;}
     $('err-3').textContent=j.erreur||'Erreur inattendue.';if(j.tarifChange)charger();}
   catch(x){$('err-3').textContent='Connexion impossible. Vérifiez votre réseau et réessayez.';}

@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s);
   /* module 1 offert : visiteur sans compte arrivé par ?essai=1 */
   const ESSAI = document.documentElement.classList.contains('essai');
-  const OFFRE = 'paiement.html?formule=integral&src=module1';
+  const OFFRE = 'paiement.html?formule=integral&credit=1&src=module1';
   const appelEssai = (t) => `<div class="essai-carte"><p class="essai-sur">Module 1 offert</p><b>${t}</b><p>L'Intégral : les 24 modules dans l'ordre de la Courbe, Manatee IA qui corrige vos phrases, accès à vie. <span id="essai-px">Édition Fondateurs : 290 € au lieu de 490 €, ou 3 × 96,67 € sans frais.</span></p><p class="essai-bonus" id="essai-bonus" hidden></p><a class="btn plein" href="${OFFRE}">Continuer avec L'Intégral</a><p class="doux petit">14 jours pour changer d'avis, remboursé sur simple e-mail.</p></div>`;
   if (ESSAI) { const rl=document.querySelector('.retour-logo'); if(rl){ rl.href='index.html'; rl.setAttribute('aria-label','Accueil Frenglais'); } const q=document.querySelector('a.retour'); if(q) q.href='index.html'; }
   const ecran = $('#ecran'), suiv = $('#suiv'), prec = $('#prec'), verrou = $('#verrou');

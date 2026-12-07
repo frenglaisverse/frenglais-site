@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L'Essentiel · l'entraînement quotidien Frenglais</title>
+<meta name="description" content="5 minutes par jour sur la Courbe des Temps : entraînement, Minute Courbe, révisions et série de jours. 7 jours offerts, puis 7,99 € par mois, résiliable à tout moment.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="L'Essentiel · 5 minutes par jour sur la Courbe des Temps"><meta property="og:description" content="7 jours offerts, puis 7,99 € par mois. Résiliable à tout moment."><meta property="og:image" content="https://frenglais.co/og-frenglais.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=202612030800">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#254485">
+<script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+.es{max-width:980px;margin:0 auto;padding:28px 20px 70px}
+.es-hero{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:10px 0 26px}
+.es-hero img{width:96px;height:96px;border-radius:22px;box-shadow:0 18px 40px -18px rgba(14,27,61,.55)}
+.es-sur{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#E0635C;font-weight:700}
+.es h1{margin:0;font-size:clamp(30px,5vw,46px);letter-spacing:-.02em;line-height:1.08}
+.es-chapo{margin:10px 0 0;font-size:18px;color:var(--doux);max-width:620px}
+.es-grille{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+@media(max-width:820px){.es-grille{grid-template-columns:1fr}.es-hero{grid-template-columns:1fr}.es-hero img{width:76px;height:76px}}
+.es-carte{border:1px solid var(--trait);border-radius:20px;background:var(--carte);padding:22px}
+.es-carte h2{margin:0 0 12px;font-size:20px}
+.es-courbe{position:relative;margin:4px 0 14px}
+.es-courbe svg{width:100%;height:auto;display:block}
+.es-codes{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.es-code{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font:600 13px var(--f-txt);border:1.5px solid var(--trait)}
+.es-code.on{background:linear-gradient(160deg,rgba(76,123,234,.14),rgba(240,118,111,.14));border-color:#4C7BEA;color:var(--encre)}
+.es-code.off{color:var(--doux);opacity:.75}.es-code.off::before{content:'';width:11px;height:11px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+.es-leg{font-size:13px;color:var(--doux);margin:6px 0 0}
+.es-liste{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.es-liste li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15.5px;line-height:1.45}
+.es-liste li span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(76,123,234,.12);font-size:15px}
+.es-prix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.es-prix label{position:relative;display:grid;gap:2px;padding:12px 14px;border:1.5px solid var(--trait);border-radius:14px;cursor:pointer}
+.es-prix input{position:absolute;opacity:0}.es-prix label:has(input:checked){border-color:#254485;box-shadow:0 0 0 3px rgba(37,68,133,.12)}
+.es-prix b{font-size:20px}.es-prix small{font-size:12.5px;color:var(--doux)}.es-prix em{position:absolute;top:-9px;right:10px;font-style:normal;font-size:11px;font-weight:700;background:#E0635C;color:#fff;padding:2px 8px;border-radius:999px}
+.es-form{display:grid;gap:10px;border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;min-height:0!important}.es-form .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.es-form input[type=text],.es-form input[type=email]{font:16px var(--f-txt);padding:12px 14px;border-radius:12px;border:1px solid var(--trait);background:transparent;color:var(--encre);width:100%;box-sizing:border-box}
+.es-coche{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:13px;line-height:1.45;color:var(--doux)}.es-coche input{margin-top:2px}
+.es-go{font:700 17px var(--f-txt);padding:15px 18px;border:0;border-radius:999px;background:#254485;color:#fff;cursor:pointer}.es-go[disabled]{opacity:.6}
+.es-clair{font-size:13.5px;line-height:1.5;color:var(--doux);margin:2px 0 0}.es-clair b{color:var(--encre)}
+.es-msg{font-size:14px;color:#C0392B;min-height:1em}
+.es-pont{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 20px;border-radius:18px;border:1.5px dashed color-mix(in srgb,#254485 40%,transparent)}
+.es-pont p{margin:0}.es-pont .t{font-size:16px}.es-pont .d{font-size:14px;color:var(--doux)}
+@media(max-width:640px){.es-pont{grid-template-columns:1fr}}
+.es-faq{margin-top:26px}.es-faq details{border-bottom:1px solid var(--trait);padding:12px 0}.es-faq summary{cursor:pointer;font-weight:600}.es-faq p{margin:8px 0 0;color:var(--doux);line-height:1.55}
+</style>
+</head>
+<body>
+<header class="bandeau"><div class="in"><nav class="nav" aria-label="Navigation">
+  <a href="index.html" aria-label="Frenglais, accueil"><img src="logo-nav.webp" alt="Frenglais" width="158" height="56"></a>
+  <div class="nav-liens"><a class="nav-eleve" href="espace-eleve.html">Espace élève</a></div>
+</nav></div></header>
+<main class="es">
+  <div class="es-hero">
+    <img src="icone-512.png?v=2" alt="" width="96" height="96">
+    <div><p class="es-sur">L'Essentiel · l'entraînement quotidien</p>
+      <h1>5 minutes par jour sur la Courbe des Temps.</h1>
+      <p class="es-chapo">Un petit rituel qui tient : tu t'entraînes sur les codes de base de l'anglais, tes erreurs reviennent jusqu'à être sues, et ta série de jours te garde dans le rythme.</p></div>
+  </div>
+
+  <div class="es-grille">
+    <section class="es-carte" aria-labelledby="es-t1">
+      <h2 id="es-t1">Ce que l'Essentiel ouvre</h2>
+      <div class="es-courbe" aria-hidden="true"><svg viewBox="0 0 600 120"><defs><linearGradient id="esg" x1="0" x2="1"><stop offset="0" stop-color="#4C7BEA"/><stop offset="1" stop-color="#F0766F"/></linearGradient></defs>
+        <path d="M14 96 C 90 96, 118 40, 196 40 S 292 104, 372 88 S 488 26, 586 32" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="10" stroke-linecap="round"/>
+        <path d="M14 96 C 90 96, 118 40, 196 40 S 262 82, 300 92" fill="none" stroke="url(#esg)" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="300" cy="92" r="9" fill="#F0766F"/><text x="300" y="118" text-anchor="middle" font-size="13" fill="currentColor" opacity=".6">tu es ici</text>
+        <text x="470" y="22" text-anchor="middle" font-size="13" fill="currentColor" opacity=".5">la suite : dans L'Intégral</text></svg></div>
+      <div class="es-codes"><span class="es-code on">Repères et codes</span><span class="es-code on">T0, le présent</span><span class="es-code on">T-1, le passé</span><span class="es-code on">BE + -ING</span>
+        <span class="es-code off">HAVE + -EN</span><span class="es-code off">T-2</span><span class="es-code off">T+1, le futur</span><span class="es-code off">Les modaux</span><span class="es-code off">+ 16 modules</span></div>
+      <p class="es-leg">Les 4 premiers codes, ceux qu'on utilise sans arrêt au quotidien. Le reste de la Courbe se débloque avec L'Intégral.</p>
+      <ul class="es-liste">
+        <li><span>🏝</span><div><b>L'entraînement complet</b> sur ces 4 codes : sprint des codes, dictées, chasse aux erreurs, phrases à reconstruire, cartes mémoire.</div></li>
+        <li><span>⏱</span><div><b>La Minute Courbe</b>, chaque jour : une minute, un réflexe.</div></li>
+        <li><span>🔁</span><div><b>Les révisions</b> : chaque erreur revient jusqu'à ce que tu l'aies réussie deux fois.</div></li>
+        <li><span>🔥</span><div><b>Ta série de jours</b>, avec des gels si tu rates un jour. Même compte sur le site et, bientôt, dans l'app.</div></li>
+      </ul>
+    </section>
+
+    <section class="es-carte" aria-labelledby="es-t2" id="essai">
+      <h2 id="es-t2">7 jours offerts</h2>
+      <div class="es-prix" role="radiogroup" aria-label="Formule">
+        <label><input type="radio" name="periode" value="mois" checked><b>7,99 €</b><small>par mois</small></label>
+        <label><input type="radio" name="periode" value="an"><em>−37 %</em><b>59,99 €</b><small>par an, soit 5 € par mois</small></label>
+      </div>
+      <form class="es-form" id="es-form" novalidate>
+        <div class="duo"><input type="text" id="e-prenom" placeholder="Prénom" autocomplete="given-name" required><input type="text" id="e-nom" placeholder="Nom" autocomplete="family-name" required></div>
+        <input type="email" id="e-email" placeholder="E-mail" autocomplete="email" required>
+        <label class="es-coche"><input type="checkbox" id="e-cgv"><span>J'accepte les <a href="cgv.html#essentiel" target="_blank">conditions générales de vente</a>, dont celles de l'abonnement Essentiel.</span></label>
+        <label class="es-coche"><input type="checkbox" id="e-ren"><span>Je demande l'accès immédiat et je reconnais perdre mon droit de rétractation dès cet accès. Je garde le droit de résilier à tout moment.</span></label>
+        <button class="es-go" type="submit" id="e-go">Commencer mes 7 jours gratuits</button>
+        <p class="es-clair" id="e-clair"><b>0 € aujourd'hui.</b> Ensuite 7,99 € par mois, à partir du <span id="e-date"></span>, sauf si tu résilies avant. Rappel par mail 3 jours avant. Résiliation en quelques clics depuis ton espace élève.</p>
+        <p class="es-msg" id="e-msg" role="alert"></p>
+      </form>
+    </section>
+  </div>
+
+  <div class="es-pont">
+    <img src="logo-nav.webp" alt="" width="110" height="39">
+    <div><p class="t"><b>Envie de toute la Courbe, avec Paul ?</b></p><p class="d">L'Intégral : les 24 modules, Manatee IA qui corrige tes phrases, le livre de la méthode, accès à vie. Ce que tu as déjà payé en Essentiel est déduit, jusqu'à 100 €.</p></div>
+    <a class="btn btn-bleu" href="paiement.html?formule=integral&amp;src=essentiel">Voir L'Intégral</a>
+  </div>
+
+  <div class="es-faq">
+    <details><summary>Est-ce que je serai prélevé pendant l'essai ?</summary><p>Non. Ta carte est demandée pour la suite, mais rien n'est prélevé pendant 7 jours. Je t'envoie un mail 3 jours avant la fin de l'essai.</p></details>
+    <details><summary>Comment résilier ?</summary><p>Depuis ton espace élève, rubrique « Mon abonnement » : quelques clics, sans justification. Tu gardes l'accès jusqu'à la fin de la période déjà payée.</p></details>
+    <details><summary>Quelle différence avec L'Intégral ?</summary><p>L'Essentiel, c'est l'entraînement en autonomie sur les 4 premiers codes. L'Intégral, c'est la méthode complète : les 24 modules dans l'ordre de la Courbe, Manatee IA qui te corrige, le test de sortie et le certificat, accès à vie.</p></details>
+    <details><summary>Et l'app ?</summary><p>L'app Frenglais arrive sur iPhone et Android. Ton abonnement et ta série de jours y seront repris tels quels, avec le même compte.</p></details>
+  </div>
+</main>
+<script>
+(function(){var API='https://courbe-classement.paulodubmx84.workers.dev',$=function(i){return document.getElementById(i)};
+ var per=function(){var x=document.querySelector('input[name=periode]:checked');return x?x.value:'mois'};
+ var d=new Date(Date.now()+7*864e5);$('e-date').textContent=d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+ function maj(){var a=per()==='an';$('e-clair').firstChild.nextSibling.textContent=a?' Ensuite 59,99 € par an, à partir du ':' Ensuite 7,99 € par mois, à partir du ';}
+ document.querySelectorAll('input[name=periode]').forEach(function(r){r.addEventListener('change',maj)});
+ if(/[?&]annule=1/.test(location.search))$('e-msg').textContent='Paiement annulé : rien n’a été prélevé. Tu peux réessayer quand tu veux.';
+ try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'tunnel-essentiel-vue',title:'essentiel-vue',event:true});}catch(e){}
+ $('es-form').addEventListener('submit',async function(ev){ev.preventDefault();var m=$('e-msg'),b=$('e-go');m.textContent='';
+  var c={prenom:$('e-prenom').value.trim(),nom:$('e-nom').value.trim(),email:$('e-email').value.trim()};
+  if(!c.prenom||!c.nom||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c.email)){m.textContent='Indique ton prénom, ton nom et un e-mail valide.';return;}
+  if(!$('e-cgv').checked||!$('e-ren').checked){m.textContent='Merci de cocher les deux cases.';return;}
+  b.disabled=true;b.textContent='Un instant…';
+  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'tunnel-essentiel-clic',title:'essentiel-clic',event:true});}catch(e){}
+  try{var r=await fetch(API+'/abonnement/session',{method:'POST',body:JSON.stringify({periode:per(),client:c,cgv:true,renonciation:true})});var j=await r.json();
+   if(j.url){location.href=j.url;return;} m.textContent=j.erreur||'Impossible pour le moment, réessaie.';}catch(e){m.textContent='Connexion impossible, réessaie.';}
+  b.disabled=false;b.textContent='Commencer mes 7 jours gratuits';});
+})();
+</script>
+<script src="typo.js?v=4"></script>
+</body>
+</html>

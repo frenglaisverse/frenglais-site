@@ -8,6 +8,18 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
   const lire = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  /* accès : visiteur = module 1 ; abonnement Essentiel = modules 1 à 4 (la première partie de la Courbe) ; formations = tout */
+  { const SE = lire('frg-session', null), FE = (lire('frg-eleve', {}) || {}).formule, paul = !!lire('frg-cle-tableau', '');
+    const MAXE = paul ? 32 : !SE || !SE.jeton ? 1 : FE === 'essentiel' ? 4 : 32;
+    if (N > MAXE) { const ess = FE === 'essentiel';
+      try { window.goatcounter && window.goatcounter.count({ path: 'tunnel-entr-verrou-' + (ess ? 'essentiel' : 'visiteur'), title: 'entr-verrou', event: true }); } catch (e) {}
+      z.innerHTML = `<div class="en-verrou" style="text-align:center;padding:34px 18px;display:grid;gap:12px;justify-items:center">
+        <img src="icone-192.png?v=2" alt="" width="72" height="72" style="border-radius:18px">
+        <h2 style="margin:0">${ess ? 'Ce module est dans L\'Intégral' : 'L\'entraînement complet est dans l\'Essentiel'}</h2>
+        <p class="doux" style="max-width:460px;margin:0">${ess ? 'Ton Essentiel ouvre les 4 premiers codes de la Courbe. La suite (HAVE + -EN, T-2, le futur, les modaux…) se débloque avec L\'Intégral, et ce que tu as déjà payé est déduit, jusqu\'à 100 €.' : 'Le module 1 est en accès libre. Les modules 2 à 4 s\'ouvrent avec l\'Essentiel : 7 jours offerts, puis 7,99 € par mois, résiliable à tout moment.'}</p>
+        <a class="btn plein" href="${ess ? 'paiement.html?formule=integral&credit=1&src=entr-' + N : 'essentiel.html?src=entr-' + N}">${ess ? 'Débloquer toute la Courbe' : 'Essayer 7 jours gratuits'}</a>
+        <a class="doux petit" href="entrainement.html?n=1">Revenir au module 1</a></div>`;
+      return; } }
   const melange = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   const sans = t => String(t || '').replace(/<[^>]+>/g, '');
   const norm = t => sans(t).toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;:…"]/g, '').replace(/\s+/g, ' ').trim();

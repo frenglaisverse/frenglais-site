@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* accès réservé aux élèves connectés (et à l'appareil de Paul) */
 (function(){ var L=localStorage, s=null, p=false; try{ s=JSON.parse(L.getItem('frg-session')||'null'); p=!!JSON.parse(L.getItem('frg-cle-tableau')||'""'); }catch(e){}
-  if(p) return; var ess=false; try{ if(/[?&]essai=1/.test(location.search)) L.setItem('frg-essai','1'); ess=L.getItem('frg-essai')==='1'; }catch(e){} if(!s||!s.jeton){ if(ess){ document.documentElement.classList.add('essai'); return; } location.replace('espace-eleve.html#acces'); return; }
+  if(p) return; var ess=false; try{ if(/[?&]essai=1/.test(location.search)) L.setItem('frg-essai','1'); ess=L.getItem('frg-essai')==='1'; }catch(e){} try{ if((JSON.parse(L.getItem('frg-eleve')||'{}')||{}).formule==='essentiel') ess=true; }catch(e){} if(ess&&s&&s.jeton&&(JSON.parse(L.getItem('frg-eleve')||'{}')||{}).formule==='essentiel'){ document.documentElement.classList.add('essai'); return; } if(!s||!s.jeton){ if(ess){ document.documentElement.classList.add('essai'); return; } location.replace('espace-eleve.html#acces'); return; }
   fetch('https://courbe-classement.paulodubmx84.workers.dev/eleve/session',{method:'POST',body:JSON.stringify({jeton:s.jeton})}).then(function(r){return r.json()}).then(function(r){ if(r&&r.ok===false){ try{L.removeItem('frg-session')}catch(e){} location.replace('espace-eleve.html#acces'); } }).catch(function(){}); })();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Module 1 · Repères et codes · Frenglais</title>

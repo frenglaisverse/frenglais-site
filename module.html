@@ -5,6 +5,7 @@
 <script>/* accès réservé aux élèves connectés (et à l'appareil de Paul) */
 (function(){ var L=localStorage, s=null, p=false; try{ s=JSON.parse(L.getItem('frg-session')||'null'); p=!!JSON.parse(L.getItem('frg-cle-tableau')||'""'); }catch(e){}
   if(p) return; if(!s||!s.jeton){ location.replace('espace-eleve.html#acces'); return; }
+  try{ if((JSON.parse(L.getItem('frg-eleve')||'{}')||{}).formule==='essentiel'){ location.replace('espace-eleve.html#modules'); return; } }catch(e){}
   fetch('https://courbe-classement.paulodubmx84.workers.dev/eleve/session',{method:'POST',body:JSON.stringify({jeton:s.jeton})}).then(function(r){return r.json()}).then(function(r){ if(r&&r.ok===false){ try{L.removeItem('frg-session')}catch(e){} location.replace('espace-eleve.html#acces'); } }).catch(function(){}); })();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Module · Frenglais</title>

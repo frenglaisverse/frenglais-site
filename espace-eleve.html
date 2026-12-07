@@ -165,6 +165,15 @@ body:not(.eleve-in) .tb-serie{display:none}
 .tb-serie .ts-jours i.auj{border-color:#F0766F;border-style:dashed}
 .tb-serie .ts-msg{grid-column:1/-1;margin:6px 0 0;font-size:14px}
 .tb-serie .ts-palier{grid-column:1/-1;display:grid;gap:4px;font-size:12px;color:var(--doux)}.tb-serie .ts-palier b{display:block;height:6px;border-radius:6px;background:var(--trait);overflow:hidden}.tb-serie .ts-palier b i{display:block;height:100%;background:linear-gradient(90deg,#4C7BEA,#F0766F)}
+
+/* abonnement Essentiel */
+.tb-abo{margin:14px 0;padding:18px;border-radius:16px;border:1px solid var(--trait);background:var(--carte);display:grid;gap:12px}
+.tb-abo .ta-tete{display:flex;gap:12px;align-items:center}.tb-abo .ta-tete img{border-radius:12px}.tb-abo .ta-tete b{font-size:17px}.tb-abo .ta-tete span{display:block;font-size:13px;color:var(--doux)}
+.tb-abo .ta-mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tb-abo .ta-mods a{display:grid;gap:2px;padding:12px;border-radius:12px;border:1.5px solid var(--trait);text-decoration:none;color:inherit;font-size:14px}.tb-abo .ta-mods a:hover{border-color:#4C7BEA}.tb-abo .ta-mods small{color:var(--doux)}
+.tb-abo .ta-mods a.ta-off{opacity:.55;border-style:dashed}
+.tb-abo .ta-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tb-abo .ta-act button,.tb-abo .ta-act a{font-weight:600;font-size:14px;font-family:inherit;line-height:1.2;padding:10px 16px;border-radius:999px;border:1.5px solid var(--trait);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+.tb-abo .ta-act .ta-up{background:#254485;color:#fff;border-color:#254485}.tb-abo .ta-msg{font-size:13px;color:var(--doux)}
 </style>
 
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -210,6 +219,11 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
   <div class="ts-jours" id="ts-jours"></div>
   <p class="ts-msg" id="ts-msg">Un module, un entraînement, la Minute Courbe ou la Courbe du jour : votre journée compte.</p>
   <div class="ts-palier" id="ts-palier"></div>
+</div>
+<div class="tb-abo" id="abonnement" hidden>
+  <div class="ta-tete"><img src="icone-192.png?v=2" alt="" width="44" height="44"><div><b>Ton Essentiel</b><span id="ta-etat"></span></div></div>
+  <div class="ta-mods" id="ta-mods"></div>
+  <div class="ta-act"><a class="ta-up" id="ta-up" href="paiement.html?formule=integral&amp;credit=1&amp;src=espace">Passer à L'Intégral</a><a href="minute.html">Minute Courbe</a><button type="button" id="ta-gerer">Mon abonnement</button><span class="ta-msg" id="ta-msg"></span></div>
 </div>
 <div class="tb-app" id="tb-app" hidden>
   <img src="icone-192.png?v=2" alt="" width="44" height="44">
@@ -321,7 +335,7 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
   const f=document.getElementById('acces'); if(!f) return;
   const ident=document.getElementById('acces-id'), code=document.getElementById('acces-code'), etat=document.getElementById('acces-etat');
   const valide=v=>/^[A-Za-z]{3,20}\d{1,6}$/.test(v.trim());
-  const API='https://courbe-classement.paulodubmx84.workers.dev', NOMF={integral:"L'Intégral",signature:'Signature',particulier:'Cours particuliers · 24 modules'};
+  const API='https://courbe-classement.paulodubmx84.workers.dev', NOMF={essentiel:'Essentiel',integral:"L'Intégral",signature:'Signature',particulier:'Cours particuliers · 24 modules'};
   const lireS=()=>{ try{ return JSON.parse(localStorage.getItem('frg-session')||'null'); }catch(e){ return null; } };
   const appareil=()=>{ let a=null; try{ a=localStorage.getItem('frg-appareil'); if(!a){ a=crypto.randomUUID(); localStorage.setItem('frg-appareil',a); } }catch(e){ a=a||crypto.randomUUID(); } return a; };
   const nomAppareil=()=>{ const u=navigator.userAgent; return (/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'PC Windows':'Appareil')+' · '+(/Edg\//.test(u)?'Edge':/Firefox/.test(u)?'Firefox':/Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'navigateur'); };
@@ -348,7 +362,7 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
     SUR.textContent='Votre espace · '+(NOMF[r.formule]||r.formule||''); document.title=(p?p+' · ':'')+'Espace élève · Frenglais'; };
   /* parrainage : code personnel, lien à partager, conditions en clair */
   /* le livre numérique : téléchargé depuis le serveur, réservé à l'élève connecté */
-  const livre=r=>{ if(document.getElementById('livre-carte')) return; const z=document.createElement('section'); z.id='livre-carte'; z.className='livre-carte'; (document.querySelector('main')||document.body).appendChild(z);
+  const livre=r=>{ if(r&&r.formule==='essentiel') return; if(document.getElementById('livre-carte')) return; const z=document.createElement('section'); z.id='livre-carte'; z.className='livre-carte'; (document.querySelector('main')||document.body).appendChild(z);
     z.innerHTML='<div class="lv-in"><img src="livre-couverture-180.webp" alt="" width="90" height="135" loading="lazy"><div><p class="pc-sur">Votre livre, inclus</p><h2>Tu n’as rien compris à l’anglais</h2><p>La méthode de la Courbe des Temps, en version numérique. À lire sur téléphone, liseuse ou ordinateur.</p><button type="button" class="btn btn-bleu" id="lv-dl">Télécharger mon livre</button><p class="pc-msg" id="lv-msg" role="status"></p></div></div>';
     document.getElementById('lv-dl').onclick=async()=>{ const b=document.getElementById('lv-dl'), m=document.getElementById('lv-msg'); let S0=null; try{ S0=JSON.parse(localStorage.getItem('frg-session')||'null'); }catch(e){}
       if(!S0||!S0.jeton){ m.textContent='Reconnectez-vous pour télécharger le livre.'; return; } b.disabled=true; b.textContent='Préparation…'; m.textContent='';
@@ -376,8 +390,19 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
     const P=[7,30,100,365], cible=P.find(p=>p>n)||n+100, avant=[0,...P].filter(p=>p<=n).pop()||0;
     document.getElementById('ts-palier').innerHTML='<span>Prochain palier : '+cible+' jours · encore '+(cible-n)+'</span><b><i style="width:'+Math.round((n-avant)/(cible-avant)*100)+'%"></i></b>'; };
   try{ const c=JSON.parse(localStorage.getItem('frg-serie')||'null'); if(c) serieAff(c); }catch(e){}
+
+  /* abonnement Essentiel : statut, entraînement des 4 premiers codes, gestion et passage à L'Intégral */
+  const aboAff=r=>{ const z=document.getElementById('abonnement'); if(!z) return; const a=r&&r.essentiel; z.hidden=!a; if(!a) return;
+    const d=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}), eu=c=>(c/100).toLocaleString('fr-FR',{minimumFractionDigits:c%100?2:0})+' €';
+    const prix=eu(a.prix||799)+(a.periode==='an'?' par an':' par mois');
+    document.getElementById('ta-etat').textContent = a.finPrevue ? 'Résilié : accès jusqu\'au '+d(a.finPrevue) : a.essaiFin && a.essaiFin>Date.now() ? 'Essai gratuit jusqu\'au '+d(a.essaiFin)+', puis '+prix : 'Actif · '+prix;
+    const T=['Repères et codes','T0, le présent','T-1, le passé','BE + -ING','HAVE + -EN','T-2','T+1, le futur','Les modaux'];
+    document.getElementById('ta-mods').innerHTML=T.map((t,i)=>i<(a.modules||4)?'<a href="entrainement.html?n='+(i+1)+'"><small>S\'entraîner · '+(i+1)+'</small>'+t+'</a>':'<a class="ta-off" href="paiement.html?formule=integral&amp;credit=1&amp;src=espace-'+(i+1)+'"><small>🔒 L\'Intégral</small>'+t+'</a>').join('');
+    document.getElementById('ta-up').textContent = a.credit>0 ? 'Passer à L\'Intégral (−'+eu(a.credit)+' déjà payés)' : 'Passer à L\'Intégral';
+    document.getElementById('ta-gerer').onclick=async()=>{ const m=document.getElementById('ta-msg'), s=lireS(); m.textContent='Ouverture…';
+      try{ const j=await fetch(API+'/eleve/portail',{method:'POST',body:JSON.stringify({jeton:s&&s.jeton})}).then(x=>x.json()); if(j.ok&&j.url){ location.href=j.url; return; } m.textContent=j.erreur||'Indisponible pour le moment.'; }catch(e){ m.textContent='Connexion impossible.'; } }; };
   const connecte=r=>{ try{ localStorage.setItem('frg-eleve',JSON.stringify({prenom:r.prenom||'',identifiant:r.identifiant||'',formule:r.formule||''})); }catch(e){}   /* le module 1 reprend le prénom */
-    if(window.FRGParcours) FRGParcours.maj(r); saluer(r); livre(r); parrainage(r); if(r.serie) serieAff(r.serie); f.hidden=true; document.body.classList.add('eleve-in'); etat.className='tb-acces-etat'; etat.textContent='';
+    if(window.FRGParcours) FRGParcours.maj(r); saluer(r); livre(r); parrainage(r); aboAff(r); if(r.serie) serieAff(r.serie); f.hidden=true; document.body.classList.add('eleve-in'); etat.className='tb-acces-etat'; etat.textContent='';
     const d=document.getElementById('tb-power'); d.hidden=false; d.onclick=null;
     rdv(); clearInterval(rdvT); rdvT=setInterval(rdv,30000);
     d.onclick=()=>{ const s=lireS(); try{ localStorage.removeItem('frg-session'); }catch(e){} if(s) fetch(API+'/eleve/deconnecter',{method:'POST',body:JSON.stringify({jeton:s.jeton})}).catch(()=>{}); rdv(); f.hidden=false; f.querySelector('.tb-acces-champs').hidden=false; d.hidden=true; document.body.classList.remove('eleve-in'); etat.className='tb-acces-etat'; etat.textContent=''; if(window.FRGParcours) FRGParcours.maj(null); saluer(null); }; };

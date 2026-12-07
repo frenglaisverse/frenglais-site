@@ -715,6 +715,9 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
 .pe-c input,.pe-c textarea{font:15px/1.5 inherit;font-family:inherit;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--trait);background:transparent;color:inherit}
 .pe-c textarea{min-height:220px;resize:vertical}.pe-c .pe-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pe-c .pe-msg{font-size:13px}
 .pe-c.envoye{opacity:.7}
+.ab-compte{position:relative;display:inline-grid;place-items:center;min-width:44px;height:36px;padding:0 10px;border-radius:12px;background:#254485;color:#fff;font-size:20px;font-weight:800}
+.ab-compte i{position:absolute;top:-9px;right:-12px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#FF3B30;color:#fff;font:700 13px/24px -apple-system,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--carte,#fff);animation:ab-pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ab-pop{0%{transform:scale(0)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -726,7 +729,7 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
 <div class="wrap">
   <nav class="onglets-tb" role="tablist" aria-label="Sections du tableau de bord"><button type="button" role="tab" data-vers="pilotage">Pilotage</button><button type="button" role="tab" data-vers="ventes">Stats</button><button type="button" role="tab" data-vers="eleves">Mes élèves <b class="pastille-n" id="nb-eleves"></b></button><button type="button" role="tab" data-vers="offres">Offres</button></nav>
   <section data-onglet="pilotage" class="carte" id="abonnes">
-    <div class="ligne" style="justify-content:space-between"><h2>🌱 Abonnés Essentiel</h2><span class="doux petit" id="ab-res"></span></div>
+    <div class="ligne" style="justify-content:space-between;align-items:center"><h2 style="display:flex;align-items:center;gap:10px">🌱 Joueurs Essentiel <span class="ab-compte" id="ab-compte">0<i id="ab-pastille" hidden></i></span></h2><span class="doux petit" id="ab-res"></span></div>
     <div id="ab-liste"></div>
     <p style="margin-top:10px"><button type="button" class="btn btn-sec" id="ab-test">Tester : faux abonné + notification (5 min)</button> <span class="doux petit" id="ab-msg"></span></p>
   </section>
@@ -876,7 +879,7 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
     <div class="vg-choix" role="tablist"><button type="button" data-vg="jours" aria-selected="true">30 jours</button><button type="button" data-vg="mois" aria-selected="false">12 mois</button></div></div>
     <div class="vg" id="vg" aria-label="Ventes"></div>
     <div class="vis-tete"><div><small class="doux">Visiteurs · 30 jours</small><b id="vis-tot">–</b></div><div><small class="doux">Aujourd'hui</small><b id="vis-auj">–</b></div><div><small class="doux">Moyenne · 7 jours</small><b id="vis-moy">–</b></div><div><small class="doux">Visiteurs → achat</small><b id="vis-conv">–</b><span class="doux petit" id="vis-conv-s"></span></div></div>
-    <div class="vg vis" id="vis" aria-label="Visiteurs par jour"></div><p class="doux petit" id="vis-etat" hidden></p><div class="tunnel" id="tunnel" hidden><h3>Le tunnel <span class="doux petit">depuis l’ouverture de la vente · visiteurs uniques</span></h3><div id="tunnel-l"></div><p class="doux petit" id="tunnel-n"></p><h3 style="margin-top:22px">Le tunnel du test de niveau <span class="doux petit">événements depuis l’ouverture</span></h3><div id="tunnel-t"></div><h3 style="margin-top:22px">Pages les plus vues <span class="doux petit">depuis l’ouverture</span></h3><div id="tunnel-p" class="doux petit"></div></div>
+    <div class="vg vis" id="vis" aria-label="Visiteurs par jour"></div><p class="doux petit" id="vis-etat" hidden></p><div class="tunnel" id="tunnel" hidden><h3>Le tunnel <span class="doux petit">depuis l’ouverture de la vente · visiteurs uniques</span></h3><div id="tunnel-l"></div><p class="doux petit" id="tunnel-n"></p><h3 style="margin-top:22px">Le tunnel du test de niveau <span class="doux petit">événements depuis l’ouverture</span></h3><div id="tunnel-t"></div><details class="tb-pages" style="margin-top:22px"><summary style="cursor:pointer;font-weight:700;font-size:1.05em">Pages les plus vues <span class="doux petit">depuis l’ouverture · toucher pour dérouler</span></summary><div id="tunnel-p" class="doux petit" style="margin-top:8px"></div></details></div>
     <p class="doux petit vis-maj"><i class="vis-leg"></i> moyenne sur 7 jours · <span id="vis-maj"></span></p>
     <details class="ventes-detail"><summary class="doux petit">Détail des ventes</summary><div id="ventes-liste" class="doux petit">Chargement…</div><p id="purge-box" hidden style="margin-top:10px"><button type="button" class="btn btn-sec" id="purge">Effacer les ventes de test</button> <span class="doux petit">Mode test uniquement : supprime ces ventes, leurs accès et remet le compteur Fondateurs à zéro.</span></p></details>
     <div class="pf-grille">
@@ -2015,6 +2018,9 @@ setInterval(verif,60000);document.addEventListener('visibilitychange',verif);add
   const ST = { essai: 'essai gratuit', payant: 'payant', termine: 'terminé', illimite: 'illimité offert' };
   async function charger(){ if (!cle()) return; try { const r = await fetch(API + '/liste/abonnes', { method: 'POST', body: JSON.stringify({ cle: cle() }) }).then(x => x.json()); if (!r.ok) return;
     const A = r.abonnes || [], act = A.filter(a => !a.test && ['essai', 'payant', 'illimite'].includes(a.statut));
+    { const n = act.length + A.filter(a => a.test).length, vu = +(localStorage.getItem('frg-ab-vu') || 0), pas = $('ab-pastille'); $('ab-compte').firstChild.nodeValue = String(n);
+      if (n > vu) { pas.hidden = false; pas.textContent = '+' + (n - vu); } else { pas.hidden = true; if (n < vu) localStorage.setItem('frg-ab-vu', String(n)); }
+      $('ab-compte').onclick = () => { localStorage.setItem('frg-ab-vu', String(n)); pas.hidden = true; }; $('ab-compte').title = 'Toucher pour marquer comme vus'; $('ab-compte').style.cursor = 'pointer'; }
     $('ab-res').textContent = act.length + ' actif' + (act.length > 1 ? 's' : '') + ' · ' + A.filter(a => !a.test && a.statut === 'payant').length + ' payant(s)';
     $('ab-liste').innerHTML = A.length ? A.slice(0, 30).map(a => '<div class="pe-appel" style="padding:8px 0;border-bottom:1px solid var(--trait)"><span><b>' + esc(a.identifiant) + '</b> · ' + esc(a.email) + ' · ' + (a.periode === 'an' ? 'annuel' : 'mensuel') + ' · ' + new Date(a.t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</span><span class="petit" style="color:' + (a.test ? '#E0635C' : a.statut === 'payant' ? '#2E8B57' : 'inherit') + '">' + (a.test ? 'TEST · disparaît dans ' + Math.max(0, Math.ceil((a.expire - Date.now()) / 60000)) + ' min' : ST[a.statut] || a.statut) + '</span></div>').join('') : '<p class="doux">Aucun abonné pour l\'instant.</p>'; } catch (e) {} }
   $('ab-test').onclick = async () => { $('ab-msg').textContent = 'Envoi…'; try { const r = await fetch(API + '/liste/test-abonne', { method: 'POST', body: JSON.stringify({ cle: cle() }) }).then(x => x.json()); $('ab-msg').textContent = r.ok ? 'Fait : notification ' + r.notif + '.' : (r.erreur || 'Échec'); charger(); } catch (e) { $('ab-msg').textContent = 'Serveur injoignable.'; } };

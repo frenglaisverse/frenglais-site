@@ -96,6 +96,7 @@
       }
     }
     function fin(){
+      if (window.FRGSerie) FRGSerie('minute');
       if (!bonus) { etat.jours[auj] = (etat.jours[auj] || 0) + 1; sauver(); }
       barre.style.width = '100%'; nomE.textContent = 'Terminé'; pctE.textContent = '';
       const s = serie();
@@ -109,6 +110,6 @@
   accueil();
 })();
 </script>
-<script src="typo.js?v=3" defer></script>
+<script src="typo.js?v=4" defer></script>
 </body>
 </html>

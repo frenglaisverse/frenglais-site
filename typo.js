@@ -13,3 +13,5 @@
   if(app){document.documentElement.classList.add('frg-app');
     if(/^\/(index\.html)?$/.test(location.pathname)){var s=JSON.parse(localStorage.getItem('frg-session')||'null');if(s&&s.jeton)location.replace('/espace-eleve.html?source=app');}}
 }catch(e){} })();
+/* série de jours (streak) : la journée est validée côté serveur, commune au site et aux apps */
+window.FRGSerie=function(act){try{var s=JSON.parse(localStorage.getItem('frg-session')||'null');if(!s||!s.jeton)return;var j=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'}),k='frg-serie-'+act;if(localStorage.getItem(k)===j)return;fetch('https://courbe-classement.paulodubmx84.workers.dev/eleve/serie',{method:'POST',body:JSON.stringify({jeton:s.jeton,act:act})}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok){localStorage.setItem(k,j);try{localStorage.setItem('frg-serie',JSON.stringify(r.serie))}catch(e){}}}).catch(function(){});}catch(e){}};

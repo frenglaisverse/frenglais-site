@@ -726,6 +726,7 @@ body.vice .choix button:hover:not(:disabled),body.vice .choix button:focus-visib
   let minuteur;
   function fin(r, deja){
     document.body.classList.remove('phase-mot');
+    try{ const S0=JSON.parse(localStorage.getItem('frg-session')||'null'), jr=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'}); if(S0&&S0.jeton&&localStorage.getItem('frg-serie-courbe')!==jr) fetch('https://courbe-classement.paulodubmx84.workers.dev/eleve/serie',{method:'POST',body:JSON.stringify({jeton:S0.jeton,act:'courbe'})}).then(x=>x.json()).then(x=>{ if(x&&x.ok) localStorage.setItem('frg-serie-courbe',jr); }).catch(()=>{}); }catch(e){}
     const P = C.du(num), src = C.S[P[6]], n = r.res.filter(Boolean).length + (r.bonus && r.bonus.ok ? 1 : 0), s = serie();
     [...$('cases').children].forEach((c, i) => c.className = 'px ' + ((i < 3 ? r.res[i] : r.bonus && r.bonus.ok) ? 'juste' : 'rate'));
     const grille = r.res.map(x => x ? '🟦' : '🟥').join('');

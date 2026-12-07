@@ -710,6 +710,6 @@ addEventListener('scroll',maj,{passive:true});addEventListener('resize',maj);maj
   z.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('co-rep').textContent=b.dataset.pourquoi;
   document.querySelectorAll('.offre.co-vise').forEach(function(x){x.classList.remove('co-vise')});var c=document.querySelector('[data-offre="'+b.dataset.vers+'"]');if(!c)return;
   c.classList.add('co-vise');setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'start'});},350);var g=window.goatcounter;if(g&&g.count)g.count({path:'clic-choix-'+b.dataset.vers,title:'choix',event:true});});})();</script>
-<script src="typo.js?v=3" defer></script>
+<script src="typo.js?v=4" defer></script>
 </body>
 </html>

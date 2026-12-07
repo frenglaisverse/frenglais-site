@@ -159,7 +159,7 @@
       <div class="en-nav">${N > 1 ? `<a class="btn" href="entrainement.html?n=${N - 1}">← Module ${N - 1}</a>` : '<span></span>'}<a class="btn" href="espace-eleve.html">Retour aux modules</a>${N < 32 ? `<a class="btn" href="entrainement.html?n=${N + 1}">Module ${N + 1} →</a>` : ''}</div>`;
     z.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => lancer(b.dataset.k)));
   }
-  const fin = (titre, texte, k, val) => { arreter(); const o = noter(k, val); if (window.FRGArcade) FRGArcade.finir();
+  const fin = (titre, texte, k, val) => { arreter(); const o = noter(k, val); if (window.FRGSerie) FRGSerie('entrainement'); if (window.FRGArcade) FRGArcade.finir();
     z.innerHTML = `<p class="eyebrow">${esc(EX.find(e => e.k === k).nom)} · terminé</p><h1>${titre}</h1>${texte}
       <p class="doux petit">${o.n} partie${o.n > 1 ? 's' : ''} jouée${o.n > 1 ? 's' : ''} · ${k === 'sprint' ? 'record ' + o.best + ' pts' : k === 'cartes' ? 'record ' + o.best + ' cartes' : 'meilleur score ' + o.best + ' %'}</p>
       <div class="en-nav"><button class="btn plein" type="button" id="rejouer">Rejouer</button><button class="btn" type="button" id="menu">Les 5 exercices</button></div>`;

@@ -149,6 +149,22 @@ body.eleve-in .tb-acces{display:none}
 .pc-tuile.pc-bloque .pc-ico.pc-pix{filter:grayscale(1) blur(1.5px);opacity:.45}
 .livre-carte{display:none;margin:28px auto 0}body.eleve-in .livre-carte{display:block}.lv-in{display:flex;gap:20px;align-items:flex-start;border:1px solid var(--trait);border-radius:22px;padding:24px;background:linear-gradient(135deg,rgba(255,210,90,.10),rgba(76,123,234,.08))}.lv-in img{flex:none;width:90px;height:auto;border-radius:6px;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)}.lv-in h2{margin:2px 0 6px;font-size:22px}.lv-in p{margin:0 0 12px}@media (max-width:520px){.lv-in{flex-direction:column}}
 .parrain-carte{display:none;margin:28px auto 48px}body.eleve-in .parrain-carte{display:block}.pc-in{border:1px solid var(--trait);border-radius:22px;padding:24px;background:linear-gradient(135deg,rgba(76,123,234,.10),rgba(240,118,111,.10))}.pc-sur{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--doux)}.pc-in h2{margin:6px 0 8px;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.02em}.pc-in p{max-width:640px}.pc-code{display:inline-flex;gap:12px;align-items:baseline;margin:6px 0 14px;padding:10px 16px;border-radius:12px;border:1px dashed var(--trait)}.pc-code span{font-size:13px;color:var(--doux)}.pc-code b{font:600 20px ui-monospace,Menlo,monospace;letter-spacing:.08em}.pc-actions{display:flex;gap:16px;align-items:center}.pc-cgv{color:var(--doux);font-size:14px}.pc-msg{min-height:1em;font-size:13px;color:#2FAE79;margin:8px 0 0}
+
+/* série de jours (streak) : même logique que l'app */
+.tb-serie{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;margin:14px 0;padding:16px 18px;border-radius:16px;border:1px solid var(--trait);background:var(--carte)}
+body:not(.eleve-in) .tb-serie{display:none}
+.tb-serie .ts-flamme{grid-row:span 2;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(160deg,rgba(240,118,111,.16),rgba(76,123,234,.10))}
+.tb-serie .ts-flamme svg{width:34px;height:34px;filter:drop-shadow(0 4px 8px rgba(240,118,111,.35))}
+.tb-serie.eteinte .ts-flamme svg{filter:grayscale(1);opacity:.45}
+.tb-serie .ts-tete{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.tb-serie .ts-n{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.tb-serie .ts-info{font-size:13px;color:var(--doux)}
+.tb-serie .ts-jours{display:flex;gap:6px}.tb-serie .ts-jours span{display:grid;justify-items:center;gap:3px;font-size:11px;color:var(--doux)}
+.tb-serie .ts-jours i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--trait);display:grid;place-items:center;font-style:normal;font-size:12px}
+.tb-serie .ts-jours i.ok{background:linear-gradient(160deg,#F4807C,#E0635C);border-color:transparent;color:#fff}
+.tb-serie .ts-jours i.gel{background:#DCE8FF;border-color:#9DB7F5;color:#254485}
+.tb-serie .ts-jours i.auj{border-color:#F0766F;border-style:dashed}
+.tb-serie .ts-msg{grid-column:1/-1;margin:6px 0 0;font-size:14px}
+.tb-serie .ts-palier{grid-column:1/-1;display:grid;gap:4px;font-size:12px;color:var(--doux)}.tb-serie .ts-palier b{display:block;height:6px;border-radius:6px;background:var(--trait);overflow:hidden}.tb-serie .ts-palier b i{display:block;height:100%;background:linear-gradient(90deg,#4C7BEA,#F0766F)}
 </style>
 
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -187,6 +203,13 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
       <div class="tb-b" id="tb-resumes" hidden></div>
     </div>
   </div>
+</div>
+<div class="tb-serie eteinte" id="tb-serie" aria-live="polite" hidden>
+  <div class="ts-flamme" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="tsf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E0635C"/><stop offset="1" stop-color="#F9B27C"/></linearGradient></defs><path fill="url(#tsf)" d="M12 2.5c.6 3-1.6 4.6-2.9 6.4C7.6 10.9 7 12.4 7 14.2A5 5 0 0 0 12 19.5a5 5 0 0 0 5-5.3c0-2.2-1.1-3.6-2-4.7-.3 1.2-1 2-1.9 2.4.4-3.3-.4-6.6-1.1-9.4Z"/><path fill="#FFE3C4" opacity=".85" d="M12 12.6c-.9 1.1-1.8 2-1.8 3.3a1.8 1.8 0 0 0 3.6 0c0-1.2-.9-2-1.8-3.3Z"/></svg></div>
+  <div class="ts-tete"><span class="ts-n" id="ts-n">0 jour</span><span class="ts-info" id="ts-info">Votre série</span></div>
+  <div class="ts-jours" id="ts-jours"></div>
+  <p class="ts-msg" id="ts-msg">Un module, un entraînement, la Minute Courbe ou la Courbe du jour : votre journée compte.</p>
+  <div class="ts-palier" id="ts-palier"></div>
 </div>
 <div class="tb-app" id="tb-app" hidden>
   <img src="icone-192.png?v=2" alt="" width="44" height="44">
@@ -340,8 +363,21 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
     z.innerHTML='<div class="pc-in"><p class="pc-sur">Parrainage</p><h2>Offrez 30\u00a0€, recevez 20\u00a0€.</h2><p>Votre proche a <b>30\u00a0€ de remise</b> sur L\u2019Intégral (50\u00a0€ sur Signature). Vous, vous êtes <b>remboursé de 20\u00a0€</b> (40\u00a0€ pour Signature) sur votre carte, 15 jours après son inscription (après sa 3e mensualité s\u2019il paie en 3 fois).</p><div class="pc-code"><span>Votre code</span><b>'+r.parrain+'</b></div><div class="pc-actions"><button type="button" class="btn btn-bleu" id="pc-copier">Copier mon lien</button><a class="pc-cgv" href="cgv.html#parrainage">Conditions</a></div><p class="pc-msg" id="pc-msg" role="status"></p></div>';
     document.getElementById('pc-copier').onclick=async()=>{ const t='J\u2019apprends l\u2019anglais avec la Courbe des Temps de Frenglais. Avec mon lien, tu as 30\u00a0€ de remise : '+lien;
       try{ if(navigator.share) await navigator.share({title:'Frenglais',text:t,url:lien}); else { await navigator.clipboard.writeText(t); document.getElementById('pc-msg').textContent='Lien copié : collez-le dans un message.'; } }catch(e){} }; };
+
+  /* série de jours : lue sur le serveur (commune au site et aux apps) */
+  const serieAff=v=>{ const z=document.getElementById('tb-serie'); if(!z||!v) return; z.hidden=false; try{ localStorage.setItem('frg-serie',JSON.stringify(v)); }catch(e){}
+    const n=v.n||0, J=['D','L','M','M','J','V','S'], jour=v.jour||new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'}), H=new Set(v.h||[]), G=new Set(v.gu||[]);
+    z.classList.toggle('eteinte', !n); document.getElementById('ts-n').textContent=n+' jour'+(n>1?'s':'');
+    document.getElementById('ts-info').textContent=(v.max>n?'record '+v.max+' · ':'')+(v.g?v.g+' gel'+(v.g>1?'s':'')+' en réserve':'gel : 1 tous les 7 jours');
+    let h=''; for(let k=6;k>=0;k--){ const d=new Date(Date.parse(jour+'T12:00:00Z')-k*864e5), ds=d.toISOString().slice(0,10), c=H.has(ds)?'ok':G.has(ds)?'gel':(k===0?'auj':'');
+      h+='<span><i class="'+c+'">'+(c==='ok'?'✓':c==='gel'?'❄':'')+'</i>'+J[d.getUTCDay()]+'</span>'; }
+    document.getElementById('ts-jours').innerHTML=h;
+    document.getElementById('ts-msg').textContent = v.auj ? 'Journée validée. À demain pour garder la flamme.' : n ? 'Validez aujourd\'hui pour passer à '+(n+1)+' jours : un module, un entraînement, la Minute Courbe ou la Courbe du jour.' : 'Lancez votre série : un module, un entraînement, la Minute Courbe ou la Courbe du jour suffit.';
+    const P=[7,30,100,365], cible=P.find(p=>p>n)||n+100, avant=[0,...P].filter(p=>p<=n).pop()||0;
+    document.getElementById('ts-palier').innerHTML='<span>Prochain palier : '+cible+' jours · encore '+(cible-n)+'</span><b><i style="width:'+Math.round((n-avant)/(cible-avant)*100)+'%"></i></b>'; };
+  try{ const c=JSON.parse(localStorage.getItem('frg-serie')||'null'); if(c) serieAff(c); }catch(e){}
   const connecte=r=>{ try{ localStorage.setItem('frg-eleve',JSON.stringify({prenom:r.prenom||'',identifiant:r.identifiant||'',formule:r.formule||''})); }catch(e){}   /* le module 1 reprend le prénom */
-    if(window.FRGParcours) FRGParcours.maj(r); saluer(r); livre(r); parrainage(r); f.hidden=true; document.body.classList.add('eleve-in'); etat.className='tb-acces-etat'; etat.textContent='';
+    if(window.FRGParcours) FRGParcours.maj(r); saluer(r); livre(r); parrainage(r); if(r.serie) serieAff(r.serie); f.hidden=true; document.body.classList.add('eleve-in'); etat.className='tb-acces-etat'; etat.textContent='';
     const d=document.getElementById('tb-power'); d.hidden=false; d.onclick=null;
     rdv(); clearInterval(rdvT); rdvT=setInterval(rdv,30000);
     d.onclick=()=>{ const s=lireS(); try{ localStorage.removeItem('frg-session'); }catch(e){} if(s) fetch(API+'/eleve/deconnecter',{method:'POST',body:JSON.stringify({jeton:s.jeton})}).catch(()=>{}); rdv(); f.hidden=false; f.querySelector('.tb-acces-champs').hidden=false; d.hidden=true; document.body.classList.remove('eleve-in'); etat.className='tb-acces-etat'; etat.textContent=''; if(window.FRGParcours) FRGParcours.maj(null); saluer(null); }; };
@@ -381,6 +417,6 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
 (function(){ const API='https://courbe-classement.paulodubmx84.workers.dev'; const go=()=>{ if(document.hidden) return; let S0=null; try{ S0=JSON.parse(localStorage.getItem('frg-session')||'null'); }catch(e){} if(!S0||!S0.jeton) return; fetch(API+'/eleve/present',{method:'POST',body:JSON.stringify({jeton:S0.jeton})}).catch(()=>{}); }; setTimeout(go,4000); setInterval(go,120000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) go(); }); })();
 </script>
 <script src="lamantin-aide.js?v=202612030800" defer></script>
-<script src="typo.js?v=3" defer></script>
+<script src="typo.js?v=4" defer></script>
 </body>
 </html>

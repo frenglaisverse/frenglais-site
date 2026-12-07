@@ -746,3 +746,11 @@ em{font-style:italic}
 .choc-visu .croix{stroke:#fff}
 .choc-visu .n.lw{fill:#EEF2FB;stroke:#1a1a1a;stroke-width:2.6}
 .choc-visu .n.lw ~ .tb,.choc-visu .n.lw ~ .tx{fill:#1a1a1a}
+
+/* module 1 offert : appel vers L'Intégral */
+.essai-carte{margin:18px 0;padding:22px;border-radius:18px;border:1px solid rgba(240,118,111,.55);background:linear-gradient(160deg,rgba(240,118,111,.10),rgba(76,123,234,.08));display:grid;gap:8px}
+.essai-carte b{font-size:20px;line-height:1.25}.essai-carte p{margin:0}.essai-sur{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#E0635C;font-weight:700}
+.essai-bonus{padding:10px 12px;border-radius:10px;background:rgba(240,118,111,.14);font-size:14px}.essai-carte .btn{justify-self:start;margin-top:6px}
+
+.essai-flou{filter:blur(7px);opacity:.55;pointer-events:none;user-select:none;max-height:640px;overflow:hidden;-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}
+.essai-voile{position:relative;margin-top:-300px;z-index:2}.essai-carte .btn{text-decoration:none}.essai-voile .essai-carte{background:var(--carte,#fff);box-shadow:0 24px 60px -30px rgba(0,0,0,.45);background-image:linear-gradient(160deg,rgba(240,118,111,.12),rgba(76,123,234,.08))}

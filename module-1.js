@@ -2,6 +2,11 @@
 (function(){
   const D = window.M1, C = window.Correcteur;
   const $ = s => document.querySelector(s);
+  /* module 1 offert : visiteur sans compte arrivé par ?essai=1 */
+  const ESSAI = document.documentElement.classList.contains('essai');
+  const OFFRE = 'paiement.html?formule=integral&src=module1';
+  const appelEssai = (t) => `<div class="essai-carte"><p class="essai-sur">Module 1 offert</p><b>${t}</b><p>L'Intégral : les 24 modules dans l'ordre de la Courbe, Manatee IA qui corrige vos phrases, accès à vie. <span id="essai-px">Édition Fondateurs : 290 € au lieu de 490 €, ou 3 × 96,67 € sans frais.</span></p><p class="essai-bonus" id="essai-bonus" hidden></p><a class="btn plein" href="${OFFRE}">Continuer avec L'Intégral</a><p class="doux petit">14 jours pour changer d'avis, remboursé sur simple e-mail.</p></div>`;
+  if (ESSAI) { const rl=document.querySelector('.retour-logo'); if(rl){ rl.href='index.html'; rl.setAttribute('aria-label','Accueil Frenglais'); } const q=document.querySelector('a.retour'); if(q) q.href='index.html'; }
   const ecran = $('#ecran'), suiv = $('#suiv'), prec = $('#prec'), verrou = $('#verrou');
   const CLE = 'frg-m1';
   let E = { sect:null, step:0, max:0, fini:false, nuage:[], version:'', faits:{} };
@@ -76,8 +81,21 @@
     ecran.innerHTML=''; fait=false; verrou.hidden=true; suiv.disabled=false;
     prec.disabled = E.step===0; suiv.textContent = E.step===ETAPES.length-1 ? 'Retour à l\'espace élève' : 'Suivant';
     ETAPES[E.step].f(ecran); maj(); ecran.focus({preventScroll:true}); window.scrollTo({top:0,behavior:'smooth'});
+    if (ESSAI && E.step >= COUPE) bloquerEssai();
   }
-  suiv.addEventListener('click',()=>{ if (E.step===ETAPES.length-1){ location.href='espace-eleve.html'; return; } aller(E.step+1); });
+  /* module 1 offert : la première moitié (Temps 1 à 3) est libre, la suite est floutée */
+  const COUPE = ETAPES.findIndex(e => /^Temps 4/.test(e.nom));
+  function bloquerEssai(){
+    const flou = document.createElement('div'); flou.className = 'essai-flou'; flou.setAttribute('aria-hidden','true');
+    while (ecran.firstChild) flou.appendChild(ecran.firstChild);
+    ecran.appendChild(flou);
+    ecran.insertAdjacentHTML('beforeend', '<div class="essai-voile">'+appelEssai('Vous avez fait la moitié du module 1. La suite : l\'écoute, les phrases à réparer et votre propre version, corrigée par Manatee IA.')+'</div>');
+    suiv.disabled = true; suiv.textContent = 'Réservé à L\'Intégral';
+    try{ window.goatcounter&&window.goatcounter.count({path:'tunnel-module1-mi',title:'module1-mi',event:true}); }catch(e){}
+    fetch('https://courbe-classement.paulodubmx84.workers.dev/paiement/tarif').then(r=>r.json()).then(t=>{ const f=t.formules&&t.formules.integral; if(f){ const e=v=>(v/100).toLocaleString('fr-FR',{minimumFractionDigits:v%100?2:0})+' €'; const px=document.getElementById('essai-px'); if(px) px.textContent=(t.edition==='fondateurs'?'Édition Fondateurs : ':'')+e(f.montant)+(f.public>f.montant?' au lieu de '+e(f.public):'')+', ou 3 × '+e(f.echeances[0])+' sans frais.'; }
+      const b=t.bonus; if(b&&b.actif){ const z=document.getElementById('essai-bonus'); if(z){ z.hidden=false; z.textContent='Bonus de lancement : le Suivi live (149 €) offert aux 10 premiers, encore '+b.restants+' place'+(b.restants>1?'s':'')+'.'; } } }).catch(()=>{});
+  }
+  suiv.addEventListener('click',()=>{ if (E.step===ETAPES.length-1){ location.href=ESSAI?OFFRE:'espace-eleve.html'; return; } aller(E.step+1); });
   prec.addEventListener('click',()=>aller(E.step-1));
 
   /* 0 · accueil : le secteur est défini à l'inscription (devis et échange avec le client) */
@@ -397,7 +415,7 @@
   /* relecture de Manatee IA : IA de Cloudflare côté serveur, seulement pour un élève connecté ; sans réseau ou sans quota, on n'affiche rien de plus */
   async function relire(txt, msg){
     let S0=null; try{ S0=JSON.parse(localStorage.getItem('frg-session')||'null'); }catch(e){}
-    if (!S0||!S0.jeton) return;
+    if (!S0||!S0.jeton){ if(ESSAI) msg('lui','Dans L\'Intégral, je relis vos phrases et je vous corrige, une par une. <a href="'+OFFRE+'">Me débloquer</a>'); return; }
     const att=msg('lui','<span class="doux">Je relis le reste, one sec…</span>');
     try { const r=await fetch('https://courbe-classement.paulodubmx84.workers.dev/eleve/corriger',{method:'POST',body:JSON.stringify({ jeton:S0.jeton, module:1, texte:txt, consigne:'Se présenter en 4 à 5 phrases : qui, son travail (T0), une chose aimée, une chose faite hier (T-1).' })});
       const j=await r.json(); if(!j.ok){ att.remove(); return; }
@@ -422,7 +440,7 @@
     micro(zone, 120, b=>{ blob=b; env.disabled=!b; });
     zone.after(env);
     env.addEventListener('click',async()=>{ if(!blob) return; let S0=null; try{ S0=JSON.parse(localStorage.getItem('frg-session')||'null'); }catch(e){}
-      if(!S0||!S0.jeton){ m.textContent='Connectez-vous à votre espace élève pour l\'envoyer à Paul.'; return; }
+      if(!S0||!S0.jeton){ if(ESSAI){ m.innerHTML='L\'envoi à Paul fait partie de L\'Intégral. <a href="'+OFFRE+'">Voir l\'offre</a>'; return; } m.textContent='Connectez-vous à votre espace élève pour l\'envoyer à Paul.'; return; }
       env.disabled=true; m.textContent='Envoi…';
       try{ const b64=await new Promise((ok,ko)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]); r.onerror=ko; r.readAsDataURL(blob); });
         const r=await fetch('https://courbe-classement.paulodubmx84.workers.dev/eleve/presentation',{method:'POST',body:JSON.stringify({jeton:S0.jeton,audio:b64,type:blob.type,duree:Math.round((Date.now()-t0)/1000),texte:E.version||''})});
@@ -647,7 +665,12 @@
   /* progression enregistrée sur le serveur Frenglais (session de l'espace élève), visible dans le tableau de bord de Paul */
   async function enregistrer(score, valide, total, erreurs){
     const box=document.getElementById('envoi'); let S0=null; try{ S0=JSON.parse(localStorage.getItem('frg-session')||'null'); }catch(e){}
-    if (!S0||!S0.jeton){ if(box) box.textContent='Progression gardée sur cet appareil.'; return; }
+    if (!S0||!S0.jeton){ if(box) box.textContent='Progression gardée sur cet appareil.';
+      if (ESSAI && !document.querySelector('.essai-carte')) { const pl=document.querySelector('.carte-fin'); if(pl){ pl.insertAdjacentHTML('afterend', appelEssai('Le module 2 vous attend : T0, le temps le plus simple.'));
+        try{ window.goatcounter&&window.goatcounter.count({path:'tunnel-module1-fini',title:'module1-fini',event:true}); }catch(e){}
+        fetch('https://courbe-classement.paulodubmx84.workers.dev/paiement/tarif').then(r=>r.json()).then(t=>{ const f=t.formules&&t.formules.integral; if(f){ const e=v=>(v/100).toLocaleString('fr-FR',{minimumFractionDigits:v%100?2:0})+' €'; const px=document.getElementById('essai-px'); if(px) px.textContent=(t.edition==='fondateurs'?'Édition Fondateurs : ':'')+e(f.montant)+(f.public>f.montant?' au lieu de '+e(f.public):'')+', ou 3 × '+e(f.echeances[0])+' sans frais.'; }
+          const b=t.bonus; if(b&&b.actif){ const z=document.getElementById('essai-bonus'); if(z){ z.hidden=false; z.textContent='Bonus de lancement : le Suivi live (149 €) offert aux 10 premiers, encore '+b.restants+' place'+(b.restants>1?'s':'')+'.'; } } }).catch(()=>{}); } }
+      return; }
     try { const r=await fetch('https://courbe-classement.paulodubmx84.workers.dev/eleve/resultat',{method:'POST',body:JSON.stringify({ jeton:S0.jeton, module:1, score, valide, mes: window.FRGM ? FRGM.resume() : null, minutes:Math.round(total/60), erreurs })});
       const j=await r.json().catch(()=>({})); if(box) box.textContent = j.ok ? 'Progression enregistrée.' : 'Progression gardée sur cet appareil.'; }
     catch(e){ if(box) box.textContent='Progression gardée sur cet appareil.'; }

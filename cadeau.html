@@ -43,14 +43,14 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
 </style>
 <section class="kd" id="activer">
   <p class="eb">Vous avez reçu un bon cadeau</p>
-  <h1>Activez votre formation.</h1>
-  <p class="sous">Entrez le code imprimé sur votre bon. Vos identifiants arrivent par e-mail dans la minute, et l’accès est à vie.</p>
+  <h1>Activez votre cadeau.</h1>
+  <p class="sous">Entrez le code imprimé sur votre bon. Vos identifiants arrivent par e-mail dans la minute.</p>
   <form id="f-kdo" novalidate>
     <label class="plein">Code cadeau<input type="text" id="k-code" placeholder="CADEAU-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="20"></label>
     <label>Prénom<input type="text" id="k-prenom" autocomplete="given-name" maxlength="40"></label>
     <label>Nom<input type="text" id="k-nom" autocomplete="family-name" maxlength="60"></label>
     <label class="plein">Votre e-mail (vos accès y seront envoyés)<input type="email" id="k-email" autocomplete="email"></label>
-    <label class="case plein"><input type="checkbox" id="k-cgv"> <span>J’accepte les <a href="cgv.html" target="_blank" rel="noopener">conditions générales</a> et je commence ma formation dès l’activation.</span></label>
+    <label class="case plein"><input type="checkbox" id="k-cgv"> <span>J’accepte les <a href="cgv.html" target="_blank" rel="noopener">conditions générales</a> et je commence dès l’activation.</span></label>
     <div class="plein"><button type="submit" id="k-ok">Activer mon cadeau</button></div>
     <p class="msg plein" id="k-msg" role="status"></p>
   </form>
@@ -62,6 +62,7 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
   <div class="offres">
     <div class="offre"><b>L’Intégral</b><span>24 modules, en autonomie, accès à vie.</span><br><a class="b" href="paiement.html?formule=integral&amp;cadeau=1">Offrir L’Intégral</a></div>
     <div class="offre"><b>Signature</b><span>32 modules, l’oral, et le retour personnel de Paul.</span><br><a class="b" href="paiement.html?formule=signature&amp;cadeau=1">Offrir Signature</a></div>
+    <div class="offre"><b>Essentiel · 1 an</b><span>L’entraînement à la Courbe des Temps pendant un an, 59,99 €, sans abonnement.</span><br><a class="b" href="essentiel.html#offrir">Offrir l’Essentiel</a></div>
   </div>
 </section>
 <script>

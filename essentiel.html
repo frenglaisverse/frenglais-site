@@ -46,6 +46,7 @@
 .es-pont p{margin:0}.es-pont .t{font-size:16px}.es-pont .d{font-size:14px;color:var(--doux)}
 @media(max-width:640px){.es-pont{grid-template-columns:1fr}}
 .es-faq{margin-top:26px}.es-faq details{border-bottom:1px solid var(--trait);padding:12px 0}.es-faq summary{cursor:pointer;font-weight:600}.es-faq p{margin:8px 0 0;color:var(--doux);line-height:1.55}
+.es-kdo{margin:22px 0}.es-kdo-tete{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}.es-kdo-tete h2{margin:0 0 6px}.es-kdo-tete p{margin:0}.es-kdo-ic{font-size:34px;line-height:1}.es-kdo textarea{font:inherit;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid var(--trait,#D5DBE8);background:transparent;color:inherit;resize:vertical}
 </style>
 </head>
 <body>
@@ -58,7 +59,7 @@
     <img src="icone-512.png?v=2" alt="" width="96" height="96">
     <div><p class="es-sur">L'Essentiel · l'entraînement quotidien</p>
       <h1>5 minutes par jour sur la Courbe des Temps.</h1>
-      <p class="es-chapo">Un petit rituel qui tient : tu t'entraînes sur les codes de base de l'anglais, tes erreurs reviennent jusqu'à être sues, et ta série de jours te garde dans le rythme.</p></div>
+      <p class="es-chapo">Un petit rituel qui tient : tu t'entraînes sur les codes de base de l'anglais, tes erreurs reviennent jusqu'à être sues, et ta série de jours te garde dans le rythme.</p><p class="es-chapo" style="font-size:15px;margin-top:6px"><a href="#offrir">🎁 L'offrir pour un an, sans abonnement</a></p></div>
   </div>
 
   <div class="es-grille">
@@ -98,6 +99,20 @@
     </section>
   </div>
 
+  <section class="es-carte es-kdo" id="offrir" aria-labelledby="es-t3">
+    <div class="es-kdo-tete"><span class="es-kdo-ic" aria-hidden="true">🎁</span><div><h2 id="es-t3">Offrir un an d'Essentiel</h2><p><b>59,99 €</b>, payés une fois. Sans abonnement : rien ne sera jamais prélevé ensuite. Un bon à imprimer arrive par mail dans la minute ; l'année démarre quand la personne l'active.</p></div></div>
+    <form class="es-form" id="k-form" novalidate>
+      <div class="duo"><input type="text" id="k-pour" placeholder="Pour qui ?" maxlength="40" required><input type="text" id="k-de" placeholder="De la part de" maxlength="60"></div>
+      <textarea id="k-msg" placeholder="Un petit mot sur le bon (facultatif)" maxlength="240" rows="2"></textarea>
+      <div class="duo"><input type="text" id="k-prenom" placeholder="Ton prénom" autocomplete="given-name" required><input type="text" id="k-nom" placeholder="Ton nom" autocomplete="family-name" required></div>
+      <input type="email" id="k-email" placeholder="Ton e-mail (pour recevoir le bon)" autocomplete="email" required>
+      <label class="es-coche"><input type="checkbox" id="k-cgv"><span>J'accepte les <a href="cgv.html#essentiel" target="_blank">conditions générales de vente</a>, dont celles du bon cadeau.</span></label>
+      <button class="es-go" type="submit" id="k-go">Offrir un an · 59,99 €</button>
+      <p class="es-clair">Bon valable 12 mois. Rétractation possible 14 jours après l'achat, tant que le bon n'a pas été activé.</p>
+      <p class="es-msg" id="k-err" role="alert"></p>
+    </form>
+  </section>
+
   <div class="es-pont">
     <img src="logo-nav.webp" alt="" width="110" height="39">
     <div><p class="t"><b>Envie de toute la Courbe, avec Paul ?</b></p><p class="d">L'Intégral : les 24 modules, Manatee IA qui corrige tes phrases, le livre de la méthode, accès à vie. Ce que tu as déjà payé en Essentiel est déduit, jusqu'à 100 €.</p></div>
@@ -108,6 +123,7 @@
     <details><summary>Est-ce que je serai prélevé pendant l'essai ?</summary><p>Non. Ta carte est demandée pour la suite, mais rien n'est prélevé pendant 7 jours. Je t'envoie un mail 3 jours avant la fin de l'essai.</p></details>
     <details><summary>Comment résilier ?</summary><p>Depuis ton espace élève, rubrique « Mon abonnement » : quelques clics, sans justification. Tu gardes l'accès jusqu'à la fin de la période déjà payée.</p></details>
     <details><summary>Quelle différence avec L'Intégral ?</summary><p>L'Essentiel, c'est l'entraînement en autonomie sur les 4 premiers codes. L'Intégral, c'est la méthode complète : les 24 modules dans l'ordre de la Courbe, Manatee IA qui te corrige, le test de sortie et le certificat, accès à vie.</p></details>
+    <details><summary>Je peux l'offrir ?</summary><p>Oui : un an d'Essentiel en bon cadeau, 59,99 € payés une fois, sans abonnement. La personne active son bon quand elle veut dans les 12 mois, et rien n'est prélevé à la fin de l'année.</p></details>
     <details><summary>Et l'app ?</summary><p>L'app Frenglais arrive sur iPhone et Android. Ton abonnement et ta série de jours y seront repris tels quels, avec le même compte.</p></details>
   </div>
 </main>
@@ -117,7 +133,7 @@
  var d=new Date(Date.now()+7*864e5);$('e-date').textContent=d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
  function maj(){var a=per()==='an';$('e-clair').firstChild.nextSibling.textContent=a?' Ensuite 59,99 € par an, à partir du ':' Ensuite 7,99 € par mois, à partir du ';}
  document.querySelectorAll('input[name=periode]').forEach(function(r){r.addEventListener('change',maj)});
- if(/[?&]annule=1/.test(location.search))$('e-msg').textContent='Paiement annulé : rien n’a été prélevé. Tu peux réessayer quand tu veux.';
+ if(/[?&]annule=1/.test(location.search))(location.hash==='#offrir'?$('k-err'):$('e-msg')).textContent='Paiement annulé : rien n’a été prélevé. Tu peux réessayer quand tu veux.';
  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'tunnel-essentiel-vue',title:'essentiel-vue',event:true});}catch(e){}
  $('es-form').addEventListener('submit',async function(ev){ev.preventDefault();var m=$('e-msg'),b=$('e-go');m.textContent='';
   var c={prenom:$('e-prenom').value.trim(),nom:$('e-nom').value.trim(),email:$('e-email').value.trim()};
@@ -129,6 +145,17 @@
    if(r.status===404){m.textContent='Les inscriptions ouvrent dans quelques minutes : réessaie un peu plus tard. Rien n\u2019a été prélevé.';b.disabled=false;b.textContent='Commencer mes 7 jours gratuits';return;}
    if(j.url){location.href=j.url;return;} m.textContent=j.erreur||'Impossible pour le moment, réessaie.';}catch(e){m.textContent='Connexion impossible, réessaie.';}
   b.disabled=false;b.textContent='Commencer mes 7 jours gratuits';});
+
+ $('k-form').addEventListener('submit',async function(ev){ev.preventDefault();var m=$('k-err'),b=$('k-go');m.textContent='';
+  var c={prenom:$('k-prenom').value.trim(),nom:$('k-nom').value.trim(),email:$('k-email').value.trim()},pour=$('k-pour').value.trim();
+  if(!pour){m.textContent='Indique le prénom de la personne à qui tu l\u2019offres.';return;}
+  if(!c.prenom||!c.nom||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c.email)){m.textContent='Indique ton prénom, ton nom et un e-mail valide.';return;}
+  if(!$('k-cgv').checked){m.textContent='Merci d\u2019accepter les conditions générales.';return;}
+  b.disabled=true;b.textContent='Un instant…';
+  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'tunnel-essentiel-cadeau-clic',title:'essentiel-cadeau-clic',event:true});}catch(e){}
+  try{var r=await fetch(API+'/cadeau/essentiel-session',{method:'POST',body:JSON.stringify({client:c,pour:pour,de:$('k-de').value.trim()||c.prenom,message:$('k-msg').value.trim(),cgv:true})});var j=await r.json();
+   if(j.url){location.href=j.url;return;} m.textContent=r.status===404?'Le bon cadeau ouvre dans quelques minutes : réessaie un peu plus tard. Rien n\u2019a été prélevé.':(j.erreur||'Impossible pour le moment, réessaie.');}catch(e){m.textContent='Connexion impossible, réessaie.';}
+  b.disabled=false;b.textContent='Offrir un an · 59,99 €';});
 })();
 </script>
 <script src="typo.js?v=4"></script>

@@ -704,6 +704,17 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
 .fiche .f-gar{margin:0;font-size:13px;color:var(--doux)}.fiche .f-gar b{color:var(--encre)}
 .fiche blockquote{margin:0;padding:8px 12px;border-left:3px solid #F0766F;font-size:14px;font-style:italic}
 .fiche .f-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.fiche .f-act .btn{padding:8px 14px;min-height:0;font-size:13.5px}
+/* mails perso et demandes d'appel */
+.pe-appels{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:linear-gradient(160deg,rgba(240,118,111,.16),rgba(240,118,111,.06));border:1.5px solid #F0766F;display:grid;gap:8px}
+.pe-appels h3{margin:0;font-size:16px;display:flex;gap:8px;align-items:center}.pe-appels h3::before{content:'';width:9px;height:9px;border-radius:50%;background:#E0635C;box-shadow:0 0 0 0 rgba(224,99,92,.6);animation:pe-pouls 1.6s infinite}
+@keyframes pe-pouls{70%{box-shadow:0 0 0 9px rgba(224,99,92,0)}100%{box-shadow:0 0 0 0 rgba(224,99,92,0)}}
+.pe-appel{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}.pe-appel a{font-weight:600}
+.pe-filtres{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pe-filtres .on{outline:2px solid #254485}
+.pe-c{border:1px solid var(--trait);border-radius:14px;padding:14px;margin:10px 0;display:grid;gap:8px}
+.pe-c .pe-qui{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:14px}.pe-c .pe-qui b{font-size:15px}
+.pe-c input,.pe-c textarea{font:15px/1.5 inherit;font-family:inherit;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--trait);background:transparent;color:inherit}
+.pe-c textarea{min-height:220px;resize:vertical}.pe-c .pe-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pe-c .pe-msg{font-size:13px}
+.pe-c.envoye{opacity:.7}
 </style>
 </head>
 <body>
@@ -714,6 +725,13 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
 </div></header>
 <div class="wrap">
   <nav class="onglets-tb" role="tablist" aria-label="Sections du tableau de bord"><button type="button" role="tab" data-vers="pilotage">Pilotage</button><button type="button" role="tab" data-vers="ventes">Stats</button><button type="button" role="tab" data-vers="eleves">Mes élèves <b class="pastille-n" id="nb-eleves"></b></button><button type="button" role="tab" data-vers="offres">Offres</button></nav>
+  <section data-onglet="pilotage" class="carte" id="perso">
+    <div class="pe-appels" id="pe-appels" hidden></div>
+    <div class="ligne" style="justify-content:space-between"><h2>✉️ Mails perso</h2><span class="doux petit" id="pe-res"></span></div>
+    <p class="doux petit">Rédigés par Claude dans ton ton, à partir du test de chaque contact. Relis, modifie si besoin, envoie : ça part de contact@, en texte simple, signé Paul. Seulement les contacts qui ont accepté les mails.</p>
+    <div class="pe-filtres"><button type="button" class="btn btn-sec" data-pe="brouillon">À envoyer</button><button type="button" class="btn btn-sec" data-pe="envoye">Envoyés</button><button type="button" class="btn btn-sec" data-pe="sans">Sans brouillon</button></div>
+    <div id="pe-liste"></div>
+  </section>
   <section data-onglet="pilotage" class="carte">
     <div class="ligne" style="justify-content:space-between"><h2>Vue d'ensemble</h2><span class="doux petit" id="vue-date"></span></div>
     <div id="vue-rappel"></div>
@@ -1936,6 +1954,36 @@ if(FRG.lire('frg-cle-tableau',''))appel({}).then(rendre);})();
 (function(){var j=function(){return new Date().toLocaleDateString('fr-CA',{timeZone:'Europe/Paris'})},d0=j();
 function verif(){if(document.hidden||j()===d0)return;var a=document.activeElement;if(document.querySelector('.pf-in.sale')||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return;location.reload();}
 setInterval(verif,60000);document.addEventListener('visibilitychange',verif);addEventListener('focus',verif);})();
+</script>
+<script>/* mails perso : brouillons de Claude, relus et envoyés par Paul ; demandes d'appel en alerte */
+(() => { const API = 'https://courbe-classement.paulodubmx84.workers.dev', $ = id => document.getElementById(id), cle = () => FRG.lire('frg-cle-tableau', '');
+  let D = null, vue = 'brouillon';
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const post = (r, b) => fetch(API + r, { method: 'POST', body: JSON.stringify(Object.assign({ cle: cle() }, b)) }).then(x => x.json()).catch(() => ({ erreur: 'serveur injoignable' }));
+  const quand = t => new Date(t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  function appels(){ const z = $('pe-appels'), A = (D.appels || []).filter(a => !a.fait);
+    z.hidden = !A.length; if (!A.length) return;
+    z.innerHTML = '<h3>' + A.length + ' demande' + (A.length > 1 ? 's' : '') + ' d\'appel à rappeler</h3>' + A.map(a => '<div class="pe-appel"><span><b>' + esc(a.p || a.e) + '</b>' + (a.niveau ? ' · ' + esc(a.niveau) : '') + ' · <a href="mailto:' + esc(a.e) + '">' + esc(a.e) + '</a> · ' + quand(a.t) + '</span><button type="button" class="btn btn-sec" data-fait="' + esc(a.e) + '">Rappelé ✓</button></div>').join(''); }
+  function liste(){ const C = D.contacts || [], Z = $('pe-liste');
+    const nb = k => C.filter(c => k === 'sans' ? !c.m : c.m && c.m.etat === k).length;
+    $('pe-res').textContent = nb('brouillon') + ' à envoyer · ' + nb('envoye') + ' envoyés · ' + C.length + ' contacts';
+    document.querySelectorAll('[data-pe]').forEach(b => { b.classList.toggle('on', b.dataset.pe === vue); b.textContent = b.textContent.replace(/ \(\d+\)$/, '') + ' (' + nb(b.dataset.pe) + ')'; });
+    const L = C.filter(c => vue === 'sans' ? !c.m : c.m && c.m.etat === vue);
+    Z.innerHTML = L.length ? L.map(c => '<div class="pe-c ' + (c.m ? c.m.etat : '') + '" data-e="' + esc(c.e) + '"><div class="pe-qui"><b>' + esc(c.p || '(sans prénom)') + '</b><span class="doux">' + esc(c.e) + '</span>' + (c.niveau ? '<span>' + esc(c.niveau) + '</span>' : '') + (c.err && c.err.length ? '<span class="doux">erreurs : ' + esc(c.err.join(', ')) + '</span>' : '') + '</div>'
+      + (c.m ? '<input value="' + esc(c.m.objet) + '" aria-label="Objet"' + (c.m.etat === 'envoye' ? ' readonly' : '') + '><textarea aria-label="Texte"' + (c.m.etat === 'envoye' ? ' readonly' : '') + '>' + esc(c.m.txt) + '</textarea>'
+        + (c.m.etat === 'brouillon' ? '<div class="pe-act"><button type="button" class="btn" data-env>Envoyer</button><button type="button" class="btn btn-sec" data-ign>Ignorer</button><span class="pe-msg doux">[APPEL] devient le lien « Oui, je veux mon appel de 15 min »</span></div>' : '<p class="doux petit">' + (c.m.etat === 'envoye' ? 'Envoyé le ' : 'Ignoré le ') + quand(c.m.t) + '</p>')
+        : '<p class="doux petit">Pas encore de brouillon : Claude les rédige par lots.</p>') + '</div>').join('') : '<p class="doux">Rien ici pour l\'instant.</p>'; }
+  async function charger(){ if (!cle()) return; const r = await post('/liste/perso', {}); if (!r.ok) { $('pe-res').textContent = r.erreur || ''; return; } D = r; appels(); liste(); }
+  document.addEventListener('click', async ev => { const t = ev.target;
+    if (t.dataset && t.dataset.pe) { vue = t.dataset.pe; if (D) liste(); return; }
+    if (t.dataset && t.dataset.fait) { t.disabled = true; await post('/liste/appel-fait', { e: t.dataset.fait }); charger(); return; }
+    const c = t.closest && t.closest('.pe-c'); if (!c) return;
+    if (t.hasAttribute('data-ign')) { await post('/liste/perso-envoyer', { e: c.dataset.e, ignorer: true }); charger(); return; }
+    if (t.hasAttribute('data-env')) { const m = c.querySelector('.pe-msg'), objet = c.querySelector('input').value, txt = c.querySelector('textarea').value;
+      if (!confirm('Envoyer ce mail à ' + c.dataset.e + ' ?')) return;
+      t.disabled = true; m.textContent = 'Envoi…'; const r = await post('/liste/perso-envoyer', { e: c.dataset.e, objet, txt });
+      if (r.ok) { m.textContent = 'Envoyé ✓'; setTimeout(charger, 700); } else { m.textContent = r.erreur || 'Échec'; t.disabled = false; } } });
+  charger(); setInterval(() => { if (!document.hidden) charger(); }, 120e3); })();
 </script>
 </body>
 </html>

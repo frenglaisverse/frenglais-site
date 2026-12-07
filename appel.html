@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ton appel avec Paul · Frenglais</title>
+<style>
+body{margin:0;min-height:100dvh;display:grid;place-items:center;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;background:#F5F6FA;color:#0E1B3D}
+main{max-width:440px;margin:24px;padding:32px 28px;border-radius:20px;background:#fff;box-shadow:0 18px 50px -24px rgba(14,27,61,.35);text-align:center}
+img{height:40px}h1{font-size:22px;margin:18px 0 8px}p{line-height:1.55;color:#4A5675}a{color:#254485}
+@media (prefers-color-scheme:dark){body{background:#0E121F;color:#E8ECF7}main{background:#141A2A}p{color:#A3AECB}a{color:#9DB7F5}}
+</style>
+</head>
+<body>
+<main>
+<img src="logo-nav.webp" alt="Frenglais">
+<h1 id="t">Un instant…</h1>
+<p id="m">Je préviens Paul.</p>
+<p style="font-size:14px;margin-top:22px"><a href="index.html">Aller sur frenglais.co</a></p>
+</main>
+<script>
+(function(){var q=new URLSearchParams(location.search),e=q.get('e')||'',k=q.get('k')||'',m=document.getElementById('m'),t=document.getElementById('t');
+if(!e||!k){t.textContent='Lien incomplet';m.textContent='Réponds simplement au mail de Paul, ou écris à contact@frenglais.co.';return;}
+fetch('https://courbe-classement.paulodubmx84.workers.dev/liste/appel',{method:'POST',body:JSON.stringify({e:e,k:k})}).then(function(r){return r.json()}).then(function(j){
+ if(j.ok){t.textContent='C’est noté !';m.textContent='Paul a reçu ta demande : il revient vers toi par mail pour caler ton appel de 15 min en visio.';}
+ else{t.textContent='Oups';m.textContent='Le lien ne fonctionne pas. Réponds simplement au mail de Paul, ou écris à contact@frenglais.co.';}
+}).catch(function(){t.textContent='Connexion impossible';m.textContent='Réessaie dans un instant, ou réponds simplement au mail de Paul.';});})();
+</script>
+</body>
+</html>

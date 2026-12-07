@@ -126,6 +126,7 @@
   b.disabled=true;b.textContent='Un instant…';
   try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'tunnel-essentiel-clic',title:'essentiel-clic',event:true});}catch(e){}
   try{var r=await fetch(API+'/abonnement/session',{method:'POST',body:JSON.stringify({periode:per(),client:c,cgv:true,renonciation:true})});var j=await r.json();
+   if(r.status===404){m.textContent='Les inscriptions ouvrent dans quelques minutes : réessaie un peu plus tard. Rien n\u2019a été prélevé.';b.disabled=false;b.textContent='Commencer mes 7 jours gratuits';return;}
    if(j.url){location.href=j.url;return;} m.textContent=j.erreur||'Impossible pour le moment, réessaie.';}catch(e){m.textContent='Connexion impossible, réessaie.';}
   b.disabled=false;b.textContent='Commencer mes 7 jours gratuits';});
 })();

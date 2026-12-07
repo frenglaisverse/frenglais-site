@@ -728,7 +728,7 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
   <section data-onglet="pilotage" class="carte" id="ess-mois">
     <div class="ligne" style="justify-content:space-between"><h2>🗓 Contenu Essentiel</h2><span class="doux petit" id="em-res"></span></div>
     <div class="pe-appels" id="em-alerte" hidden></div>
-    <p class="doux petit">Règle : toujours 3 mois d'avance, prêts et validés. Le rappel s'allume à partir du 20 de chaque mois s'il en manque.</p>
+    <p class="doux petit">Chaque mois : une review d'1 h du mois suivant. Tous les 3 mois : on construit les 3 mois suivants. Règle : toujours 3 mois d'avance, prêts et validés ; le rappel s'allume dès le 20 du mois s'il en manque.</p>
     <div id="em-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px"></div>
   </section>
   <section data-onglet="pilotage" class="carte" id="perso">
@@ -2001,6 +2001,7 @@ setInterval(verif,60000);document.addEventListener('visibilitychange',verif);add
     document.getElementById('em-res').textContent = (3 - manque.length) + ' / 3 mois d\'avance prêts';
     if (manque.length && now.getDate() >= 20) { const a = document.getElementById('em-alerte'); a.hidden = false;
       a.innerHTML = '<h3>Fin de mois : ' + manque.length + ' mois à préparer</h3><div class="pe-appel"><span>' + manque.map(nom).join(', ') + '. Demande à Claude de rédiger les missions, puis valide-les.</span></div>'; }
+    if (now.getDate() >= 20) { const a2 = document.getElementById('em-alerte'), suiv = cle(1); a2.hidden = false; a2.innerHTML += '<div class="pe-appel"><span><b>Review du mois</b> : 1 h pour relire ' + nom(suiv) + ' (' + ((M[suiv] || {}).theme || 'thème à choisir') + ') avant le 1er.' + ((now.getMonth() + 1) % 3 === 0 ? ' <b>Trimestre</b> : on construit les 3 mois suivants.' : '') + '</span></div>'; }
   }).catch(() => {}); })();
 </script>
 </body>

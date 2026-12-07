@@ -17,6 +17,8 @@ else if(h.indexOf('fulbright')>-1)n='carte-fulbright';else if(h.indexOf('wlu.edu
 else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,title:n,event:true});},true);</script>
 <script>/* bug remonté à Paul (sans données personnelles) */(function(){var n=0;function e(m,o){if(n++>2)return;try{fetch('https://courbe-classement.paulodubmx84.workers.dev/liste/erreur',{method:'POST',keepalive:true,body:JSON.stringify({page:location.pathname.split('/').pop()||'index.html',msg:String(m||'').slice(0,300),ou:o||'',nav:navigator.userAgent.slice(0,80)})});}catch(x){}}
 addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.host)<0&&v.filename.indexOf('frenglais')<0)return;e(v.message,(v.filename||'').split('/').pop()+':'+v.lineno);});addEventListener('unhandledrejection',function(v){var r=v.reason;if(r&&/fetch|network|Load failed/i.test(String(r.message||r)))return;e(r&&(r.message||r),'promesse');});})();</script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Frenglais"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#254485">
 </head>
 <body>
 <header class="bandeau"><div class="in"><nav class="nav" aria-label="Navigation principale">
@@ -90,6 +92,6 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
     </div></div>
 <nav aria-label="Liens légaux"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a><a href="espace-eleve.html">Espace élève</a><a href="index.html#devis">Contact</a><a href="cadeau.html">Bon cadeau</a></nav></div></footer>
 <script src="lamantin-aide.js?v=202612030800" defer></script>
-<script src="typo.js?v=2" defer></script>
+<script src="typo.js?v=3" defer></script>
 </body>
 </html>

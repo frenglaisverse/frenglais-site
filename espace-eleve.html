@@ -160,6 +160,12 @@ else if(h.indexOf('fulbright')>-1)n='carte-fulbright';else if(h.indexOf('wlu.edu
 else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,title:n,event:true});},true);</script>
 <script>/* bug remonté à Paul (sans données personnelles) */(function(){var n=0;function e(m,o){if(n++>2)return;try{fetch('https://courbe-classement.paulodubmx84.workers.dev/liste/erreur',{method:'POST',keepalive:true,body:JSON.stringify({page:location.pathname.split('/').pop()||'index.html',msg:String(m||'').slice(0,300),ou:o||'',nav:navigator.userAgent.slice(0,80)})});}catch(x){}}
 addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.host)<0&&v.filename.indexOf('frenglais')<0)return;e(v.message,(v.filename||'').split('/').pop()+':'+v.lineno);});addEventListener('unhandledrejection',function(v){var r=v.reason;if(r&&/fetch|network|Load failed/i.test(String(r.message||r)))return;e(r&&(r.message||r),'promesse');});})();</script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Frenglais"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#254485">
+<style>.tb-app{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px 14px;border-radius:16px;border:1px solid var(--trait,rgba(14,27,61,.12));background:var(--carte,#fff)}
+.tb-app img{border-radius:11px;flex:none}.tb-app div{flex:1;display:grid;gap:2px;font-size:14px;line-height:1.35}.tb-app span{color:var(--doux,#5B6683);font-size:13px}
+.tb-app button{font:600 14px inherit;font-family:inherit;padding:9px 16px;border:0;border-radius:999px;background:#254485;color:#fff;cursor:pointer;flex:none}
+.tb-app .tb-app-x{background:none;color:var(--doux,#5B6683);font-size:20px;padding:4px 6px}</style>
 </head>
 <body>
 <header class="bandeau"><div class="in in-mousse"><canvas class="mousse" id="mousse" data-relatif="1" data-pash="0.075" data-modele='[[0.027,8],[0.113,10],[0.233,3],[0.367,2],[0.5,3],[0.15,4],[0.165,6],[0.18,3],[0.29,5],[0.305,7],[0.32,4],[0.42,4],[0.435,6],[0.45,3],[0.56,3],[0.575,5],[0.59,3]]' aria-hidden="true"></canvas><nav class="nav" aria-label="Navigation principale">
@@ -182,6 +188,22 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
     </div>
   </div>
 </div>
+<div class="tb-app" id="tb-app" hidden>
+  <img src="icone-192.png" alt="" width="44" height="44">
+  <div><b>Frenglais sur votre écran d'accueil</b><span id="tb-app-txt">Une icône, une ouverture en plein écran : vos modules à un geste.</span></div>
+  <button type="button" id="tb-app-ok">Installer</button><button type="button" class="tb-app-x" id="tb-app-x" aria-label="Fermer">×</button>
+</div>
+<script>
+(function(){var b=document.getElementById('tb-app'),ok=document.getElementById('tb-app-ok'),tx=document.getElementById('tb-app-txt'),ev=null;
+ var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;try{if(app||localStorage.getItem('frg-app-ferme'))return;}catch(e){}
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent),insta=/instagram|fban|fbav/i.test(navigator.userAgent);
+ addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b.hidden=false;});
+ if(ios&&!insta){b.hidden=false;ok.textContent='Comment ?';}
+ ok.addEventListener('click',async function(){if(ev){ev.prompt();var r=await ev.userChoice;ev=null;if(r&&r.outcome==='accepted')b.hidden=true;try{goatcounter.count({path:'app-installee',event:true})}catch(x){}}
+  else if(ios){tx.innerHTML='Touchez <b>Partager</b> <svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg> en bas de Safari, puis <b>Sur l’écran d’accueil</b>.';ok.hidden=true;}});
+ document.getElementById('tb-app-x').addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('frg-app-ferme','1')}catch(e){}});
+})();
+</script>
 <form class="tb-acces" id="acces" novalidate>
   <div class="tb-acces-tete">
     <span class="tb-acces-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg></span>
@@ -359,6 +381,6 @@ const NOMS_FLORIDE = ['Manatee','Mangrove','Sunshine','BlueSprings','Everglades'
 (function(){ const API='https://courbe-classement.paulodubmx84.workers.dev'; const go=()=>{ if(document.hidden) return; let S0=null; try{ S0=JSON.parse(localStorage.getItem('frg-session')||'null'); }catch(e){} if(!S0||!S0.jeton) return; fetch(API+'/eleve/present',{method:'POST',body:JSON.stringify({jeton:S0.jeton})}).catch(()=>{}); }; setTimeout(go,4000); setInterval(go,120000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) go(); }); })();
 </script>
 <script src="lamantin-aide.js?v=202612030800" defer></script>
-<script src="typo.js?v=2" defer></script>
+<script src="typo.js?v=3" defer></script>
 </body>
 </html>

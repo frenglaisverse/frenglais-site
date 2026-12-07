@@ -5,3 +5,11 @@
       var n=v.replace(RE,'$1 $2').replace(/« /g,'« ').replace(/(\S) \+ -(?=\w)/g,'$1 + -⁠'); if(n!==v) t.nodeValue=n; } }
   function go(){ typo(document.body); new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ typo(n.nodeType===1?n:n.parentNode); }); }); }).observe(document.body,{childList:true,subtree:true}); }
   if(document.body) go(); else document.addEventListener('DOMContentLoaded',go); })();
+
+/* application installable : enregistre le service worker (pages toujours prises sur le réseau, copie locale seulement hors connexion) */
+(function(){ try{
+  if('serviceWorker' in navigator && (location.hostname==='frenglais.co'||location.hostname==='localhost')) addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
+  var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(app){document.documentElement.classList.add('frg-app');
+    if(/^\/(index\.html)?$/.test(location.pathname)){var s=JSON.parse(localStorage.getItem('frg-session')||'null');if(s&&s.jeton)location.replace('/espace-eleve.html?source=app');}}
+}catch(e){} })();

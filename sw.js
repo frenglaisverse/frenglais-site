@@ -2,7 +2,7 @@
    Règle d'or : les pages viennent TOUJOURS du réseau quand il est là (jamais de site figé) ;
    la copie locale ne sert que hors connexion. Rien de ce qui touche au paiement, au tableau de bord
    ou aux serveurs externes (Stripe, Cloudflare, GoatCounter) n'est mis en cache. */
-const VERSION = 'frg-2026-12-07a', PAGES = 'frg-pages-' + VERSION, FICHIERS = 'frg-fichiers-' + VERSION;
+const VERSION = 'frg-2026-12-07b', PAGES = 'frg-pages-' + VERSION, FICHIERS = 'frg-fichiers-' + VERSION;
 const BASE = ['/', '/index.html', '/hors-ligne.html', '/style.css', '/typo.js', '/logo-nav.webp', '/icone-192.png'];
 const JAMAIS = /^\/(tableau\/|paiement|paiement-merci|entrainer|desinscription|bon-cadeau)/;
 self.addEventListener('install', e => { e.waitUntil(caches.open(PAGES).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });

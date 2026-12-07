@@ -725,6 +725,11 @@ body[data-vue="offres"] [data-onglet="pilotage"],body[data-vue="offres"] [data-o
 </div></header>
 <div class="wrap">
   <nav class="onglets-tb" role="tablist" aria-label="Sections du tableau de bord"><button type="button" role="tab" data-vers="pilotage">Pilotage</button><button type="button" role="tab" data-vers="ventes">Stats</button><button type="button" role="tab" data-vers="eleves">Mes élèves <b class="pastille-n" id="nb-eleves"></b></button><button type="button" role="tab" data-vers="offres">Offres</button></nav>
+  <section data-onglet="pilotage" class="carte" id="abonnes">
+    <div class="ligne" style="justify-content:space-between"><h2>🌱 Abonnés Essentiel</h2><span class="doux petit" id="ab-res"></span></div>
+    <div id="ab-liste"></div>
+    <p style="margin-top:10px"><button type="button" class="btn btn-sec" id="ab-test">Tester : faux abonné + notification (5 min)</button> <span class="doux petit" id="ab-msg"></span></p>
+  </section>
   <section data-onglet="pilotage" class="carte" id="ess-mois">
     <div class="ligne" style="justify-content:space-between"><h2>🗓 Contenu Essentiel</h2><span class="doux petit" id="em-res"></span></div>
     <div class="pe-appels" id="em-alerte" hidden></div>
@@ -2003,6 +2008,17 @@ setInterval(verif,60000);document.addEventListener('visibilitychange',verif);add
       a.innerHTML = '<h3>Fin de mois : ' + manque.length + ' mois à préparer</h3><div class="pe-appel"><span>' + manque.map(nom).join(', ') + '. Demande à Claude de rédiger les missions, puis valide-les.</span></div>'; }
     if (now.getDate() >= 20) { const a2 = document.getElementById('em-alerte'), suiv = cle(1); a2.hidden = false; a2.innerHTML += '<div class="pe-appel"><span><b>Review du mois</b> : 1 h pour relire ' + nom(suiv) + ' (' + ((M[suiv] || {}).theme || 'thème à choisir') + ') avant le 1er.' + ((now.getMonth() + 1) % 3 === 0 ? ' <b>Trimestre</b> : on construit les 3 mois suivants.' : '') + '</span></div>'; }
   }).catch(() => {}); })();
+</script>
+<script>/* abonnés Essentiel */
+(() => { const API = 'https://courbe-classement.paulodubmx84.workers.dev', cle = () => FRG.lire('frg-cle-tableau', ''), $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const ST = { essai: 'essai gratuit', payant: 'payant', termine: 'terminé', illimite: 'illimité offert' };
+  async function charger(){ if (!cle()) return; try { const r = await fetch(API + '/liste/abonnes', { method: 'POST', body: JSON.stringify({ cle: cle() }) }).then(x => x.json()); if (!r.ok) return;
+    const A = r.abonnes || [], act = A.filter(a => !a.test && ['essai', 'payant', 'illimite'].includes(a.statut));
+    $('ab-res').textContent = act.length + ' actif' + (act.length > 1 ? 's' : '') + ' · ' + A.filter(a => !a.test && a.statut === 'payant').length + ' payant(s)';
+    $('ab-liste').innerHTML = A.length ? A.slice(0, 30).map(a => '<div class="pe-appel" style="padding:8px 0;border-bottom:1px solid var(--trait)"><span><b>' + esc(a.identifiant) + '</b> · ' + esc(a.email) + ' · ' + (a.periode === 'an' ? 'annuel' : 'mensuel') + ' · ' + new Date(a.t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</span><span class="petit" style="color:' + (a.test ? '#E0635C' : a.statut === 'payant' ? '#2E8B57' : 'inherit') + '">' + (a.test ? 'TEST · disparaît dans ' + Math.max(0, Math.ceil((a.expire - Date.now()) / 60000)) + ' min' : ST[a.statut] || a.statut) + '</span></div>').join('') : '<p class="doux">Aucun abonné pour l\'instant.</p>'; } catch (e) {} }
+  $('ab-test').onclick = async () => { $('ab-msg').textContent = 'Envoi…'; try { const r = await fetch(API + '/liste/test-abonne', { method: 'POST', body: JSON.stringify({ cle: cle() }) }).then(x => x.json()); $('ab-msg').textContent = r.ok ? 'Fait : notification ' + r.notif + '.' : (r.erreur || 'Échec'); charger(); } catch (e) { $('ab-msg').textContent = 'Serveur injoignable.'; } };
+  charger(); setInterval(() => { if (!document.hidden) charger(); }, 30e3); })();
 </script>
 </body>
 </html>

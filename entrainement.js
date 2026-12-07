@@ -43,11 +43,11 @@
       s.onload = () => { const D = n === 1 ? window.M1 : window.MOD; s.remove(); D ? ok(D) : ko(); }; s.onerror = () => { s.remove(); ko(); }; document.head.append(s); });
   }
   /* la répétition avant tout : chaque partie reprend aussi les modules précédents (le dernier, l'avant-dernier, un plus ancien au hasard),
-     et les questions ratées reviennent jusqu'à être réussies deux fois de suite */
+     et les questions ratées reviennent jusqu'à être réussies trois fois */
   const AREV = 'frg-arevoir', idDe = x => JSON.stringify(x, (k, v) => ['m', 'arev', 'rp', 'gen', 'rap'].includes(k) ? undefined : v).slice(0, 160);
   const aRevoir = t => lire(AREV, []).filter(x => x.t === t && x.m <= N);
   function rater(t, it, m){ if (!it || it.gen) return; const L = lire(AREV, []), id = idDe(it), e = L.find(x => x.id === id);
-    if (e) e.c = 2; else L.unshift({ id, t, it, m: m || N, c: 2 }); ecrire(AREV, L.slice(0, 120)); }
+    if (e) e.c = 3; else L.unshift({ id, t, it, m: m || N, c: 3 }); ecrire(AREV, L.slice(0, 120)); }
   function reussir(it){ if (!it) return; const L = lire(AREV, []), id = idDe(it), e = L.find(x => x.id === id); if (!e) return; e.c--; ecrire(AREV, e.c <= 0 ? L.filter(x => x !== e) : L); }
   const tag = it => it && it.m && it.m !== N ? `<span class="en-rappel">Rappel · module ${it.m}</span>` : it && it.arev ? '<span class="en-rappel">À revoir</span>' : it && it.gen && it.rap ? `<span class="en-rappel">Rappel · ${esc(it.rap)}</span>` : '';
   const tirerRevoir = (t, n) => melange(aRevoir(t)).slice(0, n).map(x => Object.assign({}, x.it, { arev: 1, m: x.m }));

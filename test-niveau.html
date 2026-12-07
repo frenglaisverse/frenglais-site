@@ -59,7 +59,8 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
 .parcours2 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ligne,#e3e3e3);font-size:13px;flex:none}
 .parcours2 li.actif b{background:var(--bleu,#16337F);color:#fff}.parcours2 li.fait b{background:#2e7d4f;color:#fff}
 .parcours2 small{margin-left:auto;font-weight:400;font-size:12px;opacity:.75;white-space:nowrap}
-@media(max-width:420px){.parcours2 small{display:none}.parcours2 li,.parcours2 li a{font-size:14px}}.tt-offre{display:grid;gap:14px;margin-top:6px;padding:24px;border-radius:20px;border:1px solid var(--trait);background:var(--carte,rgba(255,255,255,.6))}
+@media(max-width:420px){.parcours2 small{display:none}.parcours2 li,.parcours2 li a{font-size:14px}}.tt-sugg{display:block;margin-top:8px;padding:10px 12px;border-radius:10px;background:#FFF5E8;border:1px solid rgba(240,118,111,.5);font-size:14px;color:#0E1B3D}.tt-sugg button{font:inherit;font-size:13px;margin:6px 6px 0 0;padding:6px 12px;border-radius:999px;border:1px solid #254485;background:#fff;color:#254485;cursor:pointer}.tt-sugg .tt-sugg-oui{background:#254485;color:#fff}
+.tt-offre{display:grid;gap:14px;margin-top:6px;padding:24px;border-radius:20px;border:1px solid var(--trait);background:var(--carte,rgba(255,255,255,.6))}
 .tt-offre-ok{display:flex;gap:8px;align-items:center;margin:0;font-weight:600;color:#2e7d4f;font-size:15px}
 .tt-offre-titre{margin:0;font-size:clamp(22px,3.6vw,28px);letter-spacing:-.02em;line-height:1.15}
 .tt-offre-liste{margin:0;padding-left:20px;display:grid;gap:6px}
@@ -78,6 +79,11 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
 :root[data-theme="dark"] .tt-carte,:root[data-theme="dark"] .tt-offre,:root[data-theme="dark"] #tt-res{background:rgba(14,22,48,.84)}
 @media(max-width:700px){.tt-fond{height:55vh;background-size:auto 100%}}
 </style>
+<script>
+function frgSuggestion(v){v=String(v||'').trim().toLowerCase();var m=v.match(/^([^@]+)@(.+)$/);if(!m)return null;var u=m[1].replace(/[^a-z0-9._%+\-]/g,''),d=m[2];
+ var D={'gmail.com':['glail.com','gmial.com','gmai.com','gmal.com','gamil.com','gmail.co','gmail.fr','gmaill.com','gnail.com','mgail.com','gmail.cm','gmail.con','gmeil.com','gmail.om','g-mail.com','gmailcom'],'hotmail.com':['hitmail.com','hotmial.com','hotmal.com','hotmai.com','hotmail.co','hotmil.com','hotmaill.com','homail.com','hotmail.con','hotamil.com'],'hotmail.fr':['hotmail.fe','hotmai.fr','hotmial.fr','hitmail.fr','hotmil.fr','homail.fr','hotmal.fr'],'outlook.com':['outlok.com','outloo.com','outlook.co','outllok.com','outlook.con'],'outlook.fr':['outlok.fr','outloo.fr'],'yahoo.fr':['yaho.fr','yahooo.fr','yhoo.fr','yahoo.fe'],'yahoo.com':['yaho.com','yahooo.com','yahoo.co','yahoo.con'],'icloud.com':['iclound.com','icoud.com','icloud.co','icloud.con','iclod.com','icould.com','icloud.fr'],'orange.fr':['orange.fe','oragne.fr','ornage.fr','orange.fr.'],'wanadoo.fr':['wanado.fr','wanadoo.fe'],'free.fr':['free.fe','fre.fr'],'sfr.fr':['sfr.fe'],'laposte.net':['laposte.fr','lapost.net']};
+ var nd=d;for(var k in D){if(D[k].indexOf(d)>-1){nd=k;break;}}var out=u+'@'+nd;return out!==v&&u?out:null;}
+</script>
 </head>
 <body>
 <div class="tt-fond" aria-hidden="true"></div>
@@ -106,7 +112,7 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
     <p class="tt-form-titre">Recevez votre niveau et votre bilan par e-mail</p>
     <p class="tt-chapo">Votre niveau CECR, votre résultat palier par palier, et chaque erreur expliquée sur la Courbe des Temps, avec la règle à retenir.</p>
     <label class="tt-champ"><span>Votre prénom</span><input id="tt-prenom" autocomplete="given-name" maxlength="40"></label>
-    <label class="tt-champ"><span>Votre e-mail</span><input id="tt-email" type="email" autocomplete="email" required maxlength="120"></label>
+    <label class="tt-champ"><span>Votre e-mail</span><input id="tt-email" type="email" autocomplete="email" required maxlength="120"><span class="tt-sugg" id="tt-sugg" hidden role="status"></span></label>
     <label class="tt-case"><input type="checkbox" id="tt-suite"><span>Recevoir aussi 4 conseils de la Courbe des Temps dans les 7 prochains jours (désinscription en un clic).</span></label>
     <button class="btn btn-bleu" type="submit">Recevoir mon niveau</button>
     <p class="tt-msg" id="tt-msg" role="status"></p>
@@ -162,7 +168,7 @@ function fin(){var parP=PAL.map(function(p){return Q.reduce(function(a,q,k){retu
  document.getElementById('tt-score').textContent='Votre résultat sur 24 questions.';
  document.getElementById('tt-profil').innerHTML=PAL.map(function(p){return '<div class="tt-pal"><span>'+p+'</span><i><b style="width:55%"></b></i><small>2/4</small></div>';}).join('');
  r.scrollIntoView({behavior:'smooth',block:'start'});gc('fini');window.FRG_TEST={score:sc,niveau:lab.replace('pré-','pre'),erreurs:Q.filter(function(q,k){return !rep[k];}).map(function(q){return q.id;}),paliers:parP};}
-document.getElementById('tt-form').addEventListener('submit',async function(ev){ev.preventDefault();var m=document.getElementById('tt-msg'),btn=this.querySelector('button');btn.disabled=true;m.textContent='Envoi…';
+document.getElementById('tt-form').addEventListener('submit',async function(ev){ev.preventDefault();var em=document.getElementById('tt-email'),sg=frgSuggestion(em.value);if(sg&&em.dataset.vu!==em.value){em.dataset.vu=em.value;var bx=document.getElementById('tt-sugg');bx.hidden=false;bx.innerHTML='Vouliez-vous dire <b></b> ? <button type="button" class="tt-sugg-oui">Oui, corriger</button> <button type="button" class="tt-sugg-non">Non, c’est bien ça</button>';bx.querySelector('b').textContent=sg;bx.querySelector('.tt-sugg-oui').onclick=function(){em.value=sg;em.dataset.vu=sg;bx.hidden=true;document.getElementById('tt-form').requestSubmit();};bx.querySelector('.tt-sugg-non').onclick=function(){bx.hidden=true;document.getElementById('tt-form').requestSubmit();};return;}var m=document.getElementById('tt-msg'),btn=this.querySelector('button');btn.disabled=true;m.textContent='Envoi…';
  try{var r=await fetch(API+'/liste/test-gratuit',{method:'POST',body:JSON.stringify(Object.assign({email:document.getElementById('tt-email').value,prenom:document.getElementById('tt-prenom').value,suite:document.getElementById('tt-suite').checked},window.FRG_TEST))});var j=await r.json();
   if(j.ok){m.textContent='';var fo=this;fo.hidden=true;document.getElementById('tt-suite-cta').hidden=true;var of=document.getElementById('tt-offre');of.hidden=false;of.scrollIntoView({behavior:'smooth',block:'start'});gc('email');gt('offre-vue');offrePrix();}else{m.textContent=j.erreur||'Envoi impossible, réessayez.';btn.disabled=false;}}catch(e){m.textContent='Connexion impossible, réessayez.';btn.disabled=false;}});
 function gt(n){try{window.goatcounter&&window.goatcounter.count({path:'tunnel-test-'+n,title:n,event:true});}catch(e){}}

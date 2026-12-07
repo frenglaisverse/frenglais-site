@@ -76,10 +76,42 @@ h2.grand{font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--cr
 .onglets button{background:none;border:0;color:var(--doux);display:grid;justify-items:center;gap:4px;font:600 11px "Geist",sans-serif;cursor:pointer;padding:6px 0;border-radius:8px}
 .onglets button svg{width:26px;height:26px}
 .onglets button.on{color:var(--jaune);background:rgba(255,210,90,.08)}
+/* thème du mois : l'espace (nébuleuses, étoiles qui scintillent) */
+.app.espace{background:radial-gradient(120% 60% at 85% 8%,rgba(142,123,255,.35),transparent 60%),radial-gradient(90% 50% at 10% 38%,rgba(240,118,111,.22),transparent 60%),radial-gradient(100% 60% at 70% 80%,rgba(77,123,224,.28),transparent 60%),#0A0F2A}
+.app.espace::before{background-image:radial-gradient(#fff 1px,transparent 1.4px),radial-gradient(#ffffffaa 1px,transparent 1.4px),radial-gradient(#FFD25A99 1px,transparent 1.6px);background-size:61px 61px,37px 37px,97px 97px;background-position:0 0,17px 23px,40px 70px;animation:scint 4s steps(2) infinite}
+.app.espace::after{content:"";position:absolute;width:6px;height:6px;background:#fff;top:180px;left:-10px;box-shadow:-8px 0 0 #ffffff88,-16px 0 0 #ffffff44,-24px 0 0 #ffffff22;animation:filante 9s linear infinite;pointer-events:none}
+@keyframes scint{50%{opacity:.6}}
+@keyframes filante{0%{transform:translate(0,0)}12%{transform:translate(520px,180px)}100%{transform:translate(520px,180px)}}
+.app>*{position:relative;z-index:1}
+/* Courbe des Temps */
+.courbe{padding:14px 12px 8px;margin-bottom:14px}
+.courbe svg.c{width:100%;height:auto;display:block;image-rendering:auto}
+.courbe .lg{display:flex;justify-content:space-between;font-size:12px;color:var(--doux);margin-top:4px}
+/* salon */
+.choix{padding:16px}
+.choix small{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--jaune)}
+.choix .phrase{font-size:20px;font-weight:600;margin:8px 0 14px}
+.choix .phrase u{text-decoration:none;border-bottom:3px dashed var(--corail);padding:0 6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;overflow:hidden;font:700 18px "Geist",sans-serif;padding:16px 12px;border:2px solid var(--cadre);border-radius:8px;background:var(--nuit3);color:var(--creme);cursor:pointer;box-shadow:0 4px 0 #0B1026;text-align:left}
+.opt .pc{position:absolute;inset:0 auto 0 0;width:0;background:rgba(77,123,224,.35);transition:width .8s steps(12)}
+.opt span{position:relative}.opt em{position:relative;float:right;font-style:normal;font-size:15px;opacity:0;transition:opacity .3s}
+.opts.vu .opt em{opacity:1}.opts.vu .opt.bon .pc{background:rgba(79,196,142,.4)}.opts.vu .opt.moi{border-color:var(--jaune)}
+.expl{display:none;margin-top:12px;font-size:14.5px;color:var(--doux)}.opts.vu+.expl{display:block}
+.msg-du-jour{padding:14px;margin-top:12px}
+.msg-du-jour textarea{width:100%;min-height:70px;resize:none;font:16px "Geist",sans-serif;padding:10px 12px;border-radius:8px;border:2px solid var(--cadre);background:#0B1026;color:var(--creme)}
+.msg-du-jour .info{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--doux)}
+.msg-du-jour .info button{font:700 13px "Geist",sans-serif;padding:10px 14px;border:0;border-radius:8px;background:var(--corail);color:#fff;box-shadow:0 4px 0 var(--corail2);cursor:pointer}
+.fil{display:grid;gap:10px;margin-top:12px}
+.bulle{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.bulle .av{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:14px;color:#14183A}
+.bulle .tx{padding:10px 12px;border-radius:4px 12px 12px 12px;background:var(--nuit2);border:2px solid var(--cadre)}
+.bulle .tx b{font-size:13px;color:var(--doux);font-weight:600}.bulle .tx p{margin:2px 0 6px;font-size:15.5px}
+.reac{display:flex;gap:6px}.reac span{font-size:12px;padding:3px 8px;border-radius:999px;background:#0B1026;border:1px solid var(--cadre)}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app espace">
   <div class="haut">
     <div class="stat" title="Série de jours"><span id="i-flamme"></span><span style="color:var(--corail)">12</span></div>
     <div class="mois">JANVIER<span>L'espace</span></div>
@@ -89,6 +121,12 @@ h2.grand{font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--cr
   <!-- AUJOURD'HUI -->
   <section class="ecran on" data-e="voyage">
     <div class="dest"><div><small>DESTINATION DU MOIS</small><b>L'espace</b><span>4 semaines en orbite avec Manatee. Code du mois : T-1, le passé.</span></div><img src="lamantin-pixel.png" alt=""></div>
+<div class="courbe carte"><svg class="c" viewBox="0 0 340 96" xmlns="http://www.w3.org/2000/svg"><g class="cdt-app"></g>
+      <g font-family="Geist,sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+        <text x="70" y="22" fill="#9BA6D0">T-2 🔒</text><text x="140" y="22" fill="#4FC48E">T-1</text><text x="210" y="22" fill="#FFD25A">T0</text><text x="280" y="22" fill="#9BA6D0">T+1 🔒</text>
+        <text x="140" y="84" fill="#9BA6D0" font-weight="500">le passé</text><text x="210" y="84" fill="#FFD25A" font-weight="500">maintenant</text><text x="280" y="84" fill="#9BA6D0" font-weight="500">le futur</text>
+      </g></svg>
+      <div class="lg"><span>Ouverts : T0, T-1, BE + -ING</span><span>La suite : L'Intégral</span></div></div>
     <div class="semaine" id="semaine"></div>
     <div class="chemin" id="chemin"></div>
     <div class="mission carte"><span id="m1"></span><div><small>MISSION DU JOUR · ATELIER</small><b>Raconte ton week-end en 4 phrases</b><span>Au passé, T-1 · environ 5 min · +20 étoiles</span></div></div>
@@ -106,6 +144,13 @@ h2.grand{font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--cr
   <!-- ENTRAÎNEMENT -->
   <section class="ecran" data-e="codes">
     <h2 class="grand">Tes codes</h2><p class="sous">L'Essentiel ouvre les 4 premiers codes de la Courbe.</p>
+    <div class="courbe carte"><svg class="c" viewBox="0 0 340 96" xmlns="http://www.w3.org/2000/svg"><g class="cdt-app"></g>
+      <g font-family="Geist,sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+        <text x="70" y="22" fill="#9BA6D0">T-2 🔒</text><text x="140" y="22" fill="#4FC48E">T-1</text><text x="210" y="22" fill="#FFD25A">T0</text><text x="280" y="22" fill="#9BA6D0">T+1 🔒</text>
+        <text x="140" y="84" fill="#9BA6D0" font-weight="500">le passé</text><text x="210" y="84" fill="#FFD25A" font-weight="500">maintenant</text><text x="280" y="84" fill="#9BA6D0" font-weight="500">le futur</text>
+      </g></svg>
+      <div class="lg"><span>Ouverts : T0, T-1, BE + -ING</span><span>La suite : L'Intégral</span></div></div>
+
     <div class="grille">
       <button class="code carte"><small>MODULE 1</small><b>Repères</b><span>Les bases de la Courbe</span><div class="jauge"><i style="width:90%"></i></div></button>
       <button class="code carte"><small>MODULE 2</small><b>T0</b><span>Le présent</span><div class="jauge"><i style="width:70%"></i></div></button>
@@ -119,11 +164,25 @@ h2.grand{font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--cr
 
   <!-- DÉCOUVERTES -->
   <section class="ecran" data-e="decouvertes">
-    <h2 class="grand">Le mur des découvertes</h2><p class="sous">Les phrases repérées par les élèves, validées par Paul.</p>
-    <div class="dec"><q>I've been waiting for you.</q><small>Léa · dans une série, hier soir</small><br><span class="tag">HAVE + -EN + -ING</span></div>
-    <div class="dec"><q>We were having dinner when he called.</q><small>Thomas · un podcast sur l'espace</small><br><span class="tag">T-1 + -ING</span></div>
-    <div class="dec"><q>She works from home on Fridays.</q><small>Inès · au travail</small><br><span class="tag">T0 · le -S</span></div>
-    <button class="go corail">Envoyer ma découverte</button>
+    <h2 class="grand">Le salon</h2><p class="sous">Un choix par jour, un message par jour. Pas un de plus.</p>
+    <div class="choix carte"><small>LE CHOIX DU JOUR · 1 412 VOTES</small>
+      <div class="phrase">Yesterday, she <u>&nbsp;?&nbsp;</u> her boss.</div>
+      <div class="opts" id="opts"><button class="opt" data-p="38"><i class="pc"></i><span>call<b>s</b></span><em>38 %</em></button><button class="opt bon" data-p="62"><i class="pc"></i><span>call<b>ed</b></span><em>62 %</em></button></div>
+      <p class="expl"><b style="color:var(--vert)">-ED.</b> « Yesterday » place l'action à gauche de T0 sur la Courbe : c'est fini, coupé de maintenant. Le -S, lui, ne vit qu'au T0. 38 % des élèves sont tombés dans le piège.</p>
+    </div>
+    <div class="msg-du-jour carte"><small style="font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--jaune)">TON MESSAGE DU JOUR</small>
+      <p style="margin:6px 0 10px;color:var(--doux);font-size:14.5px">Une phrase en anglais avec le code du jour (-ed). Paul la lit avant qu'elle apparaisse.</p>
+      <textarea placeholder="Yesterday I watched…"></textarea>
+      <div class="info"><span>1 message par jour · revient demain</span><button type="button">Envoyer</button></div></div>
+    <h2>Les messages d'hier</h2>
+    <div class="fil">
+      <div class="bulle"><span class="av" style="background:#FFD25A">L</span><div class="tx"><b>Léa · A2</b><p>Yesterday I finished my first English book!</p><div class="reac"><span>🔥 24</span><span>👏 11</span></div></div></div>
+      <div class="bulle"><span class="av" style="background:#4FC48E">T</span><div class="tx"><b>Thomas · A1+</b><p>We watched the stars last night. It was beautiful.</p><div class="reac"><span>🔭 17</span><span>🔥 9</span></div></div></div>
+      <div class="bulle"><span class="av" style="background:#F0766F">I</span><div class="tx"><b>Inès · A2+</b><p>I called my grandma and she cried. Good tears!</p><div class="reac"><span>❤️ 31</span></div></div></div>
+    </div>
+    <h2>Découvertes de la semaine</h2>
+    <div class="dec"><q>I've been waiting for you.</q><small>Léa · dans une série</small><br><span class="tag">HAVE + -EN + -ING</span></div>
+    <button class="go corail">Envoyer une découverte</button>
   </section>
 
   <!-- PROGRÈS -->
@@ -147,11 +206,12 @@ h2.grand{font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--cr
   <nav class="onglets">
     <button class="on" data-v="voyage"><span id="o1"></span>Voyage</button>
     <button data-v="codes"><span id="o2"></span>Codes</button>
-    <button data-v="decouvertes"><span id="o3"></span>Mur</button>
+    <button data-v="decouvertes"><span id="o3"></span>Salon</button>
     <button data-v="progres"><span id="o4"></span>Niveau</button>
     <button data-v="profil"><span id="o5"></span>Moi</button>
   </nav>
 </div>
+<script src="courbe-main.js?v=1"></script>
 <script>
 /* icônes pixel : chaque lettre = une couleur, dessinées en carrés nets */
 var PAL={k:'#14183A',r:'#F0766F',R:'#B9443F',y:'#FFD25A',Y:'#C79A1F',w:'#F6EFDB',b:'#4D7BE0',B:'#2B4FA8',g:'#5FD39A',G:'#2E9A63',v:'#8E7BFF',d:'#97A3CF',o:'#FF9D4D'};
@@ -185,6 +245,8 @@ document.getElementById('chemin').innerHTML=T.map(function(t,i){return '<button 
 var J=['L','M','M','J','V','S','D'];
 document.getElementById('semaine').innerHTML=J.map(function(j,i){var c=i<3?'ok':i===3?'auj':'';return '<div class="'+c+'">'+j+(c==='ok'?px(I.ok):c==='auj'?px(I.etoile):'<i></i>')+'</div>';}).join('');
 mettre('m1','crayon');
+if(window.FRGcourbe)document.querySelectorAll('.cdt-app').forEach(function(g){g.innerHTML=FRGcourbe({xs:[70,140,210,280],x0:12,x1:330,y:48,k:.2,couleur:'#F4F1E8',couleurRouge:'#F0766F'}).svg;});
+document.querySelectorAll('#opts .opt').forEach(function(o){o.onclick=function(){var w=document.getElementById('opts');if(w.classList.contains('vu'))return;o.classList.add('moi');w.classList.add('vu');w.querySelectorAll('.opt').forEach(function(x){x.querySelector('.pc').style.width=x.dataset.p+'%';});};});
 document.querySelectorAll('.onglets button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.onglets button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.ecran').forEach(function(e){e.classList.toggle('on',e.dataset.e===b.dataset.v)});window.scrollTo(0,0);};});
 </script>
 </body>

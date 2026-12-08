@@ -111,6 +111,7 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
     </div>
     <h3>Ce qui est inclus</h3><ul class="tn-liste" id="tn-contenu"></ul>
     <div class="tn-parrain" id="tn-parrain"><label for="c-parrain">Un code de parrainage ?</label><div class="tn-parrain-l"><input id="c-parrain" autocomplete="off" maxlength="12" placeholder="Ex. FRK7M2Q" spellcheck="false"><button type="button" class="tn-retour" id="b-parrain">Appliquer</button></div><p class="tn-parrain-msg" id="m-parrain" role="status"></p></div>
+    <p class="tn-case tn-bonus" id="tn-coh" hidden style="margin:0;cursor:default"></p>
     <label class="tn-case tn-option" id="tn-option" hidden><input type="checkbox" id="k-opt"><span><b>Ajouter l'option Suivi live · <span id="opt-px"></span></b><br><span id="opt-detail"></span></span></label>
     <label class="tn-case tn-kdo"><input type="checkbox" id="k-kdo"><span><b>🎁 C'est un cadeau</b><br>Vous recevez un bon à imprimer, avec un code. La personne active sa formation quand elle le souhaite, dans les 12 mois.</span></label>
     <div class="tn-kdo-champs" id="kdo-champs" hidden>
@@ -224,6 +225,7 @@ function maj(){
   if(!F)return;
   if(T.option){$('tn-option').hidden=false;$('opt-px').textContent='+ '+euro(T.option.montant);$('opt-detail').textContent=T.option.detail;}
   if(T.option&&T.bonus&&T.bonus.actif){$('k-opt').checked=true;$('k-opt').disabled=true;$('tn-option').classList.add('tn-bonus');$('opt-px').innerHTML='<s>'+euro(T.option.montant)+'</s> offert';$('tn-option').querySelector('b').firstChild.textContent='Bonus : Suivi live · ';$('opt-detail').textContent=T.option.detail+' Offert aux 10 premiers inscrits jusqu’au dimanche 13 décembre à minuit (encore '+T.bonus.restants+' place'+(T.bonus.restants>1?'s':'')+').';}
+  var co=T.cohorte,ck=$('tn-coh');if(ck){var okc=co&&co.ouverte&&!K&&(f==='integral'||f==='signature');ck.hidden=!okc;if(okc)ck.innerHTML='<span><b>Inclus : la Cohorte de janvier</b><br>4 séances collectives en direct avec Paul (45 min, une par semaine, à partir du '+co.debut.replace(' 2027','')+') et un groupe d’entraide. Encore '+co.restantes+' place'+(co.restantes>1?'s':'')+' sur '+co.places+', pour toute inscription avant le 31 décembre.</span>';}
   $('tn-contenu').innerHTML=F.contenu.map(function(x){return '<li>'+x+'</li>'}).join('');
   $('tn-1x').textContent=euro(F.montant)+' aujourd’hui';$('tn-3x').textContent='3 × '+euro(F.echeances[0])+' · total '+euro(F.montant);
   var ech=m==='3x'?F.echeances.map(function(x,i){return '<tr><td>'+(i?'Le '+dateDans(i):'Aujourd’hui')+'</td><td>'+euro(x)+'</td></tr>'}).join('')+'<tr><td><b>Total</b></td><td>'+euro(F.montant)+'</td></tr>':'<tr><td>Aujourd’hui</td><td>'+euro(F.montant)+'</td></tr>';

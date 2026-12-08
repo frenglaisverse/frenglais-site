@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revue du mois · Essentiel</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Geist;src:url(../fonts/geist.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(../fonts/geist-mono-500.woff2) format("woff2");font-weight:500}
+:root{--nuit:#0A0F2A;--carte:#141B42;--trait:#2C3A70;--doux:#9BA6D0;--creme:#F4F1E8;--jaune:#FFD25A;--corail:#F0766F;--bleu:#7EA2FF;--violet:#8E7BFF;--vert:#4FC48E}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(90% 40% at 85% 0%,rgba(142,123,255,.25),transparent 60%),var(--nuit);color:var(--creme);font:15px/1.5 Geist,system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:28px;margin:0;letter-spacing:-.02em}.sous{color:var(--doux);margin:4px 0 16px}
+.prog{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.prog span{font:500 12px "Geist Mono",monospace;padding:5px 10px;border:1px solid var(--trait);border-radius:99px;color:var(--doux)}
+.filtre{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.filtre button{font:600 13px Geist;padding:7px 12px;border-radius:10px;border:1px solid var(--trait);background:transparent;color:var(--creme);cursor:pointer}.filtre button.on{background:var(--jaune);color:var(--nuit);border-color:var(--jaune)}
+.jour{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.tete{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.n{font:500 12px "Geist Mono",monospace;color:var(--jaune)}.tete h2{font-size:17px;margin:0}.type{margin-left:auto;font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--violet)}
+.bloc{margin-top:10px;padding-top:10px;border-top:1px dashed var(--trait)}.lab{font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--doux);display:block;margin-bottom:3px}
+.en{font-weight:600}.rep{color:var(--vert)}.piege{color:var(--corail)}.voix{background:rgba(255,210,90,.1);border-left:3px solid var(--jaune);padding:8px 12px;border-radius:8px;font-style:italic}
+.blocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.blocs i{font-style:normal;font-size:12.5px;padding:3px 8px;border-radius:8px;background:#1E2858}
+a{color:var(--bleu)}.ok{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--doux);font-size:13px}
+</style></head><body><div class="wrap" id="z">Chargement…</div>
+<script>
+(async function(){var m=new URLSearchParams(location.search).get('m')||'2027-01',z=document.getElementById('z');
+var e=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var d;try{d=await fetch(m+'.json?'+Date.now()).then(function(r){return r.json()})}catch(x){z.textContent='Mois introuvable.';return;}
+var vu={};try{vu=JSON.parse(localStorage.getItem('frg-revue-'+m)||'{}')}catch(x){}
+function mission(x){var o='';
+ if(x.texte)o+='<p class="en">'+e(x.texte)+'</p>';if(x.fr)o+='<p>🇫🇷 '+e(x.fr)+'<br><span class="en">🇺🇸 '+e(x.en)+'</span></p>';
+ if(x.phrase)o+='<p>✗ '+e(x.phrase)+'<br><span class="en rep">✓ '+e(x.correction)+'</span></p>';
+ if(x.nom)o+='<p><b>'+e(x.nom)+'</b> · '+e(x.niveau)+' · <a href="'+e(x.lien)+'" target="_blank" rel="noopener">lien</a></p>';
+ if(x.question||x.consigne)o+='<p>'+e(x.question||x.consigne)+'</p>';if(x.exemple)o+='<p class="en">Ex. : '+e(x.exemple)+'</p>';
+ if(x.reponse)o+='<p class="rep">→ '+e(x.reponse)+'</p>';if(x.piege)o+='<p class="piege">⚠ '+e(x.piege)+'</p>';return o;}
+function rendu(f){z.innerHTML='<h1>Essentiel · '+e(d.theme)+'</h1><p class="sous">'+e(d.mois)+' · '+e(d.code)+' · '+d.jours.length+' jours · '+Object.keys(vu).length+' relus</p>'+
+ '<div class="prog">'+d.progression.map(function(p){return '<span>'+e(p)+'</span>'}).join('')+'</div>'+
+ '<div class="filtre">'+['tous','à relire','relus'].map(function(t){return '<button data-f="'+t+'" class="'+(t===f?'on':'')+'">'+t+'</button>'}).join('')+'</div>'+
+ d.jours.filter(function(j){return f==='tous'||(f==='relus')===!!vu[j.jour]}).map(function(j){return '<article class="jour"><div class="tete"><span class="n">J'+j.jour+' · '+e(j.semaine)+' '+e(j.date.slice(8))+'</span><h2>'+e(j.titre)+'</h2><span class="type">'+e(j.mission.type)+'</span></div>'+
+  (j.voixPaul?'<div class="bloc"><span class="lab">🎙 Ta voix (à enregistrer)</span><p class="voix">'+e(j.voixPaul)+'</p></div>':'')+
+  '<div class="bloc"><span class="lab">Mission</span>'+mission(j.mission)+'</div>'+
+  '<div class="bloc"><span class="lab">Salon · choix du jour</span><p class="en">'+e(j.salon.phrase)+'</p><p><b>'+e(j.salon.bonne)+'</b> : '+e(j.salon.pourquoi)+'</p></div>'+
+  '<div class="bloc"><span class="lab">Message du jour</span><p>'+e(j.message.consigne)+'</p>'+(j.message.blocs?'<div class="blocs">'+Object.values(j.message.blocs).flat().map(function(b){return '<i>'+e(b)+'</i>'}).join('')+'</div>':'')+'</div>'+
+  '<div class="bloc"><span class="lab">Mot du jour · astuce</span><p><span class="en">'+e(j.mot.en)+'</span> = '+e(j.mot.fr)+'</p><p>💡 '+e(j.astuce)+'</p></div>'+
+  '<label class="ok"><input type="checkbox" data-j="'+j.jour+'"'+(vu[j.jour]?' checked':'')+'> Relu, validé</label></article>'}).join('');}
+var f='tous';rendu(f);
+z.addEventListener('click',function(ev){var t=ev.target;if(t.dataset.f){f=t.dataset.f;rendu(f);}if(t.dataset.j){if(t.checked)vu[t.dataset.j]=1;else delete vu[t.dataset.j];try{localStorage.setItem('frg-revue-'+m,JSON.stringify(vu))}catch(x){}rendu(f);}});
+})();
+</script></body></html>

@@ -1,0 +1,1092 @@
+{
+ "mois": "2027-01",
+ "theme": "L'espace",
+ "code": "T-1 : le code -ed",
+ "progression": [
+  "Semaine 1 : -ed régulier et repères du passé",
+  "Semaine 2 : les irréguliers, des -ed déguisés",
+  "Semaine 3 : DID porte le code (questions, négations)",
+  "Semaine 4 : raconter, was/were + -ing"
+ ],
+ "jours": [
+  {
+   "jour": 1,
+   "date": "2027-01-01",
+   "semaine": "ven",
+   "titre": "Bonne année, cap sur l'espace",
+   "mission": {
+    "type": "lire",
+    "texte": "Last night, the whole world celebrated. Millions of people watched fireworks. On the International Space Station, the astronauts celebrated too. They orbit the Earth about 16 times a day, so they see 16 sunrises every day!",
+    "question": "Trouve les verbes au code -ed. Pourquoi deux verbes sont au code -s ?",
+    "reponse": "celebrated, watched, celebrated : c'est fini, hier soir (T-1). « orbit » et « see » : c'est vrai tout le temps, c'est T0 (sans -s parce que le sujet est « they »)."
+   },
+   "salon": {
+    "phrase": "Last night, I watch___ the fireworks.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "« Last night » : c'est fini, on est en T-1."
+   },
+   "mot": {
+    "en": "fireworks",
+    "fr": "feu d'artifice"
+   },
+   "message": {
+    "consigne": "What did you do last night? Raconte ta soirée du réveillon en une phrase.",
+    "blocs": {
+     "sujets": [
+      "I",
+      "We",
+      "My family"
+     ],
+     "verbes": [
+      "watched",
+      "cooked",
+      "danced",
+      "celebrated"
+     ],
+     "complements": [
+      "the fireworks",
+      "a big dinner",
+      "all night",
+      "with friends"
+     ],
+     "reperes": [
+      "last night",
+      "yesterday"
+     ]
+    }
+   },
+   "astuce": "En anglais, le passé tient en deux lettres : -ed. Ce mois-ci, on ne travaille que ça.",
+   "voixPaul": "Salut, c'est Paul. Bienvenue dans ton année d'Essentiel. Ce mois-ci, on part dans l'espace et on travaille un seul code : -ed, le passé. Cinq minutes par jour, c'est tout. On y va ?"
+  },
+  {
+   "jour": 2,
+   "date": "2027-01-02",
+   "semaine": "sam",
+   "titre": "J'ai regardé les étoiles",
+   "mission": {
+    "type": "construire",
+    "fr": "Hier, j'ai regardé les étoiles.",
+    "en": "Yesterday, I looked at the stars.",
+    "piege": "« J'ai regardé » n'a pas besoin de HAVE : le français dit « ai », l'anglais dit juste -ed."
+   },
+   "salon": {
+    "phrase": "Every night, she look___ at the Moon.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-s",
+    "pourquoi": "« Every night » : c'est une habitude, T0. Avec « she », le code -s."
+   },
+   "mot": {
+    "en": "a star",
+    "fr": "une étoile"
+   },
+   "message": {
+    "consigne": "Écris une phrase sur quelque chose que tu as regardé hier.",
+    "blocs": {
+     "sujets": [
+      "I",
+      "My brother",
+      "We"
+     ],
+     "verbes": [
+      "watched",
+      "looked at",
+      "checked"
+     ],
+     "complements": [
+      "a film",
+      "the sky",
+      "my phone",
+      "the news"
+     ],
+     "reperes": [
+      "yesterday",
+      "last night"
+     ]
+    }
+   },
+   "astuce": "Le passé composé français (« j'ai regardé ») se traduit presque toujours par -ed quand le moment est fini."
+  },
+  {
+   "jour": 3,
+   "date": "2027-01-03",
+   "semaine": "dim",
+   "titre": "Dimanche découverte",
+   "mission": {
+    "type": "podcast",
+    "nom": "6 Minute English (BBC Learning English)",
+    "niveau": "A2 à B1",
+    "consigne": "Écoute un épisode de ton choix. Note 5 verbes au code -ed que tu entends, et dis-les à voix haute.",
+    "lien": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english"
+   },
+   "salon": {
+    "phrase": "Last week, we start___ a new year.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "« Last week » : fini, T-1."
+   },
+   "mot": {
+    "en": "a podcast",
+    "fr": "un podcast"
+   },
+   "message": {
+    "consigne": "Partage une découverte : un mot, une phrase entendue, une chanson. Je la mets peut-être sur le mur !",
+    "blocs": null
+   },
+   "astuce": "Le dimanche, on écoute de l'anglais réel. Ne cherche pas à tout comprendre : chasse juste les -ed.",
+   "decouverte": true
+  },
+  {
+   "jour": 4,
+   "date": "2027-01-04",
+   "semaine": "lun",
+   "titre": "Les sons du -ed",
+   "mission": {
+    "type": "ecouter",
+    "texte": "The rocket launched. It climbed fast. Then it landed.",
+    "consigne": "Écoute et classe : quel -ed se prononce /t/, /d/ ou /ɪd/ ?",
+    "reponse": "launched /t/, climbed /d/, landed /ɪd/. On ajoute une syllabe seulement après un son t ou d."
+   },
+   "salon": {
+    "phrase": "This morning, the rocket launch___ at six.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "« This morning » est terminé : T-1."
+   },
+   "mot": {
+    "en": "a rocket",
+    "fr": "une fusée"
+   },
+   "message": {
+    "consigne": "Dis à voix haute trois verbes en -ed, puis écris celui que tu préfères dans une phrase.",
+    "blocs": null
+   },
+   "astuce": "-ed ne s'entend presque pas : launched se dit « lôntcht ». C'est pour ça qu'on l'oublie à l'oral."
+  },
+  {
+   "jour": 5,
+   "date": "2027-01-05",
+   "semaine": "mar",
+   "titre": "Galilée et Jupiter",
+   "mission": {
+    "type": "lire",
+    "texte": "In January 1610, Galileo looked at Jupiter with his telescope. He noticed four small lights next to the planet. They moved every night. Galileo understood: they were moons!",
+    "question": "Trouve les 3 verbes réguliers en -ed. Et quel verbe ne prend pas -ed ?",
+    "reponse": "looked, noticed, moved. « understood » est irrégulier : on les voit la semaine prochaine."
+   },
+   "salon": {
+    "phrase": "In 1610, Galileo discover___ four moons.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "Une date passée (1610) : T-1."
+   },
+   "mot": {
+    "en": "a telescope",
+    "fr": "un télescope"
+   },
+   "message": {
+    "consigne": "Raconte une chose que tu as remarquée aujourd'hui.",
+    "blocs": {
+     "sujets": [
+      "I"
+     ],
+     "verbes": [
+      "noticed",
+      "discovered",
+      "learned"
+     ],
+     "complements": [
+      "a new word",
+      "something funny",
+      "a mistake"
+     ],
+     "reperes": [
+      "this morning",
+      "today",
+      "yesterday"
+     ]
+    }
+   },
+   "astuce": "Une date dans le passé (1610, last year, in 2019) appelle -ed. Toujours."
+  },
+  {
+   "jour": 6,
+   "date": "2027-01-06",
+   "semaine": "mer",
+   "titre": "Une nuit de travail",
+   "mission": {
+    "type": "construire",
+    "fr": "L'astronaute a travaillé toute la nuit.",
+    "en": "The astronaut worked all night.",
+    "piege": "Pas de « has worked » : la nuit est finie, c'est -ed."
+   },
+   "salon": {
+    "phrase": "He work___ every night on the station.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-s",
+    "pourquoi": "« Every night » : habitude, T0, avec he : -s."
+   },
+   "mot": {
+    "en": "all night",
+    "fr": "toute la nuit"
+   },
+   "message": {
+    "consigne": "Qu'est-ce que tu as fait hier, du matin au soir ? Une phrase, trois verbes en -ed.",
+    "blocs": null
+   },
+   "astuce": "Un verbe, un code. Quand le moment est fini, c'est -ed. Quand c'est vrai maintenant ou en général, c'est -s."
+  },
+  {
+   "jour": 7,
+   "date": "2027-01-07",
+   "semaine": "jeu",
+   "titre": "Chasse à l'erreur",
+   "mission": {
+    "type": "erreur",
+    "phrase": "Yesterday, the astronauts walks in space.",
+    "correction": "Yesterday, the astronauts walked in space.",
+    "piege": "« Yesterday » : T-1. Le -s n'a rien à faire là."
+   },
+   "salon": {
+    "phrase": "Yesterday, two astronauts walk___ in space.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "« Yesterday » : T-1."
+   },
+   "mot": {
+    "en": "to walk in space",
+    "fr": "sortir dans l'espace"
+   },
+   "message": {
+    "consigne": "Écris une phrase avec une erreur volontaire de code. Les autres devront la trouver demain !",
+    "blocs": null
+   },
+   "astuce": "Le repère commande le code : yesterday, last, ago, in + date passée → -ed."
+  },
+  {
+   "jour": 8,
+   "date": "2027-01-08",
+   "semaine": "ven",
+   "titre": "Les irréguliers arrivent",
+   "mission": {
+    "type": "lire",
+    "texte": "In 1961, Yuri Gagarin went to space. He flew around the Earth in less than two hours. Then he came back and became a hero.",
+    "question": "Trouve 4 verbes au passé qui ne prennent pas -ed.",
+    "reponse": "went (go), flew (fly), came (come), became (become). Ils sont quand même au code -ed : le code est caché dans le verbe."
+   },
+   "salon": {
+    "phrase": "In 1961, Gagarin travel___ around the Earth.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "Date passée : T-1."
+   },
+   "mot": {
+    "en": "to fly / flew",
+    "fr": "voler / a volé"
+   },
+   "message": {
+    "consigne": "Où es-tu allé hier ? Une phrase avec « went ».",
+    "blocs": {
+     "sujets": [
+      "I",
+      "We"
+     ],
+     "verbes": [
+      "went"
+     ],
+     "complements": [
+      "to work",
+      "to the shop",
+      "to bed early",
+      "to my friend's house"
+     ],
+     "reperes": [
+      "yesterday",
+      "last night",
+      "on Saturday"
+     ]
+    }
+   },
+   "astuce": "Un irrégulier, c'est un -ed déguisé : went = go + -ed. Le code est là, il a juste changé de costume."
+  },
+  {
+   "jour": 9,
+   "date": "2027-01-09",
+   "semaine": "sam",
+   "titre": "Le top 5 des irréguliers",
+   "mission": {
+    "type": "construire",
+    "fr": "Hier, j'ai vu la Lune et j'ai pris une photo.",
+    "en": "Yesterday, I saw the Moon and I took a photo.",
+    "piege": "saw (see) et took (take) : deux -ed déguisés."
+   },
+   "salon": {
+    "phrase": "She take___ a photo of the Moon every month.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-s",
+    "pourquoi": "« Every month » : habitude, T0, she : -s."
+   },
+   "mot": {
+    "en": "to take a photo",
+    "fr": "prendre une photo"
+   },
+   "message": {
+    "consigne": "Écris une phrase avec deux irréguliers : went, saw, took, made, had.",
+    "blocs": null
+   },
+   "astuce": "Les 5 irréguliers qui font 80 % des phrases : went, saw, took, made, had. Apprends-les en premier."
+  },
+  {
+   "jour": 10,
+   "date": "2027-01-10",
+   "semaine": "dim",
+   "titre": "Dimanche découverte",
+   "mission": {
+    "type": "podcast",
+    "nom": "All Ears English",
+    "niveau": "B1 et plus",
+    "consigne": "Écoute 5 minutes d'un épisode. Note 3 verbes irréguliers au passé (went, said, got…).",
+    "lien": "https://www.allearsenglish.com"
+   },
+   "salon": {
+    "phrase": "Last Sunday, I listen___ to a podcast.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "« Last Sunday » : T-1."
+   },
+   "mot": {
+    "en": "to listen to",
+    "fr": "écouter"
+   },
+   "message": {
+    "consigne": "Partage ta découverte de la semaine : un mot, une expression, un son.",
+    "blocs": null
+   },
+   "astuce": "Les natifs parlent vite : « I went to » devient « I wenta ». Ton oreille s'y fait en quelques semaines.",
+   "decouverte": true
+  },
+  {
+   "jour": 11,
+   "date": "2027-01-11",
+   "semaine": "lun",
+   "titre": "On a marché sur la Lune",
+   "mission": {
+    "type": "lire",
+    "texte": "On 20 July 1969, Apollo 11 landed on the Moon. A few hours later, Neil Armstrong stepped onto the surface. Buzz Aldrin followed him. Michael Collins stayed in orbit.",
+    "question": "Trouve tous les verbes au code -ed. Lequel ne prend pas -ed ?",
+    "reponse": "landed, stepped, followed, stayed : tous réguliers ! Bonus : « stepped » double son p."
+   },
+   "salon": {
+    "phrase": "In 1969, Armstrong step___ onto the Moon.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "Date passée : T-1."
+   },
+   "mot": {
+    "en": "the surface",
+    "fr": "la surface"
+   },
+   "message": {
+    "consigne": "Raconte un « premier pas » de ta vie : premier travail, premier voyage…",
+    "blocs": {
+     "sujets": [
+      "I"
+     ],
+     "verbes": [
+      "started",
+      "moved",
+      "traveled",
+      "went"
+     ],
+     "complements": [
+      "my first job",
+      "to London",
+      "abroad"
+     ],
+     "reperes": [
+      "in 2015",
+      "when I was 20",
+      "ten years ago"
+     ]
+    }
+   },
+   "astuce": "Petit verbe court + une consonne à la fin : on double (stop → stopped, plan → planned)."
+  },
+  {
+   "jour": 12,
+   "date": "2027-01-12",
+   "semaine": "mar",
+   "titre": "Il y a…",
+   "mission": {
+    "type": "construire",
+    "fr": "Il y a dix ans, je suis allé à New York.",
+    "en": "Ten years ago, I went to New York.",
+    "piege": "« Il y a » + durée = « … ago », et toujours -ed."
+   },
+   "salon": {
+    "phrase": "Ten years ago, he move___ to London.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "« Ago » : T-1, toujours."
+   },
+   "mot": {
+    "en": "ago",
+    "fr": "il y a (temps)"
+   },
+   "message": {
+    "consigne": "Écris une phrase avec « ago » : ce que tu faisais il y a longtemps.",
+    "blocs": null
+   },
+   "astuce": "« Ago » se place après la durée : two days ago, ten years ago. Et il appelle toujours -ed."
+  },
+  {
+   "jour": 13,
+   "date": "2027-01-13",
+   "semaine": "mer",
+   "titre": "Spoutnik",
+   "mission": {
+    "type": "ecouter",
+    "texte": "In 1957, a small Soviet satellite called Sputnik went into orbit. It sent a simple signal: beep, beep, beep. People all over the world heard it on the radio.",
+    "consigne": "Écoute, puis réponds : quels sont les 3 irréguliers ?",
+    "reponse": "went (go), sent (send), heard (hear)."
+   },
+   "salon": {
+    "phrase": "Sputnik send___ a signal every second in 1957.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "1957 : T-1. (Le verbe devient « sent ».)"
+   },
+   "mot": {
+    "en": "a satellite",
+    "fr": "un satellite"
+   },
+   "message": {
+    "consigne": "Qu'as-tu entendu de surprenant cette semaine ? Une phrase avec « heard ».",
+    "blocs": null
+   },
+   "astuce": "Hear → heard, send → sent, go → went : trois -ed déguisés à connaître par cœur."
+  },
+  {
+   "jour": 14,
+   "date": "2027-01-14",
+   "semaine": "jeu",
+   "titre": "Première femme dans l'espace",
+   "mission": {
+    "type": "lire",
+    "texte": "In June 1963, Valentina Tereshkova became the first woman in space. She flew around the Earth 48 times. She was only 26.",
+    "question": "Quel code pour « became », « flew », « was » ? Pourquoi ?",
+    "reponse": "Code -ed pour les trois : 1963 est fini. « was » est le passé de BE."
+   },
+   "salon": {
+    "phrase": "She fly___ around the Earth 48 times in 1963.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "1963 : T-1 (le verbe devient « flew »)."
+   },
+   "mot": {
+    "en": "to become",
+    "fr": "devenir"
+   },
+   "message": {
+    "consigne": "Écris une phrase sur une femme qui t'inspire, avec un verbe au passé.",
+    "blocs": null
+   },
+   "astuce": "BE au code -ed : was (I, he, she, it) et were (you, we, they)."
+  },
+  {
+   "jour": 15,
+   "date": "2027-01-15",
+   "semaine": "ven",
+   "titre": "DID porte le code",
+   "mission": {
+    "type": "construire",
+    "fr": "Tu as vu la Lune hier soir ?",
+    "en": "Did you see the Moon last night?",
+    "piege": "Le code -ed passe dans DID. Le verbe redevient nu : see, pas saw."
+   },
+   "salon": {
+    "phrase": "Last night, she call___ me to look at the Moon.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "« Last night » : T-1."
+   },
+   "mot": {
+    "en": "last night",
+    "fr": "hier soir"
+   },
+   "message": {
+    "consigne": "Pose une question à quelqu'un sur sa soirée d'hier, avec « Did you… ? »",
+    "blocs": null
+   },
+   "astuce": "DID, c'est DO au code -ed. Il prend le code pour lui tout seul : le verbe derrière reste nu."
+  },
+  {
+   "jour": 16,
+   "date": "2027-01-16",
+   "semaine": "sam",
+   "titre": "Galilée n'a pas compris",
+   "mission": {
+    "type": "lire",
+    "texte": "In 1610, Galileo looked at Saturn. He saw something strange on each side. He didn't understand what it was. He didn't know they were rings.",
+    "question": "Comment on dit « il n'a pas compris » ? Où est le code -ed ?",
+    "reponse": "« He didn't understand » : le code -ed est dans DIDN'T, le verbe reste nu."
+   },
+   "salon": {
+    "phrase": "In 1610, Galileo look___ at Saturn.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "Date passée : T-1."
+   },
+   "mot": {
+    "en": "rings",
+    "fr": "des anneaux"
+   },
+   "message": {
+    "consigne": "Écris une chose que tu n'as pas faite hier, avec « I didn't… ».",
+    "blocs": {
+     "sujets": [
+      "I"
+     ],
+     "verbes": [
+      "didn't go",
+      "didn't watch",
+      "didn't eat",
+      "didn't call"
+     ],
+     "complements": [
+      "to the gym",
+      "TV",
+      "meat",
+      "my mum"
+     ],
+     "reperes": [
+      "yesterday",
+      "last week"
+     ]
+    }
+   },
+   "astuce": "Négation au passé : didn't + verbe nu. Jamais « didn't went »."
+  },
+  {
+   "jour": 17,
+   "date": "2027-01-17",
+   "semaine": "dim",
+   "titre": "Dimanche découverte",
+   "mission": {
+    "type": "podcast",
+    "nom": "Houston We Have a Podcast (NASA)",
+    "niveau": "B1+ à B2",
+    "consigne": "Écoute les 3 premières minutes d'un épisode. Note 3 questions ou phrases avec « did ».",
+    "lien": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/"
+   },
+   "salon": {
+    "phrase": "Every day, an astronaut exercise___ for about two hours.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-s",
+    "pourquoi": "« Every day » : habitude, T0, avec « an astronaut » : -s."
+   },
+   "mot": {
+    "en": "to sleep",
+    "fr": "dormir"
+   },
+   "message": {
+    "consigne": "Partage une découverte sur l'espace, un mot ou une info qui t'a surpris.",
+    "blocs": null
+   },
+   "astuce": "Les vrais astronautes parlent un anglais simple et clair. C'est parfait pour s'entraîner.",
+   "decouverte": true
+  },
+  {
+   "jour": 18,
+   "date": "2027-01-18",
+   "semaine": "lun",
+   "titre": "Erreur classique",
+   "mission": {
+    "type": "erreur",
+    "phrase": "Did you went to the party?",
+    "correction": "Did you go to the party?",
+    "piege": "Le code est déjà dans DID : « went » fait doublon."
+   },
+   "salon": {
+    "phrase": "Last Saturday, we dance___ all night.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "« Last Saturday » : T-1."
+   },
+   "mot": {
+    "en": "a party",
+    "fr": "une fête"
+   },
+   "message": {
+    "consigne": "Écris une question avec « Did… ? » et réponds-y toi-même.",
+    "blocs": null
+   },
+   "astuce": "Un seul code par groupe verbal. Si DID est là, le verbe est libéré."
+  },
+  {
+   "jour": 19,
+   "date": "2027-01-19",
+   "semaine": "mar",
+   "titre": "Pluton",
+   "mission": {
+    "type": "lire",
+    "texte": "Clyde Tombaugh discovered Pluto in 1930. For 76 years, it was the ninth planet. In 2006, astronomers decided to call it a dwarf planet.",
+    "question": "Combien de verbes au code -ed ? Et que veut dire « dwarf planet » ?",
+    "reponse": "discovered, was, decided : trois. « Dwarf planet » = planète naine."
+   },
+   "salon": {
+    "phrase": "In 2006, astronomers decide___ to change Pluto's name.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "2006 : T-1."
+   },
+   "mot": {
+    "en": "a dwarf planet",
+    "fr": "une planète naine"
+   },
+   "message": {
+    "consigne": "Tu préférais quoi quand tu étais petit ? Une phrase avec « When I was a child, I… ».",
+    "blocs": null
+   },
+   "astuce": "« When I was a child » ouvre une histoire au passé : tout ce qui suit est au code -ed."
+  },
+  {
+   "jour": 20,
+   "date": "2027-01-20",
+   "semaine": "mer",
+   "titre": "Questions en WH",
+   "mission": {
+    "type": "construire",
+    "fr": "Quand est-ce que tu as commencé l'anglais ?",
+    "en": "When did you start English?",
+    "piege": "Question avec when / where / why : on garde DID, verbe nu."
+   },
+   "salon": {
+    "phrase": "My teacher always ask___ good questions.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-s",
+    "pourquoi": "« Always » : habitude, T0, my teacher = he/she : -s."
+   },
+   "mot": {
+    "en": "when",
+    "fr": "quand"
+   },
+   "message": {
+    "consigne": "Pose une question en « Where did you… ? » ou « When did you… ? » à un autre élève du Salon.",
+    "blocs": null
+   },
+   "astuce": "WH + did + sujet + verbe nu : Where did you go? What did you see?"
+  },
+  {
+   "jour": 21,
+   "date": "2027-01-21",
+   "semaine": "jeu",
+   "titre": "Voyager",
+   "mission": {
+    "type": "ecouter",
+    "texte": "NASA launched Voyager 1 in 1977. It visited Jupiter and Saturn. Then it continued its journey. Today, it travels beyond our solar system.",
+    "consigne": "Écoute. Pourquoi le dernier verbe change de code ?",
+    "reponse": "launched, visited, continued : c'est fini, T-1. « travels » : c'est vrai aujourd'hui, T0 avec -s."
+   },
+   "salon": {
+    "phrase": "Today, Voyager 1 travel___ beyond the solar system.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-s",
+    "pourquoi": "« Today » : vrai maintenant, T0, it : -s."
+   },
+   "mot": {
+    "en": "a journey",
+    "fr": "un voyage"
+   },
+   "message": {
+    "consigne": "Une phrase sur le passé, une sur aujourd'hui : « Last year, I… Today, I… »",
+    "blocs": null
+   },
+   "astuce": "Une même histoire peut changer de code : -ed pour ce qui est fini, -s pour ce qui est vrai maintenant."
+  },
+  {
+   "jour": 22,
+   "date": "2027-01-22",
+   "semaine": "ven",
+   "titre": "Ce que je faisais",
+   "mission": {
+    "type": "construire",
+    "fr": "À minuit, je regardais le ciel.",
+    "en": "At midnight, I was watching the sky.",
+    "piege": "« Je regardais » (en cours) = was + -ing : BE prend le code -ed."
+   },
+   "salon": {
+    "phrase": "At midnight, I was watching the sky when my phone ring___.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "L'événement soudain est fini : « rang », code -ed."
+   },
+   "mot": {
+    "en": "midnight",
+    "fr": "minuit"
+   },
+   "message": {
+    "consigne": "Que faisais-tu hier à 20 h ? « At 8 p.m., I was… -ing »",
+    "blocs": {
+     "sujets": [
+      "I"
+     ],
+     "verbes": [
+      "was watching",
+      "was cooking",
+      "was working",
+      "was reading"
+     ],
+     "complements": [
+      "a series",
+      "dinner",
+      "late",
+      "a book"
+     ],
+     "reperes": [
+      "at 8 p.m.",
+      "yesterday"
+     ]
+    }
+   },
+   "astuce": "BE + -ING montre une action en cours. Au passé, BE prend le code -ed : was / were."
+  },
+  {
+   "jour": 23,
+   "date": "2027-01-23",
+   "semaine": "sam",
+   "titre": "Une étoile filante",
+   "mission": {
+    "type": "lire",
+    "texte": "Last summer, I was walking on the beach. Suddenly, I saw a shooting star. I made a wish. I didn't tell anybody.",
+    "question": "Repère : l'action en cours, l'action soudaine, et la négation.",
+    "reponse": "En cours : was walking. Soudaine : saw, made. Négation : didn't tell."
+   },
+   "salon": {
+    "phrase": "I was walking when I see___ a shooting star.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "L'action soudaine est finie : saw (code -ed)."
+   },
+   "mot": {
+    "en": "a shooting star",
+    "fr": "une étoile filante"
+   },
+   "message": {
+    "consigne": "Raconte un moment où tu faisais quelque chose quand… « I was …-ing when I … »",
+    "blocs": null
+   },
+   "astuce": "Le décor (was + -ing), puis l'événement (-ed) : c'est la recette de toutes les histoires."
+  },
+  {
+   "jour": 24,
+   "date": "2027-01-24",
+   "semaine": "dim",
+   "titre": "Dimanche découverte",
+   "mission": {
+    "type": "podcast",
+    "nom": "StarTalk (Neil deGrasse Tyson)",
+    "niveau": "B2 et plus, en bonus",
+    "consigne": "Pour les curieux : écoute 2 minutes, même sans tout comprendre. Note un mot sur l'espace que tu reconnais.",
+    "lien": "https://startalkmedia.com"
+   },
+   "salon": {
+    "phrase": "Last week, I learn___ ten new words.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "« Last week » : T-1."
+   },
+   "mot": {
+    "en": "to learn",
+    "fr": "apprendre"
+   },
+   "message": {
+    "consigne": "Partage ta découverte de la semaine. Les plus belles vont sur le mur du Salon.",
+    "blocs": null
+   },
+   "astuce": "Comprendre 20 % d'un podcast natif, c'est déjà une victoire. Ton oreille travaille même quand tu décroches.",
+   "decouverte": true
+  },
+  {
+   "jour": 25,
+   "date": "2027-01-25",
+   "semaine": "lun",
+   "titre": "Le télescope de Noël",
+   "mission": {
+    "type": "lire",
+    "texte": "On 25 December 2021, the James Webb Space Telescope left Earth. A few months later, it sent its first images. Scientists were very excited.",
+    "question": "Trouve les irréguliers. Que veut dire « left Earth » ?",
+    "reponse": "left (leave), sent (send), were (be). « left Earth » = a quitté la Terre."
+   },
+   "salon": {
+    "phrase": "In 2021, the telescope leave___ Earth on Christmas Day.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "2021 : T-1 (le verbe devient « left »)."
+   },
+   "mot": {
+    "en": "to leave / left",
+    "fr": "partir / est parti"
+   },
+   "message": {
+    "consigne": "Quel cadeau as-tu reçu à Noël ? « For Christmas, I got… »",
+    "blocs": null
+   },
+   "astuce": "Got (get) est l'irrégulier le plus utilisé à l'oral : I got a gift, I got lost, I got home."
+  },
+  {
+   "jour": 26,
+   "date": "2027-01-26",
+   "semaine": "mar",
+   "titre": "Raconte ta journée",
+   "mission": {
+    "type": "defi",
+    "consigne": "Raconte ta journée d'hier en 4 phrases : le matin, le midi, l'après-midi, le soir. Au moins un irrégulier et un « didn't ».",
+    "exemple": "Yesterday, I woke up early. I had lunch with a friend. In the afternoon, I didn't work. In the evening, I watched a film."
+   },
+   "salon": {
+    "phrase": "Yesterday, I wake___ up at seven.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "Yesterday : T-1 (le verbe devient « woke »)."
+   },
+   "mot": {
+    "en": "to wake up",
+    "fr": "se réveiller"
+   },
+   "message": {
+    "consigne": "Poste ta meilleure phrase de la journée d'hier dans le Salon.",
+    "blocs": null
+   },
+   "astuce": "Pour raconter, enchaîne simplement : then, after that, in the evening. Pas besoin de phrases longues."
+  },
+  {
+   "jour": 27,
+   "date": "2027-01-27",
+   "semaine": "mer",
+   "titre": "Mars",
+   "mission": {
+    "type": "lire",
+    "texte": "On 18 February 2021, the Perseverance rover landed on Mars. It carried a small helicopter called Ingenuity. In April, Ingenuity flew on another planet for the first time.",
+    "question": "Combien de verbes au code -ed ? Lequel est irrégulier ?",
+    "reponse": "landed, carried, flew : trois. « flew » est irrégulier (fly). Bonus : carry → carried (y devient i)."
+   },
+   "salon": {
+    "phrase": "In 2021, a helicopter fly___ on Mars.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "2021 : T-1 (le verbe devient « flew »)."
+   },
+   "mot": {
+    "en": "a rover",
+    "fr": "un rover, un robot explorateur"
+   },
+   "message": {
+    "consigne": "Qu'as-tu emporté pendant ton dernier voyage ? « I took… »",
+    "blocs": null
+   },
+   "astuce": "Verbe en -y après une consonne : carry → carried, study → studied."
+  },
+  {
+   "jour": 28,
+   "date": "2027-01-28",
+   "semaine": "jeu",
+   "titre": "Erreurs de la semaine",
+   "mission": {
+    "type": "erreur",
+    "phrase": "Last year, I have visited London.",
+    "correction": "Last year, I visited London.",
+    "piege": "« Last year » est fini : -ed, sans HAVE. C'est l'erreur n°1 des francophones."
+   },
+   "salon": {
+    "phrase": "Last year, I visit___ London.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "« Last year » : T-1."
+   },
+   "mot": {
+    "en": "to visit",
+    "fr": "visiter"
+   },
+   "message": {
+    "consigne": "Écris une phrase avec « last year » sur un endroit que tu as visité.",
+    "blocs": null
+   },
+   "astuce": "« J'ai visité » ≠ « I have visited » quand le moment est donné. Moment fini = -ed. Toujours."
+  },
+  {
+   "jour": 29,
+   "date": "2027-01-29",
+   "semaine": "ven",
+   "titre": "Hubble",
+   "mission": {
+    "type": "ecouter",
+    "texte": "NASA launched the Hubble telescope in 1990. At first, its images were blurry. In 1993, astronauts repaired it in space. Since then, it takes amazing pictures.",
+    "consigne": "Écoute. Quel est le dernier verbe et pourquoi ce code ?",
+    "reponse": "« takes » : c'est vrai aujourd'hui, T0 avec it : -s. Les autres (launched, were, repaired) sont finis."
+   },
+   "salon": {
+    "phrase": "Today, Hubble take___ amazing pictures.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-s",
+    "pourquoi": "« Today » : T0, it : -s."
+   },
+   "mot": {
+    "en": "blurry",
+    "fr": "flou"
+   },
+   "message": {
+    "consigne": "Une chose que tu as réparée ou améliorée récemment ? « Last week, I fixed… »",
+    "blocs": null
+   },
+   "astuce": "Écoute les fins de phrase : un -s ou un -ed suffit à te dire si on parle de maintenant ou d'avant."
+  },
+  {
+   "jour": 30,
+   "date": "2027-01-30",
+   "semaine": "sam",
+   "titre": "Répétition générale",
+   "mission": {
+    "type": "defi",
+    "consigne": "Écris 3 phrases sur ce mois-ci : une avec -ed régulier, une avec un irrégulier, une avec didn't.",
+    "exemple": "This month, I learned 30 words. I went to the gym twice. I didn't miss a day!"
+   },
+   "salon": {
+    "phrase": "This month, I practice___ every day.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "Ce mois-ci, vu comme terminé (bilan) : T-1."
+   },
+   "mot": {
+    "en": "to practice",
+    "fr": "s'entraîner"
+   },
+   "message": {
+    "consigne": "Poste ton bilan du mois en une phrase dans le Salon.",
+    "blocs": null
+   },
+   "astuce": "Demain, test du mois : il te dira si ton niveau a monté."
+  },
+  {
+   "jour": 31,
+   "date": "2027-01-31",
+   "semaine": "dim",
+   "titre": "Bilan du mois et niveau",
+   "mission": {
+    "type": "bilan",
+    "consigne": "Test de 12 questions sur le code -ed. Ton estimation de niveau du mois s'affiche à la fin, à côté de celle de décembre.",
+    "questions": 12
+   },
+   "salon": {
+    "phrase": "In January, I travel___ through space with Manatee.",
+    "choix": [
+     "-s",
+     "-ed"
+    ],
+    "bonne": "-ed",
+    "pourquoi": "Janvier est fini : T-1."
+   },
+   "mot": {
+    "en": "well done",
+    "fr": "bravo"
+   },
+   "message": {
+    "consigne": "Partage ta découverte préférée du mois. La plus belle sera épinglée en février.",
+    "blocs": null
+   },
+   "astuce": "Le mois prochain : Londres et le code -s, le présent.",
+   "decouverte": true,
+   "voixPaul": "Bravo. Un mois entier sur le code -ed : tu sais maintenant raconter ce qui s'est passé. En février, on part à Londres et on travaille le présent, le code -s. À demain !"
+  }
+ ]
+}

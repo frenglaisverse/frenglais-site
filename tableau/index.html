@@ -1984,7 +1984,7 @@ setInterval(verif,60000);document.addEventListener('visibilitychange',verif);add
   const etat = c => !c.m || c.m.etat === 'brouillon' ? 'sans' : c.m.etat === 'envoye' ? 'envoye' : 'ignore';
   function appels(){ const z = $('pe-appels'), A = (D.appels || []).filter(a => !a.fait);
     $('nb-appels').textContent = A.length || ''; z.hidden = !A.length; if (!A.length) return;
-    z.innerHTML = '<h3>' + A.length + ' demande' + (A.length > 1 ? 's' : '') + ' d\'appel à rappeler</h3>' + A.map(a => '<div class="pe-appel"><span><b>' + esc(a.p || a.e) + '</b>' + (a.niveau ? ' · ' + esc(a.niveau) : '') + ' · <a href="mailto:' + esc(a.e) + '">' + esc(a.e) + '</a> · ' + quand(a.t) + '</span><button type="button" class="btn btn-sec" data-fait="' + esc(a.e) + '">Rappelé ✓</button></div>').join(''); }
+    z.innerHTML = '<h3>' + A.length + ' demande' + (A.length > 1 ? 's' : '') + ' d\'appel</h3>' + A.map(a => '<div class="pe-appel"><span><b>' + esc(a.p || a.e) + '</b>' + (a.niveau ? ' · ' + esc(a.niveau) : '') + ' · <a href="mailto:' + esc(a.e) + '">' + esc(a.e) + '</a> · ' + (a.rdv ? '📅 <b>' + quand(a.rdv) + '</b> · <a href="' + esc(a.lien) + '" target="_blank">rejoindre la visio</a>' + (a.sujet ? ' · « ' + esc(a.sujet) + ' »' : '') : 'demande du ' + quand(a.t)) + '</span><button type="button" class="btn btn-sec" data-fait="' + esc(a.e) + '">Rappelé ✓</button></div>').join(''); }
   function liste(){ const C = D.contacts || [], nb = k => C.filter(c => etat(c) === k).length;
     const auj = new Date().toDateString(), jour = C.filter(c => c.m && c.m.etat === 'envoye' && new Date(c.m.t).toDateString() === auj).length;
     const A = D.appels || [];

@@ -20,12 +20,7 @@ img{height:40px}h1{font-size:22px;margin:18px 0 8px}p{line-height:1.55;color:#4A
 <p style="font-size:14px;margin-top:22px"><a href="index.html">Aller sur frenglais.co</a></p>
 </main>
 <script>
-(function(){var q=new URLSearchParams(location.search),e=q.get('e')||'',k=q.get('k')||'',m=document.getElementById('m'),t=document.getElementById('t');
-if(!e||!k){t.textContent='Lien incomplet';m.textContent='Réponds simplement au mail de Paul, ou écris à contact@frenglais.co.';return;}
-fetch('https://courbe-classement.paulodubmx84.workers.dev/liste/appel',{method:'POST',body:JSON.stringify({e:e,k:k})}).then(function(r){return r.json()}).then(function(j){
- if(j.ok){t.textContent='C’est noté !';m.textContent='Paul a reçu ta demande : il revient vers toi par mail pour caler ton appel de 15 min en visio.';}
- else{t.textContent='Oups';m.textContent='Le lien ne fonctionne pas. Réponds simplement au mail de Paul, ou écris à contact@frenglais.co.';}
-}).catch(function(){t.textContent='Connexion impossible';m.textContent='Réessaie dans un instant, ou réponds simplement au mail de Paul.';});})();
+location.replace('rdv.html'+location.search);
 </script>
 </body>
 </html>

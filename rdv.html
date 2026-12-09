@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Réserve ton appel avec Paul · Frenglais</title>
+<style>
+body{margin:0;min-height:100dvh;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;background:#F5F6FA;color:#0E1B3D}
+main{width:min(520px,calc(100% - 32px));margin:24px auto;padding:28px 24px;border-radius:20px;background:#fff;box-shadow:0 18px 50px -24px rgba(14,27,61,.35)}
+img{height:38px}h1{font-size:23px;margin:16px 0 6px;letter-spacing:-.01em}p{line-height:1.55;color:#4A5675;margin:6px 0}a{color:#254485}
+.jour{margin-top:18px}.jour h2{font-size:14px;text-transform:capitalize;margin:0 0 8px;color:#0E1B3D}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grille button{font:600 15px inherit;font-family:inherit;padding:10px 0;border-radius:12px;border:1.5px solid #D5DBE8;background:#fff;color:#0E1B3D;cursor:pointer}
+.grille button.on{background:#254485;border-color:#254485;color:#fff}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+input,textarea{width:100%;box-sizing:border-box;font:16px inherit;font-family:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid #D5DBE8;background:transparent;color:inherit}
+.go{display:block;width:100%;margin-top:18px;padding:15px;border:0;border-radius:14px;background:#254485;color:#fff;font:700 17px inherit;font-family:inherit;cursor:pointer}.go:disabled{opacity:.5}
+.err{color:#C24F49;font-size:14px;min-height:1em}.ok{text-align:center}.ok b{color:#0E1B3D}
+.plus{margin-top:14px;font-size:14px;background:none;border:0;color:#254485;cursor:pointer;padding:0;font-family:inherit}
+@media (prefers-color-scheme:dark){body{background:#0E121F;color:#E8ECF7}main{background:#141A2A}p{color:#A3AECB}a,.plus{color:#9DB7F5}.jour h2{color:#E8ECF7}.grille button{background:transparent;color:#E8ECF7;border-color:#2C3550}.grille button.on{background:#9DB7F5;color:#0E121F;border-color:#9DB7F5}input,textarea{border-color:#2C3550}.go{background:#9DB7F5;color:#0E121F}.ok b{color:#E8ECF7}}
+</style>
+</head>
+<body>
+<main id="z">
+<img src="logo-nav.webp" alt="Frenglais">
+<h1>Ton appel de 15 min avec Paul</h1>
+<p>Gratuit, en visio, sans rien installer. On regarde ton niveau, ton objectif, et ce qui te fera vraiment progresser. Aucune obligation d'acheter quoi que ce soit.</p>
+<div id="cr"><p style="margin-top:18px">Chargement des créneaux…</p></div>
+</main>
+<script>
+(function(){var API='https://courbe-classement.paulodubmx84.workers.dev',q=new URLSearchParams(location.search),e=q.get('e')||'',k=q.get('k')||'',z=document.getElementById('z'),cr=document.getElementById('cr'),choix=null;
+function fin(titre,txt){z.innerHTML='<img src="logo-nav.webp" alt="Frenglais"><div class="ok"><h1>'+titre+'</h1><p>'+txt+'</p><p style="font-size:14px;margin-top:20px"><a href="index.html">Aller sur frenglais.co</a></p></div>';}
+var fmtJ=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long'}),fmtH=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'});
+function quand(t){return fmtJ.format(new Date(t))+' à '+fmtH.format(new Date(t)).replace(':',' h ');}
+function post(r,b){return fetch(API+r,{method:'POST',body:JSON.stringify(Object.assign({e:e,k:k},b||{}))}).then(function(x){if(x.status===404)throw 404;return x.json();});}
+if(!e||!k){fin('Lien incomplet','Repars du lien reçu par e-mail, ou écris à contact@frenglais.co.');return;}
+function ancien(){post('/liste/appel').then(function(j){j.ok?fin('C’est noté !','Paul a reçu ta demande : il revient vers toi par mail pour caler ton appel de 15 min.'):fin('Oups','Le lien ne fonctionne pas. Écris à contact@frenglais.co.');}).catch(function(){fin('Connexion impossible','Réessaie dans un instant.');});}
+post('/liste/rdv-creneaux').then(function(j){
+ if(!j.ok){fin('Oups',j.erreur||'Le lien ne fonctionne pas.');return;}
+ if(j.mien){fin('Ton appel est déjà réservé','On se parle <b>'+quand(j.mien.t)+'</b> (heure de Paris).<br><a href="'+j.mien.lien+'">Lien de l’appel</a>. Un empêchement ? Réponds au mail de confirmation.');return;}
+ if(!j.creneaux.length){fin('Plus de créneau libre','Tous les créneaux des deux prochaines semaines sont pris. Écris à contact@frenglais.co et Paul te répond.');return;}
+ var parJ={};j.creneaux.forEach(function(t){var d=fmtJ.format(new Date(t));(parJ[d]=parJ[d]||[]).push(t);});var jours=Object.keys(parJ),voir=3;
+ function rendu(){cr.innerHTML=jours.slice(0,voir).map(function(d){return '<div class="jour"><h2>'+d+'</h2><div class="grille">'+parJ[d].map(function(t){return '<button type="button" data-t="'+t+'" class="'+(t===choix?'on':'')+'">'+fmtH.format(new Date(t)).replace(':','h')+'</button>'}).join('')+'</div></div>'}).join('')+(jours.length>voir?'<button type="button" class="plus" id="plus">Voir d’autres jours</button>':'')+
+  '<label for="pr">Ton prénom</label><input id="pr" autocomplete="given-name" maxlength="40"><label for="su">De quoi veux-tu parler ? (facultatif)</label><textarea id="su" rows="2" maxlength="300" placeholder="Ex. : entretien en anglais en janvier, je bloque à l’oral…"></textarea><button class="go" id="go" disabled>Choisis un créneau</button><p class="err" id="err" role="alert"></p>';
+  var g=document.getElementById('go');if(choix){g.disabled=false;g.textContent='Réserver '+quand(choix);}}
+ rendu();
+ cr.addEventListener('click',function(ev){var b=ev.target;if(b.dataset.t){var pr=(document.getElementById('pr')||{}).value,su=(document.getElementById('su')||{}).value;choix=+b.dataset.t;rendu();document.getElementById('pr').value=pr||'';document.getElementById('su').value=su||'';}
+  if(b.id==='plus'){voir+=3;rendu();}
+  if(b.id==='go'&&choix){b.disabled=true;b.textContent='Un instant…';post('/liste/rdv-reserver',{t:choix,prenom:document.getElementById('pr').value,sujet:document.getElementById('su').value}).then(function(r){
+   if(r.ok)fin('C’est réservé !','On se parle <b>'+quand(r.t)+'</b> (heure de Paris). Tu reçois la confirmation et le lien de l’appel par e-mail.');
+   else{document.getElementById('err').textContent=r.erreur||'Impossible, réessaie.';b.disabled=false;b.textContent='Réserver '+quand(choix);}}).catch(function(){document.getElementById('err').textContent='Connexion impossible, réessaie.';b.disabled=false;});}
+ });
+}).catch(function(x){if(x===404)ancien();else fin('Connexion impossible','Réessaie dans un instant.');});
+})();
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@
   }
   function pastille(){
     const p = etat();
-    return `<div class="parcours-pastille p-${p.n}"><b>Parcours ${NOMS[p.n]}</b><span>${DESC[p.n]}</span>${p.source === 'defaut' ? '<a href="test.html?type=entree">Faire le test d\'entrée pour ajuster</a>' : ''}</div>`;
+    return `<div class="parcours-pastille p-${p.n}"><b>Parcours ${NOMS[p.n]}</b><span>${DESC[p.n]}</span>${p.source === 'defaut' ? '<a href="test-eleve.html?type=entree">Faire le test d\'entrée pour ajuster</a>' : ''}</div>`;
   }
   window.FRGA = { niveau: () => etat().n, etat, ajuster, pastille, NOMS, DESC,
     fond: () => etat().n === 'fond', appr: () => etat().n === 'appr' };

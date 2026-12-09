@@ -5,6 +5,7 @@
     var f=e.target.closest&&e.target.closest('form.liste-form');if(!f)return;e.preventDefault();
     var i=f.querySelector('input[type=email]'),b=f.querySelector('button'),m=f.querySelector('.liste-msg'),hp=f.querySelector('.liste-hp'),v=(i.value||'').trim();
     if(hp&&hp.value)return;
+    var gk=window.FRGgarde?FRGgarde(v,'',''):'';if(gk){if(gk!=='bot'){m.textContent=gk;m.className='liste-msg ko';}return;}
     if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)){m.textContent='Cette adresse semble incomplète.';m.className='liste-msg ko';i.focus();return;}
     b.disabled=true;var t0=b.textContent;b.textContent='…';
     try{var r=await fetch(API+'/liste/inscrire',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:v,source:f.dataset.source||'site',page:location.pathname})});var j=await r.json();

@@ -51,7 +51,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,t
 /* prix réels (Édition Fondateurs ou prix public) depuis le serveur ; les valeurs écrites dans la page servent de repli */
 (function(){var e=function(c){var n=c/100;return n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+'\u00a0€'};
 fetch('https://courbe-classement.paulodubmx84.workers.dev/paiement/tarif').then(function(r){return r.json()}).then(function(t){var F=t&&t.formules;if(!F)return;
-document.querySelectorAll('.c3-prix[data-f]').forEach(function(p){var f=F[p.dataset.f];if(!f)return;var bar=f.public&&f.public>f.montant?' <s>'+e(f.public)+'</s>':'';
+document.querySelectorAll('.c3-prix[data-f]').forEach(function(p){var f=F[p.dataset.f];if(!f)return;var bar=f.public&&f.public>f.montant?' <small style="display:block;opacity:.75">'+e(f.public)+' à partir du 1er janvier</small>':'';
 p.innerHTML='<b>'+e(f.montant)+bar+'</b><span>ou 3 × '+e(Math.round(f.montant/3))+' sans frais</span>';});}).catch(function(){});})();
 </script>
 <footer><div class="in pied"><div><img src="logo.webp" class="logo-pied" alt="Frenglais" width="197" height="70"><small>© 2026 Frenglais · Paul Moreaux</small>

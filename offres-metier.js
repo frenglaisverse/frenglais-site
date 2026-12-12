@@ -7,7 +7,7 @@ var fs=document.getElementById('formations'),sect=fs?fs.getAttribute('data-metie
 document.querySelectorAll('#formations .offre').forEach(function(c){var t=c.dataset.offre,cta=c.querySelector('.o-cta'),bloc=c.querySelector('.o-tarif');
   c.querySelectorAll('a[href="#pourquoi-limite"]').forEach(function(a){a.href='index.html#pourquoi-limite'});
   if(P[t]){var p=P[t],tot=fd?p.lanc:p.pub,m3=Math.round(tot/3*100)/100;
-    bloc.innerHTML=(fd?'<p class="o-barre"><span class="o-badge">−'+Math.round((1-p.lanc/p.pub)*100)+' %</span><s>'+e(p.pub)+'</s><small>prix public au 1er janvier 2027</small></p>':'')+
+    bloc.innerHTML=(fd?'<p class="o-barre"><small>Prix de lancement. '+e(p.pub)+' à partir du 1er janvier 2027</small></p>':'')+
       '<p class="o-prix-grand o-prix-3x"><b>3 × '+e(m3)+'</b><span>sans frais</span></p>'+
       '<p class="o-3x">ou <b>'+e(tot)+'</b> en une fois · soit '+e(Math.round(tot/365*100)/100)+' par jour sur un an</p>'+
       '<p class="o-garantie"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13.5 3.5V8c0 3-2.3 5.4-5.5 6.5C4.8 13.4 2.5 11 2.5 8V3.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m5.6 8.1 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>30 jours pour essayer : remboursé si vous changez d’avis. <a href="cgv.html#garantie">Conditions</a></span></p>';

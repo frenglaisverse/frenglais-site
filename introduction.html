@@ -961,7 +961,7 @@ const etapes=[
 function offreIntro(){ const z=document.getElementById('oi-prix'); if(!z) return;
   fetch('https://courbe-classement.paulodubmx84.workers.dev/paiement/tarif',{cache:'no-store'}).then(r=>r.json()).then(T=>{ const F=T&&T.formules&&T.formules.integral; if(!F||!T.ouvert) return;
     const e=c=>(c/100).toLocaleString('fr-FR',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})+'\u00a0€';
-    z.innerHTML='<b>'+e(F.montant)+'</b>'+(F.public>F.montant?' <s>'+e(F.public)+'</s>':'')+' · ou 3 × '+e(F.echeances[0])+' sans frais'+(T.edition==='fondateurs'?'<br><span class="oi-fd">Prix Fondateurs jusqu’au 31 décembre</span>':'');
+    z.innerHTML='<b>'+e(F.montant)+'</b>'+(F.public>F.montant?' <small style="display:block;opacity:.75">'+e(F.public)+' à partir du 1er janvier</small>':'')+' · ou 3 × '+e(F.echeances[0])+' sans frais'+(T.edition==='fondateurs'?'<br><span class="oi-fd">Prix Fondateurs jusqu’au 31 décembre</span>':'');
     const a=document.getElementById('oi-cta'); if(a) a.textContent='Continuer avec L’Intégral · '+e(F.montant); }).catch(()=>{}); }
 
 function verifierVerrou(){

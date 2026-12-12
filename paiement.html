@@ -221,7 +221,7 @@ function maj(){
   var r3=document.querySelector('input[name="mode"][value="3x"]');r3.disabled=K;r3.parentNode.style.opacity=K?.45:1;if(K&&r3.checked)document.querySelector('input[name="mode"][value="1x"]').checked=true;
   if(K&&!$('kdo-de').value&&val('c-prenom'))$('kdo-de').placeholder=val('c-prenom');
   var f=v('formule'),m=v('mode'),F=eff(),c=client(),ent=c.type==='entreprise';
-  document.querySelectorAll('[data-px]').forEach(function(el){var X=T.formules[el.dataset.px];el.innerHTML=euro(X.montant)+(X.montant<X.public?'<s>'+euro(X.public)+'</s>':'');});
+  document.querySelectorAll('[data-px]').forEach(function(el){var X=T.formules[el.dataset.px];el.innerHTML=euro(X.montant)+(X.montant<X.public?'<small style="display:block;font-weight:500;opacity:.75">'+euro(X.public)+' à partir du 1er janvier</small>':'');});
   if(!F)return;
   if(T.option){$('tn-option').hidden=false;$('opt-px').textContent='+ '+euro(T.option.montant);$('opt-detail').textContent=T.option.detail;}
   if(T.option&&T.bonus&&T.bonus.actif){$('k-opt').checked=true;$('k-opt').disabled=true;$('tn-option').classList.add('tn-bonus');$('opt-px').innerHTML='<s>'+euro(T.option.montant)+'</s> offert';$('tn-option').querySelector('b').firstChild.textContent='Bonus : Suivi live · ';$('opt-detail').textContent=T.option.detail+' Offert aux 10 premiers inscrits jusqu’au dimanche 13 décembre à minuit (encore '+T.bonus.restants+' place'+(T.bonus.restants>1?'s':'')+').';}
@@ -241,7 +241,7 @@ function maj(){
   $('f-montant').textContent=euro(m==='3x'?F.echeances[0]:F.montant);$('f-total').textContent=euro(m==='3x'?F.echeances[0]:F.montant);
   $('f-mention').textContent=(T.tva||'TVA non applicable, art. 293 B du CGI.')+(m==='3x'?' Une facture est émise à chaque mensualité ('+F.echeances.map(euro).join(' + ')+').':'');
   $('tn-recap').innerHTML=(K?'<tr><td>Bon cadeau pour</td><td>'+esc(val('kdo-pour')||'…')+(val('kdo-de')?' · de la part de '+esc(val('kdo-de')):'')+'</td></tr>':'')+'<tr><td>Formule</td><td>'+esc(F.nom)+(T.edition==='fondateurs'?' · édition Fondateurs':'')+'</td></tr>'+
-    '<tr><td>Prix</td><td>'+euro(F.montant)+(F.montant<F.public?' (au lieu de '+euro(F.public)+')':'')+'</td></tr>'+
+    '<tr><td>Prix</td><td>'+euro(F.montant)+(F.montant<F.public?' (prix de lancement ; '+euro(F.public)+' à partir du 1er janvier 2027)':'')+'</td></tr>'+
     '<tr><td>Règlement</td><td>'+(m==='3x'?F.echeances.map(function(x,i){return euro(x)+(i?' le '+dateDans(i):' aujourd’hui')}).join(', '):'en une fois, aujourd’hui')+'</td></tr>'+
     '<tr><td>Facture au nom de</td><td>'+esc(nomF)+'</td></tr><tr><td>'+(K?'Bon cadeau envoyé à':'Accès envoyés à')+'</td><td>'+esc(c.email)+'</td></tr><tr><td>TVA</td><td>non applicable (art. 293 B du CGI)</td></tr>';
   $('case-3x').hidden=m!=='3x';

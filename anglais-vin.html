@@ -135,7 +135,7 @@ else if(a.matches('.pol-carte'))n='carte-ouverte';if(n)g.count({path:'clic-'+n,t
 <script>/* prix lus sur le serveur : toujours justes */
 fetch('https://courbe-classement.paulodubmx84.workers.dev/paiement/tarif',{cache:'no-store'}).then(function(r){return r.json()}).then(function(T){if(!T||!T.formules)return;
   var e=function(c){return (c/100).toLocaleString('fr-FR',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})+'\u00a0€'};
-  document.querySelectorAll('[data-px]').forEach(function(z){var F=T.formules[z.dataset.px];if(!F)return;z.innerHTML='<b>'+e(F.montant)+'</b>'+(F.public>F.montant?' <s>'+e(F.public)+'</s>':'')+'<small>ou 3 × '+e(F.echeances[0])+' sans frais'+(T.edition==='fondateurs'?' · prix Fondateurs jusqu’au 31 décembre':'')+'</small>';});
+  document.querySelectorAll('[data-px]').forEach(function(z){var F=T.formules[z.dataset.px];if(!F)return;z.innerHTML='<b>'+e(F.montant)+'</b>'+(F.public>F.montant?' <small style="display:block;opacity:.75">'+e(F.public)+' à partir du 1er janvier</small>':'')+'<small>ou 3 × '+e(F.echeances[0])+' sans frais'+(T.edition==='fondateurs'?' · prix Fondateurs jusqu’au 31 décembre':'')+'</small>';});
   document.querySelectorAll('[data-px-btn]').forEach(function(a){var F=T.formules[a.dataset.pxBtn];if(F)a.textContent='Commencer L’Intégral · '+e(F.montant);});}).catch(function(){});</script>
 <script src="lamantin-aide.js?v=202612112300" defer></script>
 <footer><div class="in pied"><div><img src="logo.webp" class="logo-pied" alt="Frenglais" width="197" height="70"><small>© 2026 Frenglais · Paul Moreaux</small>

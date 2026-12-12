@@ -1537,7 +1537,7 @@ body[data-vue]:not([data-vue="mails"]) [data-onglet="mails"]{display:none!import
   async function liste(){ const cle = FRG.lire('frg-cle-tableau', ''); if (!cle) return null; try { return (await fetch(API + '/liste/export', { method: 'POST', body: JSON.stringify({ cle }) }).then(r => r.json())).liste || []; } catch (e) { return null; } }
   liste().then(L => { const z = document.getElementById('liste-n'); if (z && L) { const src = {}; L.forEach(x => x.s.forEach(s => src[s] = (src[s] || 0) + 1)); z.textContent = L.length + ' inscrit' + (L.length > 1 ? 's' : '') + (L.length ? ' · ' + Object.entries(src).map(([k, v]) => k + ' ' + v).join(' · ') : ''); } });
   document.getElementById('liste-csv').addEventListener('click', async () => { const L = await liste(); if (!L) return alert('Liste indisponible.');
-    const csv = 'email;inscrit_le;provenance\n' + L.map(x => [x.e, new Date(x.t).toLocaleString('fr-FR'), x.s.join('+')].join(';')).join('\n');
+    const csv = 'prenom;email;niveau;accepte_les_mails;instagram;inscrit_le;provenance\n' + L.map(x => [x.p || '', x.e, (x.test && x.test.niveau) || '', x.seq ? 'oui' : 'non', x.insta ? 'https://instagram.com/' + x.insta : '', new Date(x.t).toLocaleString('fr-FR'), x.s.join('+')].join(';')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' })); a.download = 'frenglais-liste-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); });
   /* devis repliable */
   { const b = document.getElementById('dv-plus'), d = document.getElementById('devis'); b.addEventListener('click', () => { const o = d.classList.toggle('replie'); b.setAttribute('aria-expanded', !o); }); }

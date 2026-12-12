@@ -85,6 +85,7 @@ body{margin:0;background:#EEF1F7;color:var(--encre);font:16px/1.5 Geist,-apple-s
 @media screen and (max-width:600px){.bon.ess{aspect-ratio:auto}.ess .eyebrow{letter-spacing:.18em;font-size:9.5px}.ess .eyebrow::before,.ess .eyebrow::after{width:14px;margin:0 7px}.bon.ess .haut>.pxi.c,.bon.ess .haut>.pxi.d{display:none}.ess .ph{grid-template-columns:64px 1fr;gap:6px}}
 @page{size:A5 portrait;margin:0}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.talon::after{display:none}.barre{display:none}.bon{width:148mm;height:210mm;max-width:none;margin:0;border-radius:0;box-shadow:none;aspect-ratio:auto}.haut{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ruban{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.nom-champ{display:flex;align-items:center;gap:8px;font-weight:600}.nom-champ input{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #c9cfe0;width:150px}@media print{.nom-champ{display:none}}
 </style>
 </head>
 <body>
@@ -112,7 +113,7 @@ body{margin:0;background:#EEF1F7;color:var(--encre);font:16px/1.5 Geist,-apple-s
           scint=px(['...w...','...w...','..www..','wwwbwww','..www..','...w...','...w...']);
       var xe=[70,170,290,430], ce=window.FRGcourbe?FRGcourbe({xs:xe,x0:10,x1:510,y:40,k:.3}).svg:'';
       var labe=['T-2 🔒','T-1','T0','T+1 🔒'].map(function(t,i){return '<text x="'+xe[i]+'" y="16" text-anchor="middle" fill="'+(i===1||i===2?'#10173A':'#9AA3BF')+'">'+t+'</text>'}).join('')+'<text x="170" y="88" text-anchor="middle" fill="#E0635C">-ed</text><text x="290" y="88" text-anchor="middle" fill="#2F55B0">-s</text>';
-      var P=esc(b.pour||'');
+      var libre=!b.pour, P='<span class="nom">'+esc(b.pour||'You')+'</span>';
       z.innerHTML='<article class="bon ess" aria-label="Bon cadeau Frenglais Essentiel">'+
         '<div class="haut">'+
         '<img class="ic-ess" src="icone-512.png?v=2" alt="" width="62" height="62"><p class="eyebrow">Gift card</p><h1>For '+P+'</h1><p class="slogan">One year of English, five minutes a day.</p></div>'+
@@ -123,7 +124,9 @@ body{margin:0;background:#EEF1F7;color:var(--encre);font:16px/1.5 Geist,-apple-s
         '<div class="talon"><div class="code"><small>Code cadeau</small><b>'+esc(b.code)+'</b></div><p class="ou">À activer sur <strong>frenglais.co/cadeau</strong></p></div></div>'+
         '<p class="pied">Valable jusqu’au '+fin+'. L’année démarre à l’activation, sans abonnement.</p>'+
         (b.statut==='active'?'<div class="utilise">Bon activé ✓</div>':'')+'</article>';
-      document.getElementById('barre').hidden=false; return;
+      document.getElementById('barre').hidden=false;
+      if(libre){var br=document.getElementById('barre'),ch=document.createElement('label');ch.className='nom-champ';ch.innerHTML='Pour qui ? <input type="text" maxlength="30" placeholder="Prénom">';br.insertBefore(ch,br.firstChild);ch.querySelector('input').oninput=function(){var v=this.value.trim()||'You';document.querySelectorAll('.bon .nom').forEach(function(n){n.textContent=v;});};}
+      return;
     }
     z.innerHTML='<article class="bon'+(sig?' sig':'')+'" aria-label="Bon cadeau Frenglais">'+
       '<div class="haut"><canvas class="mousse kdo-mousse" data-relatif="1" data-pash="0.07" data-vent=".05" data-modele=\'[[0.01,8],[0.035,12],[0.07,6],[0.115,9],[0.165,5],[0.21,3],[0.425,5],[0.46,3],[0.545,6],[0.585,3]]\' aria-hidden="true"></canvas><span class="ruban" aria-hidden="true"></span><img src="logo-nav.webp" alt="Frenglais"><p class="eyebrow">Bon cadeau</p><h1>Pour '+esc(b.pour)+'</h1></div>'+

@@ -5,7 +5,7 @@
   /* module 1 offert : visiteur sans compte arrivé par ?essai=1 */
   const ESSAI = document.documentElement.classList.contains('essai');
   const OFFRE = 'paiement.html?formule=integral&credit=1&src=module1';
-  const appelEssai = (t) => `<div class="essai-carte"><p class="essai-sur">Module 1 offert</p><b>${t}</b><p>L'Intégral : les 24 modules dans l'ordre de la Courbe, Manatee IA qui corrige vos phrases, accès à vie. <span id="essai-px">Édition Fondateurs : 290 € au lieu de 490 €, ou 3 × 96,67 € sans frais.</span></p><p class="essai-bonus" id="essai-bonus" hidden></p><a class="btn plein" href="${OFFRE}">Continuer avec L'Intégral</a><p class="doux petit">30 jours pour essayer, remboursé sur simple e-mail.</p></div>`;
+  const appelEssai = (t) => `<div class="essai-carte"><p class="essai-sur">Module 1 offert</p><b>${t}</b><p>L'Intégral : les 24 modules dans l'ordre de la Courbe, Manatee IA qui corrige vos phrases, accès à vie. <span id="essai-px">290 €, ou en 3 fois sans frais. Prix de lancement jusqu’au 31 décembre, puis 490 €.</span></p><p class="essai-bonus" id="essai-bonus" hidden></p><a class="btn plein" href="${OFFRE}">Continuer avec L'Intégral</a><p class="doux petit">30 jours pour essayer, remboursé sur simple e-mail.</p></div>`;
   if (ESSAI) { const rl=document.querySelector('.retour-logo'); if(rl){ rl.href='index.html'; rl.setAttribute('aria-label','Accueil Frenglais'); } const q=document.querySelector('a.retour'); if(q) q.href='index.html'; }
   const ecran = $('#ecran'), suiv = $('#suiv'), prec = $('#prec'), verrou = $('#verrou');
   const CLE = 'frg-m1';
@@ -92,7 +92,7 @@
     ecran.insertAdjacentHTML('beforeend', '<div class="essai-voile">'+appelEssai('Vous avez fait la moitié du module 1. La suite : l\'écoute, les phrases à réparer et votre propre version, corrigée par Manatee IA.')+'</div>');
     suiv.disabled = true; suiv.textContent = 'Réservé à L\'Intégral';
     try{ window.goatcounter&&window.goatcounter.count({path:'tunnel-module1-mi',title:'module1-mi',event:true}); }catch(e){}
-    fetch('https://courbe-classement.paulodubmx84.workers.dev/paiement/tarif').then(r=>r.json()).then(t=>{ const f=t.formules&&t.formules.integral; if(f){ const e=v=>(v/100).toLocaleString('fr-FR',{minimumFractionDigits:v%100?2:0})+' €'; const px=document.getElementById('essai-px'); if(px) px.textContent=(t.edition==='fondateurs'?'Édition Fondateurs : ':'')+e(f.montant)+(f.public>f.montant?' au lieu de '+e(f.public):'')+', ou 3 × '+e(f.echeances[0])+' sans frais.'; }
+    fetch('https://courbe-classement.paulodubmx84.workers.dev/paiement/tarif').then(r=>r.json()).then(t=>{ const f=t.formules&&t.formules.integral; if(f){ const e=v=>(v/100).toLocaleString('fr-FR',{minimumFractionDigits:v%100?2:0})+' €'; const px=document.getElementById('essai-px'); if(px) px.textContent=e(f.montant)+', ou en 3 fois sans frais.'+(f.public>f.montant?' Prix de lancement jusqu’au 31 décembre, puis '+e(f.public)+'.':''); }
       const b=t.bonus; if(b&&b.actif){ const z=document.getElementById('essai-bonus'); if(z){ z.hidden=false; z.textContent='Bonus de lancement : le Suivi live (149 €) offert aux 10 premiers, encore '+b.restants+' place'+(b.restants>1?'s':'')+'.'; } } }).catch(()=>{});
   }
   suiv.addEventListener('click',()=>{ if (E.step===ETAPES.length-1){ location.href=ESSAI?OFFRE:'espace-eleve.html'; return; } aller(E.step+1); });
@@ -668,7 +668,7 @@
     if (!S0||!S0.jeton){ if(box) box.textContent='Progression gardée sur cet appareil.';
       if (ESSAI && !document.querySelector('.essai-carte')) { const pl=document.querySelector('.carte-fin'); if(pl){ pl.insertAdjacentHTML('afterend', appelEssai('Le module 2 vous attend : T0, le temps le plus simple.'));
         try{ window.goatcounter&&window.goatcounter.count({path:'tunnel-module1-fini',title:'module1-fini',event:true}); }catch(e){}
-        fetch('https://courbe-classement.paulodubmx84.workers.dev/paiement/tarif').then(r=>r.json()).then(t=>{ const f=t.formules&&t.formules.integral; if(f){ const e=v=>(v/100).toLocaleString('fr-FR',{minimumFractionDigits:v%100?2:0})+' €'; const px=document.getElementById('essai-px'); if(px) px.textContent=(t.edition==='fondateurs'?'Édition Fondateurs : ':'')+e(f.montant)+(f.public>f.montant?' au lieu de '+e(f.public):'')+', ou 3 × '+e(f.echeances[0])+' sans frais.'; }
+        fetch('https://courbe-classement.paulodubmx84.workers.dev/paiement/tarif').then(r=>r.json()).then(t=>{ const f=t.formules&&t.formules.integral; if(f){ const e=v=>(v/100).toLocaleString('fr-FR',{minimumFractionDigits:v%100?2:0})+' €'; const px=document.getElementById('essai-px'); if(px) px.textContent=e(f.montant)+', ou en 3 fois sans frais.'+(f.public>f.montant?' Prix de lancement jusqu’au 31 décembre, puis '+e(f.public)+'.':''); }
           const b=t.bonus; if(b&&b.actif){ const z=document.getElementById('essai-bonus'); if(z){ z.hidden=false; z.textContent='Bonus de lancement : le Suivi live (149 €) offert aux 10 premiers, encore '+b.restants+' place'+(b.restants>1?'s':'')+'.'; } } }).catch(()=>{}); } }
       return; }
     try { const r=await fetch('https://courbe-classement.paulodubmx84.workers.dev/eleve/resultat',{method:'POST',body:JSON.stringify({ jeton:S0.jeton, module:1, score, valide, mes: window.FRGM ? FRGM.resume() : null, minutes:Math.round(total/60), erreurs })});

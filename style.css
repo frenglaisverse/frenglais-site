@@ -2012,3 +2012,58 @@ html,body{overflow-x:clip}
 
 /* bouton Offrir à côté de Réserver (accueil et pages métier) */
 .o-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.o-duo .o-cta{min-height:52px}.o-offrir{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:99px;font-weight:600;font-size:15.5px;text-decoration:none;color:inherit;border:1.5px solid currentColor;opacity:.92}.o-offrir:hover{opacity:1;transform:translateY(-1px)}
+
+/* ==== Épure (déc. 2026) : boutons plats, une seule couleur d'action, moins d'ornements ==== */
+:root{--action:#B5533F;--action-h:#A0482F;--r-btn:12px}
+/* boutons : aplats, pas de dégradé, pas de reflet */
+.btn,.o-cta,.o-offrir,.btn-coffret{border-radius:var(--r-btn)!important;background-image:none!important;box-shadow:none!important;filter:none!important;transform:none!important;text-shadow:none!important;font-weight:600!important;letter-spacing:0!important}
+.btn::before,.btn::after,.o-cta::before,.o-cta::after{display:none!important}
+.btn-blanc,.btn-coffret{background:#fff!important;color:var(--nuit)!important;border:0!important}
+.btn-blanc:hover,.btn-coffret:hover{background:#E9EEF8!important}
+.btn-bleu{background:var(--bleu)!important;color:#fff!important}
+.btn-bleu:hover{background:#1E386F!important}
+.btn-contour{background:transparent!important;color:#fff!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)!important}
+.btn-contour:hover{box-shadow:inset 0 0 0 1px #fff!important;background:rgba(255,255,255,.08)!important}
+.btn-sous{opacity:.62;font-weight:500;margin-left:.55em}
+.offre .o-cta,.o-phare .o-cta,.o-prive .o-cta{background:var(--action)!important;color:#fff!important;border:0!important}
+.offre .o-cta:hover,.o-phare .o-cta:hover,.o-prive .o-cta:hover{background:var(--action-h)!important}
+.o-offrir{border:0!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 40%,transparent)!important;opacity:1!important}
+.o-offrir:hover{box-shadow:inset 0 0 0 1px currentColor!important}
+.btn:focus-visible,.o-cta:focus-visible,.o-offrir:focus-visible{outline:2px solid #6E95F0!important;outline-offset:3px}
+/* navigation : bouton plein, sans reflet */
+.bandeau .nav-liens .nav-devis{background:var(--corail)!important;box-shadow:none!important;border:0!important;color:#fff!important;border-radius:10px!important}
+.bandeau .nav-liens .nav-devis::before,.bandeau .nav-liens .nav-devis::after{display:none!important}
+.bandeau .nav-liens .nav-devis:hover{background:#E4625B!important}
+/* accueil, haut de page : une action, un lien, une ligne de preuves */
+.hero .hero-preuves{font-size:14px!important;gap:6px 16px!important;color:rgba(255,255,255,.86)!important}
+.hero .hero-preuves b{color:#fff!important}
+.hero .hero-preuves span::before{content:none!important}
+.hero .ctas .btn-blanc{min-height:54px!important;font-size:17px!important;padding:16px 26px!important}
+@media (max-width:640px){.hero .ctas .btn-blanc{display:flex!important;width:100%!important}}
+.barre-achat{background:var(--action)!important;background-image:none!important;box-shadow:0 8px 24px -12px rgba(0,0,0,.5)!important;border-radius:14px!important}
+.noel-bandeau{margin-bottom:18px!important}
+.cta-test{text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px;color:#fff!important;opacity:.92}
+.cta-test:hover{opacity:1}
+/* formations : prix de lancement et Noël en deux lignes calmes */
+#formations .fondateurs{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px 14px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:6px 0 10px!important}
+#formations .fondateurs .fd-txt{flex:0 1 auto!important;font-size:15.5px!important}
+#formations .fondateurs .fd-compte{flex:0 1 auto!important;margin:0!important;gap:6px!important}
+#formations .fd-lab{font-size:15px!important;color:var(--doux)!important}
+#formations .fd-cases{gap:8px!important}
+#formations .fd-cases>span{background:none!important;border:0!important;padding:0!important}
+#formations .fd-cases b{font:600 15.5px var(--f-txt)!important;min-width:0!important;color:var(--encre)!important}
+#formations .fd-cases i{font:500 15px var(--f-txt)!important;color:var(--doux)!important}
+#formations .fd-cases>span:last-child,#formations .fd-barre{display:none!important}
+.noel-bandeau{background:none!important;color:var(--encre)!important;padding:0!important;margin:0 0 26px!important;border-radius:0!important;box-shadow:none!important;font-size:15.5px;gap:10px!important;flex-wrap:nowrap!important}
+.noel-bandeau span:last-child{text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+.noel-bandeau:hover span:last-child{text-decoration-color:currentColor}
+.noel-bandeau .cadeau-ico{width:auto!important;height:auto!important;background:none!important;box-shadow:none!important}
+.noel-bandeau .cadeau-ico svg{width:20px;height:20px}
+.noel-bandeau i{display:none}
+/* choix et cartes */
+.co-r button{border-radius:10px!important}
+.o-garantie svg{color:var(--doux)!important}
+.o-garantie.o-noel svg{color:var(--doux)!important}
+.o-limite{color:var(--doux)!important;font-weight:500!important}
+.sx-cta .btn{min-height:52px!important;font-size:16.5px!important;padding:15px 24px!important}
+@media (max-width:640px){.sx-cta{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}.sx-cta .btn{width:100%!important}}

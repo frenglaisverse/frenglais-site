@@ -2087,3 +2087,6 @@ html,body{overflow-x:clip}
 @media (max-width:860px){.o-large{grid-template-columns:1fr}.o-large>.o-bande{grid-column:1/-1}
 .o-large .os-tete .o-cta{align-self:stretch}}
 .offres .o-solo .o-cta{align-self:stretch;justify-content:center;text-align:center}
+/* Épure 2 : une seule mention Trustpilot (dans le haut de page), pas de détail logistique sur les cartes */
+body:has(#formations) .badge-tp.haut{display:none!important}
+.offre .o-note-fd{display:none!important}

@@ -2067,3 +2067,23 @@ html,body{overflow-x:clip}
 .o-limite{color:var(--doux)!important;font-weight:500!important}
 .sx-cta .btn{min-height:52px!important;font-size:16.5px!important;padding:15px 24px!important}
 @media (max-width:640px){.sx-cta{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}.sx-cta .btn{width:100%!important}}
+/* Formations : trois cartes particuliers alignées, Boardroom en bandeau, l'Essentiel en une ligne */
+.offres .o-solo{display:flex!important;flex-direction:column;margin-top:0!important;gap:0}
+.offres .o-solo .os-tete,.offres .o-solo .os-corps{display:flex;flex-direction:column}
+.offres .o-solo .os-corps{flex:1 1 auto;padding-top:0}
+.offres .o-solo .os-avis{display:none!important}
+.offres .o-solo .o-cta{margin-top:auto}
+.offres .o-solo>.os-bande{align-self:stretch;height:132px}
+.offres .o-solo .os-nom{font:600 32px/1.05 var(--f-txt,Geist),system-ui,sans-serif!important;letter-spacing:-.025em!important;color:var(--encre)!important;margin:0 0 6px!important}
+.offres .o-solo .o-durees{margin:6px 0 10px}
+.o-essentiel{margin:18px 0 0;text-align:center;font-size:15.5px;color:var(--doux)}
+.o-essentiel a{font-weight:600;color:var(--encre);text-underline-offset:3px}
+.o-large{margin-top:22px;display:grid!important;grid-template-columns:1fr 1.15fr;gap:12px 40px;align-items:start}
+.o-large>.o-bande{grid-column:1/-1}
+.o-large .os-tete .o-cta{margin-top:14px;align-self:flex-start;padding-inline:28px}
+.o-large .os-tete,.o-large .os-corps{display:flex;flex-direction:column}
+.o-metiers{margin:6px 0 0;font-size:14.5px;line-height:1.6;color:var(--doux)}
+.o-metiers a{color:inherit;text-underline-offset:3px}
+@media (max-width:860px){.o-large{grid-template-columns:1fr}.o-large>.o-bande{grid-column:1/-1}
+.o-large .os-tete .o-cta{align-self:stretch}}
+.offres .o-solo .o-cta{align-self:stretch;justify-content:center;text-align:center}

@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612151740">
+<link rel="stylesheet" href="style.css?v=202612161430">
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>/* mesure d'audience sans cookies (GoatCounter) : clics importants */
 document.addEventListener('click',function(e){var g=window.goatcounter;if(!g||!g.count)return;var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',n='';
@@ -109,7 +109,7 @@ function frgSuggestion(v){v=String(v||'').trim().toLowerCase();var m=v.match(/^(
 </nav></div></header>
 <main class="in tn-test">
 <ol class="parcours2" id="parcours2" hidden aria-label="Votre parcours découverte"><li class="fait"><a href="introduction.html"><b>✓</b>Introduction<small>10 min</small></a></li><li class="actif" aria-current="step"><b>2</b>Test de niveau<small>2 à 5 min</small></li></ol>
-<script>if(/[?&]depuis=intro/.test(location.search))document.getElementById('parcours2').hidden=false;</script>
+<script>(function(){var p=document.getElementById('parcours2');p.hidden=false;var fini=/[?&]depuis=intro/.test(location.search);try{fini=fini||localStorage.getItem('frg-intro')==='fini';}catch(e){}if(!fini){var li=p.querySelector('li.fait');li.className='';li.querySelector('b').textContent='1';}})();</script>
 <p class="eyebrow">Gratuit · 2 à 5 minutes · sans inscription</p>
 <h1>Quel est votre niveau d'anglais ?</h1>
 <p class="tt-chapo">Jusqu’à 24 phrases, du niveau A1 au C2 du Cadre européen (CECR), de plus en plus fines : le test s’arrête de lui-même quand il a trouvé votre niveau. Choisissez la bonne forme, ou « Je ne sais pas » : deviner fausse le résultat. Votre niveau et votre bilan vous sont envoyés par e-mail.</p>

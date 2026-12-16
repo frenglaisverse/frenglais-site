@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202612151740">
+<link rel="stylesheet" href="style.css?v=202612161430">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -156,17 +156,6 @@ document.addEventListener('DOMContentLoaded',function(){var f=document.getElemen
       <div class="fd-compte" aria-live="off"><span class="fd-lab">Il reste</span><span class="fd-cases"><span><b data-cpt="j">--</b><i>jours</i></span><span><b data-cpt="h">--</b><i>h</i></span><span><b data-cpt="m">--</b><i>min</i></span><span><b data-cpt="s">--</b><i>s</i></span></span><span class="fd-barre" aria-hidden="true"><i></i></span></div>
     </div>
     <a class="noel-bandeau" href="noel.html"><span class="cadeau-ico"><svg class="cadeau-vec" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 9.5c-1.6-3.8-6.4-5.3-7.6-2.6-1 2.3 2.6 3.4 7.6 2.6Zm0 0c1.6-3.8 6.4-5.3 7.6-2.6 1 2.3-2.6 3.4-7.6 2.6Z" fill="none" stroke="#E0A321" stroke-width="2.2" stroke-linejoin="round"/><rect x="5" y="9.5" width="22" height="6" rx="1.6" fill="#E5484D"/><rect x="6.5" y="15.5" width="19" height="12" rx="1.6" fill="#D63A40"/><rect x="14.4" y="9.5" width="3.2" height="18" fill="#FFD25A"/></svg></span><span><b>Noël :</b> le bon cadeau arrive par e-mail en une minute, même le 24 décembre.</span></a>
-    <div class="choix-offre" id="choix-offre">
-      <p class="co-q">Laquelle est faite pour vous ?</p>
-      <div class="co-r" role="group" aria-label="Ce qui compte le plus pour vous">
-        <button type="button" data-vers="integral" data-pourquoi="L’Intégral : toute la méthode, à votre rythme, Manatee IA pour vous corriger.">Comprendre et écrire juste, à mon rythme</button>
-        <button type="button" data-vers="signature" data-pourquoi="Signature : L’Intégral, plus 8 modules où vous parlez, et le retour personnel de Paul sur votre oral.">Oser parler, avec un retour personnel sur mon oral</button>
-        <button type="button" data-vers="solo" data-pourquoi="Les cours particuliers : la méthode en tête-à-tête, en visio. Commencez par un cours d’essai de 20 min.">Des cours en tête-à-tête</button>
-        <button type="button" data-vers="equipe" data-pourquoi="Boardroom : la méthode pour vos collaborateurs, avec suivi et bilan, sur devis.">Former mon équipe</button>
-      </div>
-      <p class="co-rep" id="co-rep" role="status"></p>
-      <p class="co-metier">Votre métier : <a href="anglais-hotellerie.html">hôtellerie</a><a href="anglais-immobilier.html">immobilier</a><a href="anglais-luxe.html">luxe</a><a href="anglais-tourisme.html">tourisme</a><a href="anglais-vin.html">vin</a><a href="anglais-professionnel.html">bureau</a></p>
-    </div>
     <div class="offres">
       <article class="offre" id="f-integral" data-offre="integral"><span class="o-bande" style="--img:url(bande-integral.webp?v=2)" aria-hidden="true"></span><span class="o-deco o-deco-banian" aria-hidden="true"></span>
         <p class="o-pour">Tout public, en autonomie</p>
@@ -206,18 +195,46 @@ document.addEventListener('DOMContentLoaded',function(){var f=document.getElemen
         <p class="o-note o-note-fd">Les 4 premiers modules dès votre première connexion<span class="o-ouv"></span>, puis deux nouveaux chaque semaine.</p>
         <div class="o-duo"><a class="o-cta" href="#devis"></a><a class="o-offrir" href="#devis">Je l’offre</a></div>
       </article>
-      <article class="offre o-prive" id="f-equipe" data-offre="equipe"><span class="o-bande" style="--img:url(bande-boardroom.webp?v=4)" aria-hidden="true"></span><span class="o-deco o-deco-fond o-fond-board" aria-hidden="true"></span><canvas class="mousse o-mousse" data-relatif="1" data-pash="0.05" data-modele='[[0.06,7],[0.13,10],[0.2,5],[0.78,6],[0.86,11],[0.93,8]]' aria-hidden="true"></canvas>
+      <article class="offre o-prive o-solo" data-offre="solo"><span class="o-bande os-bande" style="--img:url(bande-particuliers.webp)" aria-hidden="true"></span><canvas class="mousse o-mousse" data-relatif="1" data-pash="0.05" data-modele='[[0.03,8],[0.08,11],[0.13,6],[0.88,7],[0.93,10],[0.97,6]]' aria-hidden="true"></canvas>
+      <div class="os-tete">
+        <p class="o-pour">Particuliers, en visio</p>
+        <h3 class="o-nom os-nom">Cours particuliers</h3>
+        <p class="o-promesse">En tête-à-tête : la Courbe des Temps appliquée à votre anglais, à votre rythme.</p>
+        <div class="o-durees o-tailles" role="radiogroup" aria-label="Heures de cours par semaine"><button type="button" role="radio" data-k="1" aria-checked="true">1 h</button><button type="button" role="radio" data-k="2">2 h</button><button type="button" role="radio" data-k="3">3 h</button><button type="button" role="radio" data-k="4">4 h</button><span class="o-tailles-u">par semaine</span></div>
+        <div class="o-tarif o-tarif-solo"></div>
+      </div>
+      <div class="os-corps">
+        <ul class="o-liste">
+          <li>De 1 à 4 heures de cours individuels par semaine</li>
+          <li>Les 24 modules de L'Intégral, et un compte rendu écrit après chaque cours</li>
+          <li>Test d'entrée, test de sortie et certificat de niveau</li>
+          <li>Préparation TOEIC, IELTS, TOEFL et concours</li>
+        </ul>
+        <p class="os-essai"><b>Cours d'essai de 20 min</b> pour faire connaissance et situer votre niveau.</p>
+        <blockquote class="os-avis"><span class="os-fen"><button type="button" class="os-b os-x" aria-label="Fermer l'avis"></button><button type="button" class="os-b os-ed" aria-pressed="false" aria-label="Voir en anglais, au passé (code -ed)" title="-ed"></button><button type="button" class="os-b os-s" aria-pressed="false" aria-label="Voir en anglais, au présent (code -s)" title="-s"></button><em aria-hidden="true">Trustpilot <svg class="tp-etoiles os-tp" viewBox="0 0 128 24" aria-label="5 étoiles sur 5" role="img"><rect x="0" y="0" width="24" height="24" rx="3" fill="#00B67A"/><path transform="translate(0 0)" d="M12 4.2l2.2 4.7 5.1.6-3.8 3.4 1.1 5L12 15.4 7.4 17.9l1.1-5-3.8-3.4 5.1-.6z" fill="#fff"/><rect x="26" y="0" width="24" height="24" rx="3" fill="#00B67A"/><path transform="translate(26 0)" d="M12 4.2l2.2 4.7 5.1.6-3.8 3.4 1.1 5L12 15.4 7.4 17.9l1.1-5-3.8-3.4 5.1-.6z" fill="#fff"/><rect x="52" y="0" width="24" height="24" rx="3" fill="#00B67A"/><path transform="translate(52 0)" d="M12 4.2l2.2 4.7 5.1.6-3.8 3.4 1.1 5L12 15.4 7.4 17.9l1.1-5-3.8-3.4 5.1-.6z" fill="#fff"/><rect x="78" y="0" width="24" height="24" rx="3" fill="#00B67A"/><path transform="translate(78 0)" d="M12 4.2l2.2 4.7 5.1.6-3.8 3.4 1.1 5L12 15.4 7.4 17.9l1.1-5-3.8-3.4 5.1-.6z" fill="#fff"/><rect x="104" y="0" width="24" height="24" rx="3" fill="#00B67A"/><path transform="translate(104 0)" d="M12 4.2l2.2 4.7 5.1.6-3.8 3.4 1.1 5L12 15.4 7.4 17.9l1.1-5-3.8-3.4 5.1-.6z" fill="#fff"/></svg></em></span><p class="os-v" data-v="fr">« Les cours se déroulent dans une bonne ambiance et on progresse sans avoir peur de faire des erreurs. »</p><p class="os-v" data-v="ed" lang="en" hidden>“Each class unfold<span class="cav ed">ed<i>-ed</i></span> in a great atmosphere, and I improv<span class="cav ed">ed<i>-ed</i></span> without being afraid of making mistakes.”</p><p class="os-v" data-v="s" lang="en" hidden>“Each class unfold<span class="cav s">s<i>-s</i></span> in a great atmosphere, and everyone improve<span class="cav s">s<i>-s</i></span> without being afraid of making mistakes.”</p><span class="os-avis-src">Emilie A. · avis Trustpilot, novembre 2026</span></blockquote>
+        <p class="o-note">Programme et tarif établis sur devis, selon votre objectif et votre rythme. Sans engagement de durée, report sans frais jusqu'à 24 h avant le cours.</p>
+        <p class="o-limite"><span aria-hidden="true"></span>Places limitées</p>
+        <a class="o-cta" href="#devis" data-essai="1">Réserver mon cours d'essai</a>
+      </div>
+    </article>
+    </div>
+    <p class="o-essentiel">Juste 5 minutes par jour ? <a href="essentiel.html">L’Essentiel</a>, 7,99 € par mois, 7 jours offerts.</p>
+    <article class="offre o-prive o-large" id="f-equipe" data-offre="equipe"><span class="o-bande" style="--img:url(bande-boardroom.webp?v=4)" aria-hidden="true"></span><span class="o-deco o-deco-fond o-fond-board" aria-hidden="true"></span><canvas class="mousse o-mousse" data-relatif="1" data-pash="0.05" data-modele='[[0.06,7],[0.13,10],[0.2,5],[0.78,6],[0.86,11],[0.93,8]]' aria-hidden="true"></canvas>
+        <div class="os-tete">
         <p class="o-pour">Entreprises et équipes</p>
         <h3 class="o-nom">Boardroom</h3>
         <p class="o-promesse">Un programme construit sur votre métier : scénarios, vocabulaire et situations de votre secteur, pour toute l'équipe.</p>
         
         <div class="o-tarif"></div>
+        <a class="o-cta" href="#devis">Recevoir mon devis</a>
+      </div>
+      <div class="os-corps">
         <ul class="o-liste"></ul>
         <p class="o-note">Hôtellerie, restauration, commerce, immobilier, santé, finance, industrie : le contenu et le tarif s'ajustent à votre secteur et à la taille de l'équipe. Par personne, Boardroom revient toujours moins cher que des accès Signature individuels.</p>
-        <p class="o-limite"><span aria-hidden="true"></span>Places limitées</p>
-        <a class="o-cta" href="#devis">Recevoir mon devis</a>
+        <p class="o-metiers">Votre secteur : <a href="anglais-hotellerie.html">hôtellerie</a>, <a href="anglais-immobilier.html">immobilier</a>, <a href="anglais-luxe.html">luxe</a>, <a href="anglais-tourisme.html">tourisme</a>, <a href="anglais-vin.html">vin</a>, <a href="anglais-professionnel.html">bureau</a>.</p>
+      </div>
       </article>
-    </div>
+    
     
     <div class="objections" aria-label="Les trois questions qu’on se pose avant de s’inscrire">
       <div class="ob"><p class="ob-q">Je n’ai pas le temps.</p><div class="ob-r"><button type="button" class="av-vitre" aria-pressed="false" aria-label="Traduire en anglais et montrer les codes">EN</button><p><span class="av-fr">45 minutes par module, quand vous voulez. Accès à vie.</span><span class="av-en" lang="en" hidden>45 minutes per module, whenever you want<span class="cav s fant"><i>-s</i></span>. Lifetime access.</span></p></div></div>
@@ -242,28 +259,7 @@ document.addEventListener('DOMContentLoaded',function(){var f=document.getElemen
         </tbody>
       </table></div>
     </details>
-    <article class="offre o-prive o-solo" data-offre="solo"><span class="o-bande os-bande" style="--img:url(bande-particuliers.webp)" aria-hidden="true"></span><canvas class="mousse o-mousse" data-relatif="1" data-pash="0.05" data-modele='[[0.03,8],[0.08,11],[0.13,6],[0.88,7],[0.93,10],[0.97,6]]' aria-hidden="true"></canvas>
-      <div class="os-tete">
-        <p class="o-pour">Particuliers, en visio</p>
-        <h3 class="o-nom os-nom">Cours particuliers</h3>
-        <p class="o-promesse">En tête-à-tête : la Courbe des Temps appliquée à votre anglais, à votre rythme.</p>
-        <div class="o-durees o-tailles" role="radiogroup" aria-label="Heures de cours par semaine"><button type="button" role="radio" data-k="1" aria-checked="true">1 h</button><button type="button" role="radio" data-k="2">2 h</button><button type="button" role="radio" data-k="3">3 h</button><button type="button" role="radio" data-k="4">4 h</button><span class="o-tailles-u">par semaine</span></div>
-        <div class="o-tarif o-tarif-solo"></div>
-      </div>
-      <div class="os-corps">
-        <ul class="o-liste">
-          <li>De 1 à 4 heures de cours individuels par semaine</li>
-          <li>Les 24 modules de L'Intégral, et un compte rendu écrit après chaque cours</li>
-          <li>Test d'entrée, test de sortie et certificat de niveau</li>
-          <li>Préparation TOEIC, IELTS, TOEFL et concours</li>
-        </ul>
-        <p class="os-essai"><b>Cours d'essai de 20 min</b> pour faire connaissance et situer votre niveau.</p>
-        <blockquote class="os-avis"><span class="os-fen"><button type="button" class="os-b os-x" aria-label="Fermer l'avis"></button><button type="button" class="os-b os-ed" aria-pressed="false" aria-label="Voir en anglais, au passé (code -ed)" title="-ed"></button><button type="button" class="os-b os-s" aria-pressed="false" aria-label="Voir en anglais, au présent (code -s)" title="-s"></button><em aria-hidden="true">Trustpilot <svg class="tp-etoiles os-tp" viewBox="0 0 128 24" aria-label="5 étoiles sur 5" role="img"><rect x="0" y="0" width="24" height="24" rx="3" fill="#00B67A"/><path transform="translate(0 0)" d="M12 4.2l2.2 4.7 5.1.6-3.8 3.4 1.1 5L12 15.4 7.4 17.9l1.1-5-3.8-3.4 5.1-.6z" fill="#fff"/><rect x="26" y="0" width="24" height="24" rx="3" fill="#00B67A"/><path transform="translate(26 0)" d="M12 4.2l2.2 4.7 5.1.6-3.8 3.4 1.1 5L12 15.4 7.4 17.9l1.1-5-3.8-3.4 5.1-.6z" fill="#fff"/><rect x="52" y="0" width="24" height="24" rx="3" fill="#00B67A"/><path transform="translate(52 0)" d="M12 4.2l2.2 4.7 5.1.6-3.8 3.4 1.1 5L12 15.4 7.4 17.9l1.1-5-3.8-3.4 5.1-.6z" fill="#fff"/><rect x="78" y="0" width="24" height="24" rx="3" fill="#00B67A"/><path transform="translate(78 0)" d="M12 4.2l2.2 4.7 5.1.6-3.8 3.4 1.1 5L12 15.4 7.4 17.9l1.1-5-3.8-3.4 5.1-.6z" fill="#fff"/><rect x="104" y="0" width="24" height="24" rx="3" fill="#00B67A"/><path transform="translate(104 0)" d="M12 4.2l2.2 4.7 5.1.6-3.8 3.4 1.1 5L12 15.4 7.4 17.9l1.1-5-3.8-3.4 5.1-.6z" fill="#fff"/></svg></em></span><p class="os-v" data-v="fr">« Les cours se déroulent dans une bonne ambiance et on progresse sans avoir peur de faire des erreurs. »</p><p class="os-v" data-v="ed" lang="en" hidden>“Each class unfold<span class="cav ed">ed<i>-ed</i></span> in a great atmosphere, and I improv<span class="cav ed">ed<i>-ed</i></span> without being afraid of making mistakes.”</p><p class="os-v" data-v="s" lang="en" hidden>“Each class unfold<span class="cav s">s<i>-s</i></span> in a great atmosphere, and everyone improve<span class="cav s">s<i>-s</i></span> without being afraid of making mistakes.”</p><span class="os-avis-src">Emilie A. · avis Trustpilot, novembre 2026</span></blockquote>
-        <p class="o-note">Programme et tarif établis sur devis, selon votre objectif et votre rythme. Sans engagement de durée, report sans frais jusqu'à 24 h avant le cours.</p>
-        <p class="o-limite"><span aria-hidden="true"></span>Places limitées</p>
-        <a class="o-cta" href="#devis" data-essai="1">Réserver mon cours d'essai</a>
-      </div>
-    </article>
+    
   </section>
 
 

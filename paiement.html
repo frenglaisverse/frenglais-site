@@ -25,6 +25,17 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
 
 /* auto-sombre : thème sombre du téléphone, sans bouton */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tn-barre{background:rgba(14,22,48,.96);border-color:rgba(255,255,255,.12)}:root:not([data-theme="light"]) .tn-barre b{color:#fff}:root:not([data-theme="light"]) .tn-bonus{background:rgba(240,118,111,.12)!important}}
+.tn-options{margin:18px 0 4px;border-top:1px solid var(--trait);padding-top:12px}
+.tn-options summary{cursor:pointer;font-size:14.5px;color:var(--doux);list-style:none;padding:6px 0}
+.tn-options summary::-webkit-details-marker{display:none}
+.tn-options summary::before{content:"+";display:inline-block;width:18px;font-weight:600}
+.tn-options[open] summary::before{content:"−"}
+.tn-options>*:not(summary){margin-top:10px}
+.tn-payer{width:100%;min-height:54px;font-size:17px;margin-top:16px}
+.tn-apres{margin:10px 0 0;font-size:13.5px;color:var(--doux);text-align:center}
+.tn-barre{display:none!important}
+@media (max-width:700px){.tn-sticky .tn-fac{display:none}}
+[data-etape="2"]{margin-top:18px}
 </style>
 </head>
 <body>
@@ -93,25 +104,27 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
 .tn-parrain{margin:14px 0 4px;font-size:14px}.tn-parrain label{display:block;margin-bottom:6px;color:var(--doux)}.tn-parrain-l{display:flex;gap:8px}.tn-parrain input{flex:1;min-width:0;font:600 15px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border-radius:10px;border:1px solid var(--trait);background:transparent;color:var(--encre)}.tn-parrain-msg{margin:6px 0 0;font-size:13px;color:var(--doux);min-height:1em}.tn-parrain-msg.ok{color:#2FAE79}
 </style>
 
-<div class="tn-tete"><div><h1>Votre inscription</h1><p>Tout est détaillé avant le paiement. Rien n'est prélevé avant la dernière étape.</p></div></div>
+<div class="tn-tete"><div><h1>Votre inscription</h1><p>Une seule page à remplir, puis le paiement sécurisé par Stripe.</p></div></div>
 <p class="tn-test" id="tn-test" hidden>Mode test : aucun vrai paiement. Carte d'essai Stripe uniquement.</p>
 
 <div class="tn-carte tn-ferme" id="tn-ferme" hidden><h2>Les inscriptions ouvrent très bientôt.</h2><p>Revenez dans quelques jours, ou écrivez à <a href="mailto:contact@frenglais.co">contact@frenglais.co</a>.</p></div>
 
-<ol class="tn-etapes" id="tn-etapes" aria-label="Étapes"><li class="on">Formule</li><li>Coordonnées et validation</li><li>Paiement sécurisé</li></ol>
+<ol class="tn-etapes" id="tn-etapes" aria-label="Étapes" hidden><li class="on">Formule</li><li>Coordonnées et validation</li><li>Paiement sécurisé</li></ol>
 
 <div class="tn-grille" id="tn-grille">
 <div>
   <!-- 1. FORMULE -->
   <section class="tn-carte" data-etape="1">
-    <h2>1. Votre formule</h2><p class="tn-sous" id="tn-edition"></p>
+    <h2>Votre formule</h2><p class="tn-sous" id="tn-edition"></p>
     <div class="tn-choix" role="radiogroup" aria-label="Formule">
       <label class="tn-opt"><input type="radio" name="formule" value="integral"><b>L'Intégral</b><span>La méthode complète, en autonomie</span><div class="tn-px" data-px="integral"></div></label>
       <label class="tn-opt"><input type="radio" name="formule" value="signature"><b>Signature</b><span>L'Intégral, plus l'oral</span><div class="tn-px" data-px="signature"></div></label>
     </div>
     <h3>Ce qui est inclus</h3><ul class="tn-liste" id="tn-contenu"></ul>
-    <div class="tn-parrain" id="tn-parrain"><label for="c-parrain">Un code de parrainage ?</label><div class="tn-parrain-l"><input id="c-parrain" autocomplete="off" maxlength="12" placeholder="Ex. FRK7M2Q" spellcheck="false"><button type="button" class="tn-retour" id="b-parrain">Appliquer</button></div><p class="tn-parrain-msg" id="m-parrain" role="status"></p></div>
     <p class="tn-case tn-bonus" id="tn-coh" hidden style="margin:0;cursor:default"></p>
+    <details class="tn-options"><summary>Code de parrainage, cadeau, option Suivi live</summary>
+    <div class="tn-parrain" id="tn-parrain"><label for="c-parrain">Un code de parrainage ?</label><div class="tn-parrain-l"><input id="c-parrain" autocomplete="off" maxlength="12" placeholder="Ex. FRK7M2Q" spellcheck="false"><button type="button" class="tn-retour" id="b-parrain">Appliquer</button></div><p class="tn-parrain-msg" id="m-parrain" role="status"></p></div>
+    
     <label class="tn-case tn-option" id="tn-option" hidden><input type="checkbox" id="k-opt"><span><b>Ajouter l'option Suivi live · <span id="opt-px"></span></b><br><span id="opt-detail"></span></span></label>
     <label class="tn-case tn-kdo"><input type="checkbox" id="k-kdo"><span><b>🎁 C'est un cadeau</b><br>Vous recevez un bon à imprimer, avec un code. La personne active sa formation quand elle le souhaite, dans les 12 mois.</span></label>
     <div class="tn-kdo-champs" id="kdo-champs" hidden>
@@ -119,55 +132,56 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
       <div class="tn-champ"><label for="kdo-de">De la part de</label><input id="kdo-de" maxlength="60" placeholder="Papa, Marc, toute l'équipe…" autocomplete="off"></div>
       <div class="tn-champ tn-plein"><label for="kdo-msg">Votre message <small>(facultatif, imprimé sur le bon)</small></label><input id="kdo-msg" maxlength="240" placeholder="Pour qu'enfin tu parles anglais sans stress. Joyeux Noël !"></div>
     </div>
+    </details>
     <h3>Règlement</h3>
     <div class="tn-choix" role="radiogroup" aria-label="Mode de paiement">
       <label class="tn-opt"><input type="radio" name="mode" value="1x" checked><b>En une fois</b><span id="tn-1x"></span></label>
       <label class="tn-opt"><input type="radio" name="mode" value="3x"><b>En 3 fois sans frais</b><span id="tn-3x"></span></label>
     </div>
     <table class="tn-ech" id="tn-ech"></table>
-    <h3>Après le paiement</h3>
+    
     <ul class="tn-liste" id="apres-kdo" hidden><li>Votre bon cadeau arrive par e-mail dans la minute, prêt à imprimer, avec votre facture.</li><li>La personne l'active sur frenglais.co/cadeau, quand elle veut dans les 12 mois : l'accès à vie démarre à ce moment-là.</li><li>Le prix Fondateurs est acquis, même si le bon est activé en 2027.</li></ul>
-    <ul class="tn-liste" id="apres-normal">
+    <ul class="tn-liste" id="apres-normal" hidden>
       <li>Vos identifiants et votre facture arrivent dans un seul e-mail, dans la minute. <b>Pensez à regarder dans vos courriers indésirables.</b></li>
       <li>Les 4 premiers modules dès votre première connexion, puis deux nouveaux chaque semaine.</li>
       <li>Accès à vie : vous gardez la formation et ses mises à jour.</li>
     </ul>
-    <div class="tn-nav"><span></span><button class="tn-btn" type="button" data-suivant="2">Continuer</button></div>
-  </section>
+    </section>
 
   <!-- 2. FACTURATION -->
-  <section class="tn-carte" data-etape="2" hidden>
-    <h2>2. Vos coordonnées</h2><p class="tn-sous">La facture est établie exactement à ces informations : vérifiez-les, elles ne pourront plus être modifiées après le paiement.</p>
-    <div class="tn-choix" role="radiogroup" aria-label="Vous êtes">
+  <section class="tn-carte" data-etape="2">
+    <h2>Vos coordonnées</h2><p class="tn-sous">Pour vos accès et votre facture.</p>
+    <div class="tn-choix" role="radiogroup" aria-label="Vous êtes" hidden>
       <label class="tn-opt"><input type="radio" name="type" value="particulier" checked><b>Particulier</b><span>Facture à votre nom</span></label>
       <label class="tn-opt"><input type="radio" name="type" value="entreprise"><b>Entreprise</b><span>Facture au nom de la société</span></label>
     </div>
     <div class="tn-champs" style="margin-top:14px">
+      <label class="tn-case tn-case-douce" style="margin:0;grid-column:1/-1"><input type="checkbox" id="k-ent"><span>Facture au nom d’une entreprise</span></label>
       <div class="tn-champ" data-ent hidden><label for="c-raison">Raison sociale</label><input id="c-raison" autocomplete="organization"></div>
       <div class="tn-champ" data-ent hidden><label for="c-siret">SIRET <small>(14 chiffres, entreprises françaises)</small></label><input id="c-siret" inputmode="numeric" maxlength="17"></div>
       <div class="tn-champ large" data-ent hidden><label for="c-tva">N° de TVA intracommunautaire <small>(facultatif)</small></label><input id="c-tva" placeholder="FR12345678901"></div>
       <div class="tn-champ"><label for="c-prenom">Prénom</label><input id="c-prenom" autocomplete="given-name"></div>
       <div class="tn-champ"><label for="c-nom">Nom</label><input id="c-nom" autocomplete="family-name"></div>
-      <div class="tn-champ"><label for="c-email">E-mail <small>(vos accès y seront envoyés)</small></label><input id="c-email" type="email" autocomplete="email"></div>
-      <div class="tn-champ"><label for="c-email2">Confirmer l'e-mail</label><input id="c-email2" type="email" autocomplete="off"></div>
-      <div class="tn-champ large"><label for="c-ligne1">Adresse</label><input id="c-ligne1" autocomplete="address-line1"></div>
-      <div class="tn-champ large"><label for="c-ligne2">Complément <small>(facultatif)</small></label><input id="c-ligne2" autocomplete="address-line2"></div>
+      <div class="tn-champ large"><label for="c-email">E-mail <small>(vos accès y arrivent dans la minute)</small></label><input id="c-email" type="email" autocomplete="email"></div>
+      <div class="tn-champ" hidden><label for="c-email2">Confirmer l'e-mail</label><input id="c-email2" type="email" autocomplete="off"></div>
+      <div class="tn-champ large"><label for="c-ligne1">Adresse <small>(pour la facture)</small></label><input id="c-ligne1" autocomplete="address-line1"></div>
+      <div class="tn-champ large" hidden><label for="c-ligne2">Complément <small>(facultatif)</small></label><input id="c-ligne2" autocomplete="address-line2"></div>
       <div class="tn-champ"><label for="c-cp">Code postal</label><input id="c-cp" autocomplete="postal-code"></div>
       <div class="tn-champ"><label for="c-ville">Ville</label><input id="c-ville" autocomplete="address-level2"></div>
       <div class="tn-champ"><label for="c-pays">Pays</label><select id="c-pays" autocomplete="country"><option value="FR">France</option><option value="BE">Belgique</option><option value="CH">Suisse</option><option value="LU">Luxembourg</option><option value="MC">Monaco</option><option value="CA">Canada</option><option value="DE">Allemagne</option><option value="ES">Espagne</option><option value="IT">Italie</option><option value="NL">Pays-Bas</option><option value="PT">Portugal</option><option value="GB">Royaume-Uni</option><option value="US">États-Unis</option></select></div>
-      <div class="tn-champ"><label for="c-tel">Téléphone <small>(facultatif)</small></label><input id="c-tel" type="tel" autocomplete="tel"></div>
+      <div class="tn-champ" hidden><label for="c-tel">Téléphone <small>(facultatif)</small></label><input id="c-tel" type="tel" autocomplete="tel"></div>
     </div>
     <p class="tn-err" id="err-2" role="alert"></p>
     <div class="tn-verif">
-    <h3 class="tn-h3">Votre commande</h3><p class="tn-sous">C'est exactement ce qui sera facturé.</p>
-    <table class="tn-ech" id="tn-recap"></table>
-    <label class="tn-case tn-case-douce"><input type="checkbox" id="k-rappel"><span>Facultatif : m’envoyer un rappel par e-mail si je ne finalise pas mon inscription (3 messages au plus, désinscription en un clic).</span></label>
+    <table class="tn-ech" id="tn-recap" hidden></table>
+    <label class="tn-case tn-case-douce" hidden><input type="checkbox" id="k-rappel"><span>Facultatif : m’envoyer un rappel par e-mail si je ne finalise pas mon inscription (3 messages au plus, désinscription en un clic).</span></label>
     <label class="tn-case"><input type="checkbox" id="k-cgv"><span>J'ai lu et j'accepte les <a href="cgv.html" target="_blank" rel="noopener">conditions générales de vente</a> (version du 30 novembre 2026).</span></label>
     <p class="tn-sous" id="retract-kdo" hidden>Bon cadeau : vous pouvez vous rétracter pendant 14 jours après l'achat, tant que le bon n'a pas été activé (article L221-18 du Code de la consommation).</p>
     <label class="tn-case" id="case-retract"><input type="checkbox" id="k-retract"><span>Je demande l'accès immédiat à la formation et je reconnais perdre mon droit de rétractation de 14 jours dès cet accès (article L221-28, 13° du Code de la consommation).</span></label>
     <label class="tn-case" id="case-3x" hidden><input type="checkbox" id="k-3x"><span id="txt-3x"></span></label>
     <p class="tn-err" id="err-3" role="alert"></p>
-    <div class="tn-nav"><button class="tn-retour" type="button" data-suivant="1">Retour</button><button class="tn-btn" type="button" id="payer" disabled>Payer</button></div>
+    <button class="tn-btn tn-payer" type="button" id="payer" disabled>Payer</button>
+    <p class="tn-apres">Vos accès et votre facture arrivent par e-mail dans la minute (pensez aux indésirables). Accès à vie.</p>
     <p class="tn-garantie"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13.5 3.5V8c0 3-2.3 5.4-5.5 6.5C4.8 13.4 2.5 11 2.5 8V3.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m5.6 8.1 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span><b>30 jours pour essayer.</b> Vous changez d’avis ? Un e-mail suffit, vous êtes remboursé (tant que vous n’avez pas validé plus de 4 modules). <a href="cgv.html#garantie" target="_blank">Conditions</a></span></p>
     <p class="tn-securite" style="margin-top:14px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2m-13 0h14v11H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Paiement sécurisé par Stripe. Frenglais ne voit jamais vos données bancaires.</p>
     </div>
@@ -217,7 +231,7 @@ async function appliquerParrain(code,silencieux){code=String(code||'').trim().to
   maj();}
 function kdo(){return $('k-kdo').checked}
 function maj(){
-  if(!T)return;var K=kdo();$('kdo-champs').hidden=!K;$('apres-kdo').hidden=!K;$('apres-normal').hidden=K;$('retract-kdo').hidden=!K;$('case-retract').hidden=K;
+  if(!T)return;var K=kdo();$('kdo-champs').hidden=!K;$('apres-kdo').hidden=!K;$('apres-normal').hidden=true;$('retract-kdo').hidden=!K;$('case-retract').hidden=K;
   var r3=document.querySelector('input[name="mode"][value="3x"]');r3.disabled=K;r3.parentNode.style.opacity=K?.45:1;if(K&&r3.checked)document.querySelector('input[name="mode"][value="1x"]').checked=true;
   if(K&&!$('kdo-de').value&&val('c-prenom'))$('kdo-de').placeholder=val('c-prenom');
   var f=v('formule'),m=v('mode'),F=eff(),c=client(),ent=c.type==='entreprise';
@@ -269,7 +283,9 @@ function aller(n){if(n>2)n=2;if(n>1)tunnel('etape-'+n);if(n===2&&kdo()&&!val('kd
 document.addEventListener('click',function(e){var b=e.target.closest('[data-suivant]');if(b)aller(+b.dataset.suivant);});
 document.addEventListener('input',maj);document.addEventListener('change',maj);
 ['k-cgv','k-retract','k-3x'].forEach(function(i){$(i).addEventListener('change',verifCases)});
-$('payer').addEventListener('click',async function(){var e2=erreurs2();$('err-2').textContent=e2;if(e2){var x=document.querySelector('.tn-champ.err input,.tn-champ.err select');if(x){x.scrollIntoView({block:'center',behavior:'smooth'});x.focus({preventScroll:true});}return;}tunnel('stripe');var b=this;b.disabled=true;b.textContent='Connexion à Stripe…';$('err-3').textContent='';
+$('k-ent').addEventListener('change',function(){var r=document.querySelector('input[name="type"][value="'+(this.checked?'entreprise':'particulier')+'"]');r.checked=true;maj();});
+['c-prenom','c-nom','c-email'].forEach(function(i){$(i).addEventListener('focus',function(){tunnel('etape-2');})});
+$('payer').addEventListener('click',async function(){$('c-email2').value=$('c-email').value;if(kdo()&&!val('kdo-pour')){document.querySelector('.tn-options').open=true;$('kdo-pour').parentNode.classList.add('err');$('kdo-pour').focus();return;}try{sessionStorage.setItem('frg-tunnel',JSON.stringify({c:client(),f:v('formule'),m:v('mode'),o:$('k-opt').checked,k:kdo(),kp:val('kdo-pour'),kd:val('kdo-de'),km:val('kdo-msg')}));}catch(x){}var e2=erreurs2();$('err-2').textContent=e2;if(e2){var x=document.querySelector('.tn-champ.err input,.tn-champ.err select');if(x){x.scrollIntoView({block:'center',behavior:'smooth'});x.focus({preventScroll:true});}return;}tunnel('stripe');var b=this;b.disabled=true;b.textContent='Connexion à Stripe…';$('err-3').textContent='';
   var F=eff();
   try{var r=await fetch(API+'/paiement/session',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({essai1:/[?&]essai=1/.test(location.search)&&!!cle,formule:v('formule'),mode:v('mode'),client:client(),cgv:$('k-cgv').checked,renonciation:$('k-retract').checked,cadeau:kdo(),pour:val('kdo-pour'),de:val('kdo-de')||val('c-prenom'),message:val('kdo-msg'),echeancier:$('k-3x').checked,rappel:$('k-rappel').checked,parrain:PAR&&!kdo()?PAR.code:'',credit:!!CRED&&!kdo(),jeton:CRED?(function(){try{return JSON.parse(localStorage.getItem('frg-session')||'null').jeton}catch(e){return ''}})():'',option:$('k-opt').checked,montantVu:F.montant,cle:cle})});
     var j=await r.json();if(j.url){$('tn-etapes').lastElementChild.className='on';location.href=j.url;return;}
@@ -289,7 +305,8 @@ async function charger(){
   if(s&&s.k||q.get('cadeau')==='1')$('k-kdo').checked=true;if(s){if(s.kp)$('kdo-pour').value=s.kp;if(s.kd)$('kdo-de').value=s.kd;if(s.km)$('kdo-msg').value=s.km;}
   if(s&&s.c){var c=s.c;var r=document.querySelector('input[name="type"][value="'+c.type+'"]');if(r)r.checked=true;
     [['c-prenom',c.prenom],['c-nom',c.nom],['c-raison',c.raison],['c-siret',c.siret],['c-tva',c.tva],['c-email',c.email],['c-email2',c.email],['c-tel',c.tel],['c-ligne1',c.adresse.ligne1],['c-ligne2',c.adresse.ligne2],['c-cp',c.adresse.cp],['c-ville',c.adresse.ville]].forEach(function(p){if(p[1])$(p[0]).value=p[1]});
-    if(c.adresse.pays)$('c-pays').value=c.adresse.pays;}
+    if(c.adresse.pays)$('c-pays').value=c.adresse.pays;$('k-ent').checked=c.type==='entreprise';}
+  if($('k-kdo').checked||($('k-opt').checked&&!(T.bonus&&T.bonus.actif))||q.get('parrain'))document.querySelector('.tn-options').open=true;
   if(q.get('annule'))$('tn-edition').textContent='Paiement annulé : rien n’a été prélevé. Vous pouvez reprendre ici.';
   maj();
   var cp=q.get('parrain');if(!cp){try{cp=localStorage.getItem('frg-parrain');}catch(e){}}if(cp)appliquerParrain(cp,true);}
@@ -310,12 +327,12 @@ charger();
 <script src="typo.js?v=4" defer></script>
 <div class="tn-barre" id="tn-barre" hidden><span><small>Aujourd’hui</small><b id="tn-barre-px"></b></span><button class="tn-btn" type="button" data-suivant="2">Continuer</button></div>
 <script>
-(function(){var bar=document.getElementById('tn-barre'),px=document.getElementById('tn-barre-px'),btn=document.querySelector('[data-etape="1"] [data-suivant="2"]'),ul=document.getElementById('tn-contenu');if(!bar||!btn)return;
+(function(){var bar=document.getElementById('tn-barre'),px=document.getElementById('tn-barre-px'),btn=document.querySelector('[data-etape="1"] [data-suivant="2"]'),ul=document.getElementById('tn-contenu');if(ul){var plus=document.createElement('button');plus.type='button';plus.className='tn-plus';plus.textContent='Voir tout ce qui est inclus';ul.after(plus);plus.addEventListener('click',function(){ul.classList.add('ouvert');plus.remove();});}if(!bar||!btn)return;
  var mq=matchMedia('(max-width:700px)'),vu=false;
  function maj(){var c=document.querySelector('[data-etape="1"]'),td=document.querySelector('#tn-ech tr:first-child td:last-child');if(td)px.textContent=td.textContent;bar.hidden=!(mq.matches&&c&&!c.hidden&&!vu);}
  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vu=e[0].isIntersecting;maj();}).observe(btn);
  addEventListener('scroll',maj,{passive:true});addEventListener('click',function(){setTimeout(maj,50)});mq.addEventListener&&mq.addEventListener('change',maj);setTimeout(maj,600);
- if(ul){var plus=document.createElement('button');plus.type='button';plus.className='tn-plus';plus.textContent='Voir tout ce qui est inclus';ul.after(plus);plus.addEventListener('click',function(){ul.classList.add('ouvert');plus.remove();});}
+
 })();
 </script>
 </body>

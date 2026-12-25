@@ -754,3 +754,26 @@ em{font-style:italic}
 
 .essai-flou{filter:blur(7px);opacity:.55;pointer-events:none;user-select:none;max-height:640px;overflow:hidden;-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}
 .essai-voile{position:relative;margin-top:-300px;z-index:2}.essai-carte .btn{text-decoration:none}.essai-voile .essai-carte{background:var(--carte,#fff);box-shadow:0 24px 60px -30px rgba(0,0,0,.45);background-image:linear-gradient(160deg,rgba(240,118,111,.12),rgba(76,123,234,.08))}
+
+/* Fin de module · Pour aller plus loin (citation, écoute, mots) */
+.plus-loin-bloc{margin:22px 0 6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plus-loin-bloc h2{grid-column:1/-1;margin:0 0 2px;font-size:22px;font-weight:600}
+@media (max-width:560px){.plus-loin-bloc{grid-template-columns:1fr}}
+.plus-loin-bloc > *:not(h2){border:1px solid var(--trait);border-radius:16px;padding:16px;margin:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+.pl-citation{grid-column:1/-1;background:var(--carte)}
+.pl-citation blockquote{margin:0;font-size:21px;line-height:1.4;font-weight:500;letter-spacing:-.01em}
+.pl-citation blockquote b{color:var(--corail-txt,#C2453D);font-weight:700}
+.pl-trad{margin:0;color:var(--doux);font-style:italic}
+.pl-citation figcaption{font-size:14px;color:var(--doux)}
+.pl-code{margin:4px 0 0;padding-top:10px;border-top:1px solid var(--trait);font-size:15px}
+.pl-titre{margin:0;font-size:13px;font-weight:600;color:var(--doux)}
+.pl-res{margin:0;display:flex;flex-direction:column;gap:2px}
+.pl-res b{font-size:18px;color:var(--bleu)}
+.pl-res span{font-size:13.5px;color:var(--doux)}
+.pl-ecoute p{margin:0}
+.pl-lien{align-self:flex-start;margin-top:auto;text-decoration:none}
+.pl-mots dl{margin:0;display:flex;flex-direction:column;gap:6px}
+.pl-mots dl div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;padding-bottom:6px;border-bottom:1px solid var(--trait)}
+.pl-mots dl div:last-child{border-bottom:0;padding-bottom:0}
+.pl-mots dt{font-weight:600}
+.pl-mots dd{margin:0;color:var(--doux)}

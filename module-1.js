@@ -653,6 +653,7 @@
         <div class="plus-loin"><b>Prochain module</b><p class="next-titre">T0, le temps le plus simple</p><p>On zoome sur le présent, et sur <em>do / does</em> pour poser des questions.</p></div>
       </div>
       <div id="mission-box"></div>
+      ${window.FRGPlus&&window.M1?FRGPlus(M1.plusloin):''}
       <p style="font-size:20px;font-weight:500;margin-bottom:0">Be logical. Now, spit it.</p><p class="doux petit" style="margin-top:2px">Soyez logique. Et maintenant, dites-le à voix haute.</p><p class="doux petit" id="envoi"></p>
       <div class="retour-msg info">Tous les 4 modules, une fiche d'une page résume vos progrès : ce qui est acquis, ce qui revient encore. La première arrive après le module 4. <a href="bilan.html?bloc=1" target="_blank" rel="noopener">Voir à quoi elle ressemble</a></div>`));
     if(valide&&window.FRG) FRG.monterMission(z.querySelector('#mission-box'),1,'fiche.html?n=1');

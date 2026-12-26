@@ -2090,3 +2090,8 @@ html,body{overflow-x:clip}
 /* Épure 2 : une seule mention Trustpilot (dans le haut de page), pas de détail logistique sur les cartes */
 body:has(#formations) .badge-tp.haut{display:none!important}
 .offre .o-note-fd{display:none!important}
+
+/* Carte fondateur agrandie : Safari sur iPhone ignore parfois backface-visibility (couches à filtres) et laisse voir le recto en miroir.
+   On masque explicitement la face cachée au milieu du retournement (classe posée par le script). */
+.pol-grand.retourne .pol-recto{visibility:hidden}
+.pol-grand:not(.retourne) .pol-verso{visibility:hidden}

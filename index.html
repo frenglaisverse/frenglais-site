@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202612161435">
+<link rel="stylesheet" href="style.css?v=202612262359">
 <script>/* téléphone : la barre d'adresse change la hauteur de l'écran à chaque défilement ; les recalculs ne se font que si la largeur change */
 (function(){if(!matchMedia('(hover: none)').matches)return;var a=window.addEventListener;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var w=innerWidth,g=f;f=function(e){if(innerWidth===w)return;w=innerWidth;return g.call(this,e);};}return a.call(this,t,f,o);};})();</script>
 <script data-goatcounter="https://paulow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -423,11 +423,11 @@ l.addEventListener('click',function(e){e.stopPropagation();});p.parentNode.inser
 var fb=grand.querySelector('.v-liste em');if(fb&&fb.textContent==='Fulbright'){var a=document.createElement('a');a.className='v-fulbright';a.href='https://fulbright-france.org/';a.target='_blank';a.rel='noopener';a.title='Fulbright France';a.setAttribute('aria-label','Fulbright (nouvel onglet)');a.textContent='Fulbright';a.addEventListener('click',function(e){e.stopPropagation();});fb.replaceWith(a);}})();
 var inn=grand.firstChild,ouvert=false,occupe=false,calme=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
 function ecart(){var r=b.getBoundingClientRect(),g=grand.getBoundingClientRect();return 'translate('+((r.left+r.width/2)-(g.left+g.width/2))+'px,'+((r.top+r.height/2)-(g.top+g.height/2))+'px) scale('+(r.width/g.width)+')';}
-function ouvrir(){if(ouvert||occupe)return;ouvert=true;occupe=true;setTimeout(function(){occupe=false;},calme?0:960);inn.getAnimations().forEach(function(a){a.cancel();});grand.getAnimations().forEach(function(a){a.cancel();});grand.classList.add('on');var d=ecart();b.style.visibility='hidden';voile.classList.add('on');
+function ouvrir(){if(ouvert||occupe)return;ouvert=true;occupe=true;setTimeout(function(){occupe=false;},calme?0:960);inn.getAnimations().forEach(function(a){a.cancel();});grand.getAnimations().forEach(function(a){a.cancel();});grand.classList.add('on');clearTimeout(grand._f);grand._f=setTimeout(function(){grand.classList.add('retourne');},calme?0:555);var d=ecart();b.style.visibility='hidden';voile.classList.add('on');
   if(!calme){grand.animate([{transform:d},{transform:'none'}],{duration:600,easing:E});inn.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(180deg)'}],{duration:750,delay:180,easing:E,fill:'forwards'});}
   else inn.style.transform='rotateY(180deg)';
   b.setAttribute('aria-expanded','true');grand.focus({preventScroll:true});}
-function fermer(){if(!ouvert||occupe)return;ouvert=false;occupe=true;voile.classList.remove('on');var d=ecart(),fin=function(){occupe=false;grand.classList.remove('on');inn.style.transform='';inn.getAnimations().forEach(function(a){a.cancel();});b.style.visibility='';b.setAttribute('aria-expanded','false');b.focus({preventScroll:true});};
+function fermer(){if(!ouvert||occupe)return;ouvert=false;occupe=true;clearTimeout(grand._f);grand._f=setTimeout(function(){grand.classList.remove('retourne');},calme?0:225);voile.classList.remove('on');var d=ecart(),fin=function(){occupe=false;grand.classList.remove('on');inn.style.transform='';inn.getAnimations().forEach(function(a){a.cancel();});b.style.visibility='';b.setAttribute('aria-expanded','false');b.focus({preventScroll:true});};
   if(calme)return fin();inn.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(0deg)'}],{duration:450,easing:E,fill:'forwards'});
   grand.animate([{transform:'none'},{transform:d}],{duration:520,delay:220,easing:E,fill:'forwards'}).onfinish=function(){fin();grand.getAnimations().forEach(function(a){a.cancel();});};}
 b.setAttribute('aria-expanded','false');b.addEventListener('click',ouvrir);voile.addEventListener('click',fermer);grand.addEventListener('click',fermer);

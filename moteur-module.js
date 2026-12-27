@@ -613,6 +613,7 @@
       ${msgParc}
       ${valide ? '' : '<button class="btn plein" id="refaire" type="button">Refaire le module</button>'}
       <div id="mission-box"></div>
+      ${window.FRGPlus ? FRGPlus(D.plusloin) : ''}
       ${tableauIrr()}
       <p style="font-size:20px;font-weight:500;margin-bottom:0">Be logical. Now, spit it.</p><p class="doux petit" style="margin-top:2px">Soyez logique. Et maintenant, dites-le à voix haute.</p>${bilan}`));
     if (valide && window.FRG) FRG.monterMission(z.querySelector('#mission-box'), N, 'fiche.html?n=' + N);

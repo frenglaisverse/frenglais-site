@@ -79,6 +79,7 @@ window.MOD = {
     questions: ['Hi {prenom}. What are you going to do next year?', 'What will you change in your work?', 'Are you meeting any important clients soon?', 'What do you think will happen in your sector?', 'What will you do this weekend?']
   },
   fluidite: 'Présentez votre plan pour le mois prochain. Une première fois en 90 secondes, puis en 60, puis en 45.',
+  plusloin: {"citation": {"en": "I<b>'ll</b> be back.", "fr": "« Je reviendrai. »", "auteur": "Arnold Schwarzenegger dans <em>The Terminator</em>, 1984", "code": "<em>'ll</em> = will. T+1 : une décision, une promesse, dite au moment où on la prend."}, "ecoute": {"titre": "Changing a meeting time", "source": "British Council", "niveau": "A2", "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a2/changing-meeting-time", "trans": 1, "pourquoi": "Deux collègues déplacent une réunion. À la fin : <em>I'll send an email to everyone.</em> Le will de la décision prise sur le moment."}, "mots": [["a caterer", "un traiteur"], ["the venue", "le lieu de l'événement"], ["a quote", "un devis (pas une citation)"], ["to confirm", "confirmer"], ["an event", "un événement"], ["right after", "juste après"], ["by six", "avant 18 h, au plus tard à 18 h"], ["to promise", "promettre"]]},
   retenir: 'On parle du futur depuis T0. <b>Will</b> sert à la décision du moment et à la promesse, <b>going to</b> au projet déjà engagé, comme un clignotant allumé.',
   suite: 'Module 8 · Les modaux'
 };

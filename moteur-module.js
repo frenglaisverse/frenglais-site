@@ -227,6 +227,7 @@
       <div class="choc-visu petit">${VIS[D.choc.visuel] || ''}</div>
       <p>${D.objectif}</p>
       ${window.FRGA ? FRGA.pastille() : ''}
+      ${window.FRGIntro ? FRGIntro(D.intro) : ''}
       ${D.franc ? `<div class="franc"><span>Soyons francs</span><p>${D.franc}</p></div>` : ''}
       <div class="retour-msg info">Tous les exemples viennent de votre secteur : <b>${esc(ACT || SECTS[S()])}</b>.</div>
       ${E.prenom ? `<p>Ravi de vous revoir, <b>${esc(E.prenom)}</b>.</p>` : ''}

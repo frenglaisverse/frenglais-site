@@ -127,6 +127,7 @@
       <div class="retour-msg info">${ACT?`Ce module est préparé pour votre activité : <b>${esc(ACT)}</b>. Tous les exemples viennent de votre quotidien.`:`Tous les exemples viennent de votre secteur : <b>${s.nom}</b>.`}</div>
       <label class="petit" for="prenom"><b>Votre prénom</b></label><input class="saisie" id="prenom" type="text" autocomplete="given-name" maxlength="40" value="${esc(E.prenom||'')}" placeholder="Prénom">
       ${window.FRGA ? FRGA.pastille() : ''}
+      ${window.FRGIntro&&window.M1?FRGIntro(M1.intro):''}
       <p class="doux petit">Environ 50 minutes, en huit temps. Votre progression est gardée : vous pouvez vous arrêter et reprendre.</p>`));
     const pr=z.querySelector('#prenom'); const ok=()=>{ E.prenom=pr.value.trim(); sauver(); if(E.prenom) valider(); else exiger('Écrivez votre prénom pour commencer.'); };
     pr.addEventListener('input',ok); exiger('Écrivez votre prénom pour commencer.'); if(E.prenom) valider();

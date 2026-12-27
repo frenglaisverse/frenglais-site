@@ -777,3 +777,14 @@ em{font-style:italic}
 .pl-mots dl div:last-child{border-bottom:0;padding-bottom:0}
 .pl-mots dt{font-weight:600}
 .pl-mots dd{margin:0;color:var(--doux)}
+
+/* Début de module · Au programme */
+.intro-bloc{margin:18px 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.intro-bloc{grid-template-columns:1fr}}
+.intro-bloc>div{border:1px solid var(--trait);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.intro-bloc p{margin:0}
+.ib-prog{grid-column:1/-1;background:var(--carte)}
+.ib-prog ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px}
+.ib-nom{font-size:18px;font-weight:600;color:var(--bleu)}
+.ib-src{font-size:13.5px;color:var(--doux)}
+.ib-astuce{font-size:15px;padding-top:8px;border-top:1px solid var(--trait)}

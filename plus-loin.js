@@ -22,3 +22,15 @@ window.FRGPlus = function (P) {
     </div>`);
   return `<section class="plus-loin-bloc" aria-label="Pour aller plus loin"><h2>Pour aller plus loin</h2>${bloc.join('')}</section>`;
 };
+
+/* Début de module · « Au programme » : ce qui va être abordé, une technique d'apprentissage appuyée sur une étude,
+   et un livre en anglais où le code du module revient à chaque page. Données : D.intro dans chaque module. */
+window.FRGIntro = function (I) {
+  if (!I) return '';
+  const t = I.technique, l = I.livre;
+  return `<section class="intro-bloc" aria-label="Au programme">
+    <div class="ib-prog"><p class="pl-titre">Au programme</p><ul>${(I.programme || []).map(x => `<li>${x}</li>`).join('')}</ul></div>
+    ${t ? `<div class="ib-tech"><p class="pl-titre">La technique du module</p><p class="ib-nom">${t.nom}</p><p>${t.comment}</p><p class="ib-src">${t.source}</p></div>` : ''}
+    ${l ? `<div class="ib-livre"><p class="pl-titre">Le livre pour aller loin</p><p class="ib-nom"><em lang="en">${l.titre}</em></p><p class="ib-src">${l.auteur}, ${l.annee}${l.libre ? ' · domaine public, gratuit en ligne' : ''}</p><p>${l.pourquoi}</p>${l.astuce ? `<p class="ib-astuce">${l.astuce}</p>` : ''}</div>` : ''}
+  </section>`;
+};

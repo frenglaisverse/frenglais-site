@@ -346,6 +346,7 @@ document.addEventListener('DOMContentLoaded',function(){var f=document.getElemen
       </div>
       <div class="ligne2">
         <div class="champ"><label for="f-email">E-mail professionnel</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
+        <div class="champ" id="champ-tel"><label for="f-tel">Téléphone <span class="facult">(facultatif)</span></label><input type="tel" id="f-tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Pour fixer un appel plus vite"></div>
       </div>
       <fieldset>
         <legend class="legende">La formation est pour</legend>
@@ -374,7 +375,6 @@ document.addEventListener('DOMContentLoaded',function(){var f=document.getElemen
       <div class="champ"><label for="f-msg">Votre besoin</label><textarea id="f-msg" name="message" placeholder="Vos équipes, leur niveau, vos objectifs, votre calendrier." required></textarea></div>
       <div class="ligne2">
         <label class="accord"><input type="checkbox" id="f-rappel" name="rappel" value="Oui"> <span>Je préfère être rappelé(e)</span></label>
-        <div class="champ" id="champ-tel" hidden><label for="f-tel">Téléphone</label><input type="tel" id="f-tel" name="phone" autocomplete="tel"></div>
       </div>
       <label class="accord"><input type="checkbox" id="f-accord" required> <span>J'accepte que ces informations servent uniquement à répondre à ma demande (<a href="confidentialite.html">confidentialité</a>).</span></label>
       <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -458,7 +458,7 @@ document.querySelectorAll('.av-vitre').forEach(b=>b.addEventListener('click',()=
   b.setAttribute('aria-pressed',on);b.textContent=on?'FR':'EN';b.setAttribute('aria-label',on?'Revenir au français':'Traduire en anglais et montrer les codes');
   f.querySelector('.av-fr').hidden=on;f.querySelector('.av-en').hidden=!on;f.classList.toggle('en',on);}));
 </script>
-<script src="script.js?v=202611302000"></script>
+<script src="script.js?v=202612290015"></script>
 <script>
 /* ouverture : branche de jacaranda — tronc solide hors champ à gauche, écorce en plaques fissurées avec lichen, une fourche qui sort par le haut */
 (function(){var o=document.getElementById('ouverture');if(!o)return;var c=o.querySelector('.ouv-branche');if(!c||!c.getContext)return;

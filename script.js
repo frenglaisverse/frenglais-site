@@ -86,7 +86,7 @@ const WEB3FORMS_KEY = '9c80d821-b9dd-4ced-b68f-da52bf63e6ad';
     lab(['f-email',ent?'E-mail professionnel':'E-mail']); lab(['f-societe',pro?'Entreprise ou activité':'Entreprise']);
     $('f-msg').placeholder=ent?'Vos équipes, leur niveau, vos objectifs, votre calendrier.':'Votre niveau, votre objectif (travail, examen, voyage…), vos disponibilités.';
     const t2=document.querySelector('.dv-tete li[data-i="1"]'); if(t2&&t2.lastChild) t2.lastChild.textContent=ent?'Votre équipe':'Votre formation';
-    $('champ-tel').hidden=!$('f-rappel').checked;
+    /* téléphone toujours visible (facultatif) ; obligatoire seulement si « être rappelé » */
     $('champ-heures').hidden=$('f-duree').value!=='Cours particuliers';
   }
   f.addEventListener('change',maj); maj();
@@ -113,7 +113,7 @@ const WEB3FORMS_KEY = '9c80d821-b9dd-4ced-b68f-da52bf63e6ad';
     e.preventDefault(); etat.textContent='';
     const vide=[['f-nom','votre prénom'],['f-email','votre e-mail'],['f-msg','votre besoin']].filter(([id])=>!$(id).value.trim());
     if($('f-rappel').checked&&!$('f-tel').value.trim()) vide.push(['f-tel','votre téléphone']);
-    if(vide.length){ const k=vide[0][0]==='f-msg'||vide[0][0]==='f-tel'?2:0; if(window.FRG_DEVIS_ETAPE) FRG_DEVIS_ETAPE(k); dire('Il manque '+vide.map(v=>v[1]).join(', ')+'.'); $(vide[0][0]).focus(); return; }
+    if(vide.length){ const k=vide[0][0]==='f-msg'?2:0; if(window.FRG_DEVIS_ETAPE) FRG_DEVIS_ETAPE(k); dire('Il manque '+vide.map(v=>v[1]).join(', ')+'.'); $(vide[0][0]).focus(); return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('f-email').value.trim())){ dire('Cette adresse e-mail semble incomplète.'); $('f-email').focus(); return; }
     if(!$('f-accord').checked){ dire('Cochez la case d\'accord pour envoyer votre demande.'); return; }
     const d=Object.fromEntries([...new FormData(f).entries()].filter(([k,v])=>v!==''));

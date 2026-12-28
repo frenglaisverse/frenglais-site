@@ -122,8 +122,8 @@ addEventListener('error',function(v){if(v.filename&&v.filename.indexOf(location.
     </div>
     <h3>Ce qui est inclus</h3><ul class="tn-liste" id="tn-contenu"></ul>
     <p class="tn-case tn-bonus" id="tn-coh" hidden style="margin:0;cursor:default"></p>
-    <details class="tn-options"><summary>Code de parrainage, cadeau, option Suivi live</summary>
-    <div class="tn-parrain" id="tn-parrain"><label for="c-parrain">Un code de parrainage ?</label><div class="tn-parrain-l"><input id="c-parrain" autocomplete="off" maxlength="12" placeholder="Ex. FRK7M2Q" spellcheck="false"><button type="button" class="tn-retour" id="b-parrain">Appliquer</button></div><p class="tn-parrain-msg" id="m-parrain" role="status"></p></div>
+    <details class="tn-options"><summary>Code promo ou de parrainage, cadeau, option Suivi live</summary>
+    <div class="tn-parrain" id="tn-parrain"><label for="c-parrain">Un code promo ou de parrainage ?</label><div class="tn-parrain-l"><input id="c-parrain" autocomplete="off" maxlength="12" placeholder="Ex. FRK7M2Q" spellcheck="false"><button type="button" class="tn-retour" id="b-parrain">Appliquer</button></div><p class="tn-parrain-msg" id="m-parrain" role="status"></p></div>
     
     <label class="tn-case tn-option" id="tn-option" hidden><input type="checkbox" id="k-opt"><span><b>Ajouter l'option Suivi live · <span id="opt-px"></span></b><br><span id="opt-detail"></span></span></label>
     <label class="tn-case tn-kdo"><input type="checkbox" id="k-kdo"><span><b>🎁 C'est un cadeau</b><br>Vous recevez un bon à imprimer, avec un code. La personne active sa formation quand elle le souhaite, dans les 12 mois.</span></label>
@@ -215,7 +215,7 @@ function eff(){var F=T&&T.formules[v('formule')];if(!F)return F;var o=T.option&&
   if(o)F={nom:F.nom+' + Suivi live',montant:F.montant+o.montant,public:F.public+o.montant,echeances:ech3(F.montant+o.montant),contenu:F.contenu.concat([o.nom+' : '+o.detail])};
   /* parrainage : remise du filleul (pas sur un bon cadeau) */
   var rm=PAR&&!kdo()?PAR.remise[v('formule')]||0:0;
-  if(rm)F={nom:F.nom+' · parrainage',montant:F.montant-rm,public:F.public,echeances:ech3(F.montant-rm),contenu:F.contenu,remise:rm};
+  if(rm)F={nom:F.nom+(PAR.promo?' · code '+PAR.code:' · parrainage'),montant:F.montant-rm,public:F.public,echeances:ech3(F.montant-rm),contenu:F.contenu,remise:rm};
   /* abonné Essentiel : ce qu'il a déjà payé est déduit (jusqu'à 100 €) */
   if(CRED&&!kdo()&&(v('formule')==='integral'||v('formule')==='signature'))F={nom:F.nom+' · Essentiel déduit',montant:F.montant-CRED,public:F.public,echeances:ech3(F.montant-CRED),contenu:F.contenu,remise:(F.remise||0)+CRED};
   return F;}
@@ -226,7 +226,7 @@ var CRED=0;
 var PAR=null;
 async function appliquerParrain(code,silencieux){code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');var m=$('m-parrain');if(!code){PAR=null;m.textContent='';maj();return;}
   try{var j=await (await fetch(API+'/paiement/parrain?code='+encodeURIComponent(code))).json();
-    if(j.ok){PAR={code:code,remise:j.remise,prenom:j.prenom};$('c-parrain').value=code;m.className='tn-parrain-msg ok';m.textContent='Code de '+(j.prenom||'votre parrain')+' appliqué : −'+euro(j.remise.integral)+' sur L’Intégral, −'+euro(j.remise.signature)+' sur Signature.';try{localStorage.setItem('frg-parrain',code);}catch(e){}}
+    if(j.ok){PAR={code:code,remise:j.remise,prenom:j.prenom,promo:!!j.promo};$('c-parrain').value=code;m.className='tn-parrain-msg ok';m.textContent=(j.promo?'Code '+code:'Code de '+(j.prenom||'votre parrain'))+' appliqué : −'+euro(j.remise.integral)+' sur L’Intégral, −'+euro(j.remise.signature)+' sur Signature.';try{localStorage.setItem('frg-parrain',code);}catch(e){}}
     else{PAR=null;m.className='tn-parrain-msg';if(!silencieux)m.textContent='Code inconnu ou expiré.';}}catch(e){if(!silencieux)m.textContent='Vérification impossible, réessayez.';}
   maj();}
 function kdo(){return $('k-kdo').checked}

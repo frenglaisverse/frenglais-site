@@ -2095,3 +2095,6 @@ body:has(#formations) .badge-tp.haut{display:none!important}
    On masque explicitement la face cachée au milieu du retournement (classe posée par le script). */
 .pol-grand.retourne .pol-recto{visibility:hidden}
 .pol-grand:not(.retourne) .pol-verso{visibility:hidden}
+
+/* Bandeau Fondateurs : masqué après le 31 décembre (le script pose hidden ; les règles display:flex!important ci-dessus l'emportaient) */
+.fondateurs[hidden],#formations .fondateurs[hidden]{display:none!important}
